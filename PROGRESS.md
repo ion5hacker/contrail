@@ -12,6 +12,12 @@
 - [ ] 7 Статистика, мили, итоги года
 - [ ] 8 Офлайн, экспорт, полировка
 
+## Этап 2 — отметки
+- [x] supabase/config.toml, миграция init (таблицы, RLS, storage, ping), тест RLS
+- [x] workflows supabase.yml, keepalive.yml; deploy.yml уже прокидывает VITE_*
+- [x] клиент, auth, экран входа/регистрации, AuthGate, выход в профиле
+- [ ] п.8 прогон supabase.yml на main (нужны секреты) и п.9 регистрация Влада → закрыть регистрацию
+
 ## Передача
 - Этап 1 сделан: каркас, темы, hash-роутер, таб-бар, PWA, иконки/splash, deploy.yml.
 - Pages должен быть включён Владом (Settings → Pages → Source: GitHub Actions) — проверить, что деплой зелёный.

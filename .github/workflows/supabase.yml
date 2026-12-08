@@ -1,0 +1,51 @@
+name: Supabase
+on:
+  push:
+    branches: [main]
+    paths: ["supabase/**", ".github/workflows/supabase.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: supabase
+  cancel-in-progress: false
+env:
+  SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+  SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+  PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+jobs:
+  test-rls:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with: { version: latest }
+      - name: Локальный Supabase (применяет миграции)
+        run: supabase start -x realtime,imgproxy,mailpit,studio,edge-runtime,logflare,vector,supavisor
+      - name: Тест RLS
+        run: docker exec -i supabase_db_contrail psql -U postgres -v ON_ERROR_STOP=1 < supabase/tests/rls.sql
+  deploy:
+    needs: test-rls
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.ref_name }}" }
+      - uses: supabase/setup-cli@v1
+        with: { version: latest }
+      - run: supabase link --project-ref "$PROJECT_REF" --password "$SUPABASE_DB_PASSWORD"
+      - run: supabase db push --password "$SUPABASE_DB_PASSWORD"
+      - run: supabase config push --yes
+      - name: Деплой функций (если есть)
+        run: |
+          if ls supabase/functions/*/index.ts >/dev/null 2>&1; then supabase functions deploy; else echo "functions: нет"; fi
+      - name: Генерация типов
+        run: supabase gen types typescript --project-id "$PROJECT_REF" --schema public > src/data/database.types.ts
+      - name: Коммит типов
+        run: |
+          if ! git diff --quiet -- src/data/database.types.ts; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add src/data/database.types.ts
+            git commit -m "chore: regenerate supabase types"
+            git push
+          fi

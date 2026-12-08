@@ -6,6 +6,7 @@ import {
   Outlet,
   redirect,
 } from "@tanstack/react-router";
+import { AuthGate } from "./components/AuthGate";
 import { TabBar } from "./components/TabBar";
 import { Flights } from "./routes/Flights";
 import { Profile } from "./routes/Profile";
@@ -13,10 +14,10 @@ import { Globe, Import, Stats } from "./routes/Stubs";
 
 const root = createRootRoute({
   component: () => (
-    <>
+    <AuthGate>
       <Outlet />
       <TabBar />
-    </>
+    </AuthGate>
   ),
 });
 const r = <P extends string>(path: P, component: () => React.JSX.Element) =>
