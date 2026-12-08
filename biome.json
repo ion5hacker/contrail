@@ -4,6 +4,7 @@
     "includes": [
       "src/**",
       "scripts/**",
+      "supabase/functions/**",
       "*.ts",
       "*.json",
       "!**/pnpm-lock.yaml",

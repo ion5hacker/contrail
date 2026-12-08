@@ -1,0 +1,18 @@
+Lufthansa
+Booking code: LH5RT8
+Date of issue: 02 Aug 2027
+
+Passenger: MUELLER/KARL MR
+Ticket number: 220-2177778888
+
+Flight LH 760 - Sun, 05 Sep 2027
+Departure: Frankfurt (FRA) 21:55
+Arrival: Bangkok (BKK) 14:15 (+1)
+Class: Business (Z)
+Seat: 4A
+
+Flight LH 9790 - Tue, 07 Sep 2027
+Operated by: Thai Airways International TG 621
+Departure: Bangkok (BKK) 07:35
+Arrival: Phuket (HKT) 08:55
+Class: Business (Z)

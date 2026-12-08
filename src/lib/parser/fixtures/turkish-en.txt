@@ -1,0 +1,12 @@
+TURKISH AIRLINES
+Electronic Ticket Passenger Itinerary Receipt
+Reservation code: TK4WZ9
+Date of issue: 15May2027
+
+Passengers
+KOZLOV/IVAN MR          235 2155550001
+KOZLOVA/MARIA MRS       235 2155550002
+
+FLIGHT   DATE      FROM            TO              DEP     ARR     CLASS   SEAT
+TK 1722  03JUL     ISTANBUL IST    BERLIN BER      08:30   10:35   V ECONOMY
+TK 1724  14JUL     BERLIN BER      ISTANBUL IST    11:35   15:20   V ECONOMY

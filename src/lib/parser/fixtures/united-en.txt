@@ -1,0 +1,8 @@
+Your trip confirmation
+Confirmation number: B7XK2P
+Traveler: LEE/GRACE MS   eTicket number: 0162345678901
+
+Flight 1 of 1   UA 837
+Departs: Sun, Mar 14, 2027 11:05 AM  San Francisco, CA, US (SFO)
+Arrives: Mon, Mar 15, 2027 3:20 PM   Tokyo, JP (NRT - Narita)
+Seat 41C   United Economy (K)   Boeing 777-300ER

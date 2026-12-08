@@ -143,6 +143,12 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
+            "bump_parse_usage":
+{ Args: { max_per_day: number }; Returns: boolean
+                           }
+            "import_booking":
+{ Args: { p: Json }; Returns: string[]
+                           }
             "ping":
 { Args: Record<PropertyKey, never>; Returns: string
                            }
