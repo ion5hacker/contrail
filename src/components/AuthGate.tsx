@@ -16,5 +16,5 @@ export function AuthGate({ children }: { children: ReactNode }) {
       </main>
     );
   if (loading) return <p className="grid h-full place-items-center text-muted">{t("loading")}</p>;
-  return session ? <>{children}</> : <AuthScreen />;
+  return session ? children : <AuthScreen />;
 }
