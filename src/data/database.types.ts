@@ -1,122 +1,270 @@
-// Временно написано вручную по миграциям; supabase.yml перезапишет сгенерированной версией.
-export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
-type Table<Row, Required extends keyof Row> = {
-  Row: Row;
-  Insert: Pick<Row, Required> & Partial<Omit<Row, Required>>;
-  Update: Partial<Row>;
-  Relationships: [];
-};
+export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[]
 
 export type Database = {
-  public: {
-    Tables: {
-      profiles: Table<
-        {
-          id: string;
-          display_name: string;
-          passport_name_latin: string | null;
-          locale: "ru" | "en" | "ja";
-          home_airport: string | null;
-          distance_unit: "km" | "mi";
-          ai_parsing_enabled: boolean;
-          created_at: string;
-          updated_at: string;
-        },
-        "id"
-      >;
-      loyalty_programs: Table<
-        {
-          id: string;
-          owner_id: string;
-          name: string;
-          airline_iata: string | null;
-          alliance: string | null;
-          claim_window_days: number;
-          color: string | null;
-          created_at: string;
-          updated_at: string;
-        },
-        "name"
-      >;
-      companions: Table<
-        {
-          id: string;
-          owner_id: string;
-          name: string;
-          name_normalized: string;
-          note: string | null;
-          created_at: string;
-          updated_at: string;
-        },
-        "name" | "name_normalized"
-      >;
-      documents: Table<
-        {
-          id: string;
-          owner_id: string;
-          storage_path: string;
-          original_name: string | null;
-          sha256: string;
-          parser: "ai" | "heuristic" | "manual";
-          raw_json: Json | null;
-          created_at: string;
-        },
-        "storage_path" | "sha256"
-      >;
-      bookings: Table<
-        {
-          id: string;
-          owner_id: string;
-          document_id: string | null;
-          pnr: string | null;
-          ticket_numbers: string[];
-          issuing_airline: string | null;
-          booked_at: string | null;
-          created_at: string;
-          updated_at: string;
-        },
-        never
-      >;
-      flights: Table<
-        {
-          id: string;
-          owner_id: string;
-          booking_id: string | null;
-          dep_iata: string;
-          arr_iata: string;
-          dep_local: string;
-          arr_local: string | null;
-          dep_tz: string | null;
-          arr_tz: string | null;
-          marketing_airline: string;
-          marketing_flight_no: string;
-          operating_airline: string | null;
-          operating_flight_no: string | null;
-          cabin: "economy" | "premium" | "business" | "first";
-          fare_class: string | null;
-          seat: string | null;
-          aircraft: string | null;
-          status: "planned" | "flown" | "cancelled";
-          distance_km: number | null;
-          duration_min: number | null;
-          notes: string | null;
-          miles_status: "none" | "not_claimed" | "claimed" | "credited";
-          miles_amount: number | null;
-          loyalty_program_id: string | null;
-          created_at: string;
-          updated_at: string;
-        },
-        "dep_iata" | "arr_iata" | "dep_local" | "marketing_airline" | "marketing_flight_no"
-      >;
-      flight_companions: Table<
-        { flight_id: string; companion_id: string },
-        "flight_id" | "companion_id"
-      >;
-    };
-    Views: Record<string, never>;
-    Functions: { ping: { Args: Record<string, never>; Returns: string } };
-    Enums: Record<string, never>;
-    CompositeTypes: Record<string, never>;
-  };
-};
+  // Allows to automatically instantiate createClient with right options
+  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
+  __InternalSupabase: {
+    PostgrestVersion: '17.1'
+  }
+  "public": {
+          Tables: {
+            "bookings": {
+                  Row: {
+                    "booked_at": string | null,"created_at": string,"document_id": string | null,"id": string,"issuing_airline": string | null,"owner_id": string,"pnr": string | null,"ticket_numbers": (string)[],"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "booked_at"?: string | null,"created_at"?: string,"document_id"?: string | null,"id"?: string,"issuing_airline"?: string | null,"owner_id"?: string,"pnr"?: string | null,"ticket_numbers"?: (string)[],"updated_at"?: string
+                  }
+                  Update: {
+                    "booked_at"?: string | null,"created_at"?: string,"document_id"?: string | null,"id"?: string,"issuing_airline"?: string | null,"owner_id"?: string,"pnr"?: string | null,"ticket_numbers"?: (string)[],"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "bookings_document_id_fkey"
+      columns: ["document_id"]
+isOneToOne: false
+      referencedRelation: "documents"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"companions": {
+                  Row: {
+                    "created_at": string,"id": string,"name": string,"name_normalized": string,"note": string | null,"owner_id": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: string,"name": string,"name_normalized": string,"note"?: string | null,"owner_id"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: string,"name"?: string,"name_normalized"?: string,"note"?: string | null,"owner_id"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"documents": {
+                  Row: {
+                    "created_at": string,"id": string,"original_name": string | null,"owner_id": string,"parser": string,"raw_json": Json | null,"sha256": string,"storage_path": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: string,"original_name"?: string | null,"owner_id"?: string,"parser"?: string,"raw_json"?: Json | null,"sha256": string,"storage_path": string
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: string,"original_name"?: string | null,"owner_id"?: string,"parser"?: string,"raw_json"?: Json | null,"sha256"?: string,"storage_path"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"flight_companions": {
+                  Row: {
+                    "companion_id": string,"flight_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "companion_id": string,"flight_id": string
+                  }
+                  Update: {
+                    "companion_id"?: string,"flight_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "flight_companions_companion_id_fkey"
+      columns: ["companion_id"]
+isOneToOne: false
+      referencedRelation: "companions"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "flight_companions_flight_id_fkey"
+      columns: ["flight_id"]
+isOneToOne: false
+      referencedRelation: "flights"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"flights": {
+                  Row: {
+                    "aircraft": string | null,"arr_iata": string,"arr_local": string | null,"arr_tz": string | null,"booking_id": string | null,"cabin": string,"created_at": string,"dep_iata": string,"dep_local": string,"dep_tz": string | null,"distance_km": number | null,"duration_min": number | null,"fare_class": string | null,"id": string,"loyalty_program_id": string | null,"marketing_airline": string,"marketing_flight_no": string,"miles_amount": number | null,"miles_status": string,"notes": string | null,"operating_airline": string | null,"operating_flight_no": string | null,"owner_id": string,"seat": string | null,"status": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "aircraft"?: string | null,"arr_iata": string,"arr_local"?: string | null,"arr_tz"?: string | null,"booking_id"?: string | null,"cabin"?: string,"created_at"?: string,"dep_iata": string,"dep_local": string,"dep_tz"?: string | null,"distance_km"?: number | null,"duration_min"?: number | null,"fare_class"?: string | null,"id"?: string,"loyalty_program_id"?: string | null,"marketing_airline": string,"marketing_flight_no": string,"miles_amount"?: number | null,"miles_status"?: string,"notes"?: string | null,"operating_airline"?: string | null,"operating_flight_no"?: string | null,"owner_id"?: string,"seat"?: string | null,"status"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "aircraft"?: string | null,"arr_iata"?: string,"arr_local"?: string | null,"arr_tz"?: string | null,"booking_id"?: string | null,"cabin"?: string,"created_at"?: string,"dep_iata"?: string,"dep_local"?: string,"dep_tz"?: string | null,"distance_km"?: number | null,"duration_min"?: number | null,"fare_class"?: string | null,"id"?: string,"loyalty_program_id"?: string | null,"marketing_airline"?: string,"marketing_flight_no"?: string,"miles_amount"?: number | null,"miles_status"?: string,"notes"?: string | null,"operating_airline"?: string | null,"operating_flight_no"?: string | null,"owner_id"?: string,"seat"?: string | null,"status"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "flights_booking_id_fkey"
+      columns: ["booking_id"]
+isOneToOne: false
+      referencedRelation: "bookings"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "flights_loyalty_program_id_fkey"
+      columns: ["loyalty_program_id"]
+isOneToOne: false
+      referencedRelation: "loyalty_programs"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"loyalty_programs": {
+                  Row: {
+                    "airline_iata": string | null,"alliance": string | null,"claim_window_days": number,"color": string | null,"created_at": string,"id": string,"name": string,"owner_id": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "airline_iata"?: string | null,"alliance"?: string | null,"claim_window_days"?: number,"color"?: string | null,"created_at"?: string,"id"?: string,"name": string,"owner_id"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "airline_iata"?: string | null,"alliance"?: string | null,"claim_window_days"?: number,"color"?: string | null,"created_at"?: string,"id"?: string,"name"?: string,"owner_id"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"profiles": {
+                  Row: {
+                    "ai_parsing_enabled": boolean,"created_at": string,"display_name": string,"distance_unit": string,"home_airport": string | null,"id": string,"locale": string,"passport_name_latin": string | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "ai_parsing_enabled"?: boolean,"created_at"?: string,"display_name"?: string,"distance_unit"?: string,"home_airport"?: string | null,"id": string,"locale"?: string,"passport_name_latin"?: string | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "ai_parsing_enabled"?: boolean,"created_at"?: string,"display_name"?: string,"distance_unit"?: string,"home_airport"?: string | null,"id"?: string,"locale"?: string,"passport_name_latin"?: string | null,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                }
+          }
+          Views: {
+            [_ in never]: never
+          }
+          Functions: {
+            "ping":
+{ Args: Record<PropertyKey, never>; Returns: string
+                           }
+          }
+          Enums: {
+            [_ in never]: never
+          }
+          CompositeTypes: {
+            [_ in never]: never
+          }
+        }
+}
+
+type DatabaseWithoutInternals = Omit<Database, '__InternalSupabase'>
+
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
+
+export type Tables<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
+    : never = never
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
+      Row: infer R
+    }
+    ? R
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+  ? (DefaultSchema["Tables"] & DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+      Row: infer R
+    }
+    ? R
+    : never
+  : never
+
+export type TablesInsert<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never = never
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Insert: infer I
+    }
+    ? I
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+  ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+      Insert: infer I
+    }
+    ? I
+    : never
+  : never
+
+export type TablesUpdate<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never = never
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Update: infer U
+    }
+    ? U
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+  ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+      Update: infer U
+    }
+    ? U
+    : never
+  : never
+
+export type Enums<
+  DefaultSchemaEnumNameOrOptions extends
+    | keyof DefaultSchema["Enums"]
+    | { schema: keyof DatabaseWithoutInternals },
+  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
+    : never = never
+> = DefaultSchemaEnumNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
+  ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
+  : never
+
+export type CompositeTypes<
+  PublicCompositeTypeNameOrOptions extends
+    | keyof DefaultSchema["CompositeTypes"]
+    | { schema: keyof DatabaseWithoutInternals },
+  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+    : never = never
+> = PublicCompositeTypeNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
+  ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
+  : never
+
+export const Constants = {
+  "public": {
+          Enums: {
+            
+          }
+        }
+} as const
