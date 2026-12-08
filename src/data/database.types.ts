@@ -123,6 +123,20 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"parse_usage": {
+                  Row: {
+                    "count": number,"day": string,"owner_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "count"?: number,"day"?: string,"owner_id": string
+                  }
+                  Update: {
+                    "count"?: number,"day"?: string,"owner_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"profiles": {
                   Row: {
                     "ai_parsing_enabled": boolean,"created_at": string,"display_name": string,"distance_unit": string,"home_airport": string | null,"id": string,"locale": string,"passport_name_latin": string | null,"updated_at": string
@@ -144,12 +158,12 @@ isOneToOne: false
           }
           Functions: {
             "bump_parse_usage":
-{ Args: { max_per_day: number }; Returns: boolean
-                           }
-            "import_booking":
-{ Args: { p: Json }; Returns: string[]
-                           }
-            "ping":
+{ Args: { "max_per_day": number }; Returns: boolean
+                           },
+"import_booking":
+{ Args: { "p": Json }; Returns: (string)[]
+                           },
+"ping":
 { Args: Record<PropertyKey, never>; Returns: string
                            }
           }
