@@ -1,7 +1,14 @@
 import type { Session } from "@supabase/supabase-js";
 import { useEffect, useState } from "react";
-import type { StrKey } from "../lib/strings";
 import { supabase } from "./supabase";
+
+export type ErrKey =
+  | "errInvalid"
+  | "errExists"
+  | "errWeak"
+  | "errClosed"
+  | "errNetwork"
+  | "errGeneric";
 
 export type AuthState = { loading: boolean; session: Session | null };
 
@@ -24,7 +31,7 @@ export function useSession(): AuthState {
   return state;
 }
 
-export function errorKey(e: { message?: string; status?: number; code?: string } | null): StrKey {
+export function errorKey(e: { message?: string; status?: number; code?: string } | null): ErrKey {
   const m = (e?.message ?? "").toLowerCase();
   const c = e?.code ?? "";
   if (c === "invalid_credentials" || m.includes("invalid login")) return "errInvalid";
@@ -35,13 +42,13 @@ export function errorKey(e: { message?: string; status?: number; code?: string }
   return "errGeneric";
 }
 
-export async function signIn(email: string, password: string): Promise<StrKey | null> {
+export async function signIn(email: string, password: string): Promise<ErrKey | null> {
   if (!supabase) return "errGeneric";
   const { error } = await supabase.auth.signInWithPassword({ email, password });
   return error ? errorKey(error) : null;
 }
 
-export async function signUp(email: string, password: string): Promise<StrKey | null> {
+export async function signUp(email: string, password: string): Promise<ErrKey | null> {
   if (!supabase) return "errGeneric";
   const { data, error } = await supabase.auth.signUp({ email, password });
   if (error) return errorKey(error);

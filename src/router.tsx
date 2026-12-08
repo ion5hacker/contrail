@@ -6,20 +6,29 @@ import {
   Outlet,
   redirect,
 } from "@tanstack/react-router";
+import { Fragment } from "react";
 import { AuthGate } from "./components/AuthGate";
 import { TabBar } from "./components/TabBar";
+import { useLocale } from "./lib/i18n";
+import { About } from "./routes/About";
 import { Flights } from "./routes/Flights";
 import { Profile } from "./routes/Profile";
 import { Globe, Import, Stats } from "./routes/Stubs";
 
-const root = createRootRoute({
-  component: () => (
+// key={locale}: смена языка мгновенно перерисовывает весь интерфейс.
+function Root() {
+  const locale = useLocale();
+  return (
     <AuthGate>
-      <Outlet />
-      <TabBar />
+      <Fragment key={locale}>
+        <Outlet />
+        <TabBar />
+      </Fragment>
     </AuthGate>
-  ),
-});
+  );
+}
+
+const root = createRootRoute({ component: Root });
 const r = <P extends string>(path: P, component: () => React.JSX.Element) =>
   createRoute({ getParentRoute: () => root, path, component });
 
@@ -38,6 +47,7 @@ const routeTree = root.addChildren([
   r("/stats", Stats),
   r("/profile", Profile),
   r("/import", Import),
+  r("/about", About),
 ]);
 
 export const router = createRouter({

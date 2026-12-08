@@ -1,17 +1,18 @@
 import { Placeholder, Screen } from "../components/Screen";
+import { m } from "../lib/i18n";
 
 export const Globe = () => (
-  <Screen title="Глобус">
-    <Placeholder text="3D-глобус с маршрутами появится на этапе 6." />
+  <Screen title={m.tabGlobe()}>
+    <Placeholder text={m.globeSoon()} />
   </Screen>
 );
 export const Stats = () => (
-  <Screen title="Статистика">
-    <Placeholder text="Статистика и итоги года появятся на этапе 7." />
+  <Screen title={m.tabStats()}>
+    <Placeholder text={m.statsSoon()} />
   </Screen>
 );
 export const Import = () => (
-  <Screen title="Импорт">
-    <Placeholder text="Импорт PDF-билетов появится на этапе 5." />
+  <Screen title={m.importTitle()}>
+    <Placeholder text={m.importSoon()} />
   </Screen>
 );
