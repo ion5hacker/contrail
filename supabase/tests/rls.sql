@@ -64,6 +64,41 @@ begin
   end;
 end $$;
 
+-- импорт брони (этап 5): A импортирует, B не может объединить с рейсом A
+reset role;
+set local role authenticated;
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000a1","role":"authenticated"}', true);
+do $$
+declare ids uuid[];
+begin
+  ids := public.import_booking('{
+    "document": {"storage_path": "x/abc.pdf", "original_name": "t.pdf", "sha256": "abc", "parser": "heuristic"},
+    "booking": {"pnr": "ABC123", "ticket_numbers": ["5551234567890"], "issuing_airline": "SU"},
+    "new_companions": [{"key": "0", "name": "Anna", "name_normalized": "anna"}],
+    "flights": [{"action": "new", "input": {"dep_iata": "SVO", "arr_iata": "LED",
+      "dep_local": "2027-01-02T10:00:00", "marketing_airline": "SU", "marketing_flight_no": "10"},
+      "companions": ["new:0"]}]
+  }'::jsonb);
+  if array_length(ids, 1) <> 1 then raise exception 'import_booking returned %', ids; end if;
+  if (select count(*) from public.flight_companions) <> 1 then raise exception 'companion not linked'; end if;
+  if (select count(*) from public.bookings where pnr = 'ABC123') <> 1 then raise exception 'no booking'; end if;
+  if not public.bump_parse_usage(1) then raise exception 'limit: first call must pass'; end if;
+  if public.bump_parse_usage(1) then raise exception 'limit: second call must fail'; end if;
+end $$;
+select set_config('test.fid', (select id::text from public.flights where marketing_flight_no = '10'), true);
+
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000b2","role":"authenticated"}', true);
+do $$
+declare fid uuid := current_setting('test.fid')::uuid;
+begin
+  begin
+    perform public.import_booking(jsonb_build_object('booking', '{}'::jsonb, 'flights',
+      jsonb_build_array(jsonb_build_object('action', 'merge', 'existing_id', fid, 'input', '{}'::jsonb))));
+    raise exception 'B merged into A flight';
+  exception when no_data_found then null;
+  end;
+end $$;
+
 -- anon ничего не видит
 reset role;
 set local role anon;
