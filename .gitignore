@@ -7,3 +7,5 @@ dist
 coverage
 test-results
 .vite
+src/paraglide
+project.inlang/cache

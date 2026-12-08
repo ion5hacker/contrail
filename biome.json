@@ -7,7 +7,10 @@
       "*.ts",
       "*.json",
       "!**/pnpm-lock.yaml",
-      "!src/data/database.types.ts"
+      "!src/data/database.types.ts",
+      "!src/paraglide",
+      "!public/data",
+      "!project.inlang"
     ]
   },
   "formatter": {

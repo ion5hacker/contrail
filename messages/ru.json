@@ -1,0 +1,112 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "signIn": "Войти",
+  "signUp": "Создать аккаунт",
+  "email": "Эл. почта",
+  "password": "Пароль",
+  "haveAccount": "Уже есть аккаунт? Войти",
+  "noAccount": "Нет аккаунта? Зарегистрироваться",
+  "welcome": "Журнал ваших перелётов",
+  "signOut": "Выйти",
+  "account": "Аккаунт",
+  "loading": "Загрузка…",
+  "notConfigured": "Сервер ещё не подключён",
+  "notConfiguredHint": "Не заданы SUPABASE_URL и SUPABASE_PUBLISHABLE_KEY в GitHub Variables. После добавления запустите деплой заново.",
+  "errInvalid": "Неверная почта или пароль",
+  "errExists": "Этот адрес уже зарегистрирован",
+  "errWeak": "Пароль слишком короткий (минимум 8 символов)",
+  "errClosed": "Регистрация закрыта",
+  "errGeneric": "Не получилось. Проверьте сеть и попробуйте ещё раз",
+  "errNetwork": "Нет связи с сервером",
+  "navLabel": "Навигация",
+  "tabFlights": "Перелёты",
+  "tabGlobe": "Глобус",
+  "tabStats": "Статистика",
+  "tabProfile": "Профиль",
+  "addTicket": "Добавить билет",
+  "importTitle": "Импорт",
+  "flightArc": "Дуга перелёта",
+  "flightsEmptyTitle": "Пока ни одного рейса",
+  "flightsEmptyText": "Загрузите маршрутную квитанцию — остальное мы сделаем сами.",
+  "flightsEmptyCta": "Загрузить первый билет",
+  "globeSoon": "3D-глобус с маршрутами появится на этапе 6.",
+  "statsSoon": "Статистика и итоги года появятся на этапе 7.",
+  "importSoon": "Импорт PDF-билетов появится на этапе 5.",
+  "theme": "Тема оформления",
+  "themeSystem": "Системная",
+  "themeDark": "Тёмная",
+  "themeLight": "Светлая",
+  "language": "Язык",
+  "distanceUnit": "Расстояния",
+  "unitKm": "Километры",
+  "unitMi": "Мили",
+  "homeAirport": "Домашний аэропорт",
+  "notSet": "Не выбран",
+  "change": "Изменить",
+  "clear": "Сбросить",
+  "cancel": "Отмена",
+  "searchAirport": "Код, город или аэропорт",
+  "noResults": "Ничего не найдено",
+  "loadFailed": "Не удалось загрузить справочник",
+  "about": "О приложении",
+  "back": "Назад",
+  "aboutText": "Contrail — личный журнал авиаперелётов: билеты, маршруты, мили и статистика.",
+  "version": "Версия {version}",
+  "dataSources": "Источники данных",
+  "srcAirports": "Аэропорты и координаты",
+  "srcAirlines": "Авиакомпании",
+  "srcNames": "Названия на русском и японском",
+  "srcTz": "Часовые пояса",
+  "srcFonts": "Шрифты и иконки",
+  "dataUpdated": "Справочники обновлены {date}",
+  "durationHm": "{h} ч {min} мин",
+  "durationM": "{min} мин",
+  "airportsCount": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} аэропорт",
+        "countPlural=few": "{count} аэропорта",
+        "countPlural=*": "{count} аэропортов"
+      }
+    }
+  ],
+  "airlinesCount": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} авиакомпания",
+        "countPlural=few": "{count} авиакомпании",
+        "countPlural=*": "{count} авиакомпаний"
+      }
+    }
+  ],
+  "flightsCount": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} перелёт",
+        "countPlural=few": "{count} перелёта",
+        "countPlural=*": "{count} перелётов"
+      }
+    }
+  ]
+}

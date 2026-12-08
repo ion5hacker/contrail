@@ -1,15 +1,16 @@
 import { Link } from "@tanstack/react-router";
 import { Screen } from "../components/Screen";
+import { m } from "../lib/i18n";
 
 export function Flights() {
   return (
-    <Screen title="Перелёты">
+    <Screen title={m.tabFlights()}>
       <div className="flex flex-1 flex-col items-center justify-center gap-6 pb-10 text-center">
         <svg
           viewBox="0 0 240 140"
           className="w-72 max-w-full"
           role="img"
-          aria-label="Дуга перелёта"
+          aria-label={m.flightArc()}
         >
           <defs>
             <linearGradient id="trail" x1="0" x2="1">
@@ -38,16 +39,14 @@ export function Flights() {
           <circle cx="24" cy="118" r="4" fill="#38bdf8" />
         </svg>
         <div>
-          <h2 className="text-xl font-semibold">Пока ни одного рейса</h2>
-          <p className="mt-1 text-muted">
-            Загрузите маршрутную квитанцию — остальное мы сделаем сами.
-          </p>
+          <h2 className="text-xl font-semibold">{m.flightsEmptyTitle()}</h2>
+          <p className="mt-1 text-muted">{m.flightsEmptyText()}</p>
         </div>
         <Link
           to="/import"
           className="rounded-pill bg-linear-to-r from-accent to-accent2 px-6 py-3.5 font-semibold text-on-accent shadow-card active:scale-95 transition-transform"
         >
-          Загрузить первый билет
+          {m.flightsEmptyCta()}
         </Link>
       </div>
     </Screen>

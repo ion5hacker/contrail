@@ -5,14 +5,16 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "dev": "pnpm i18n && vite",
+    "build": "pnpm i18n && tsc --noEmit && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "pnpm i18n && tsc --noEmit",
     "lint": "biome check .",
-    "test": "vitest run",
+    "test": "pnpm i18n && vitest run",
     "check": "pnpm typecheck && pnpm lint && pnpm test",
-    "assets": "node scripts/gen-assets.mjs"
+    "assets": "node scripts/gen-assets.mjs",
+    "i18n": "paraglide-js compile --project ./project.inlang --outdir ./src/paraglide --strategy localStorage preferredLanguage baseLocale --silent --no-emit-readme --no-emit-prettier-ignore",
+    "reference": "node scripts/build-reference-data.ts"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.1",
@@ -26,6 +28,8 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",
+    "@inlang/paraglide-js": "^3.5.0",
+    "@photostructure/tz-lookup": "^11.8.0",
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",

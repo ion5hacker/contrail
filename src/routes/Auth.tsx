@@ -1,14 +1,16 @@
 import { Plane } from "lucide-react";
 import { type FormEvent, useState } from "react";
-import { signIn, signUp } from "../data/auth";
-import { type StrKey, t } from "../lib/strings";
+import { LanguagePicker } from "../components/LanguagePicker";
+import { type ErrKey, signIn, signUp } from "../data/auth";
+import { m, useLocale } from "../lib/i18n";
 
 export function AuthScreen() {
+  useLocale();
   const [mode, setMode] = useState<"in" | "up">("in");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
-  const [err, setErr] = useState<StrKey | null>(null);
+  const [err, setErr] = useState<ErrKey | null>(null);
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -33,7 +35,7 @@ export function AuthScreen() {
           <Plane size={32} />
         </div>
         <h1 className="text-3xl font-bold tracking-tight">Contrail</h1>
-        <p className="text-muted">{t("welcome")}</p>
+        <p className="text-muted">{m.welcome()}</p>
       </div>
       <form onSubmit={submit} className="glass flex flex-col gap-3 rounded-card p-5">
         <input
@@ -44,8 +46,8 @@ export function AuthScreen() {
           autoCapitalize="none"
           autoCorrect="off"
           required
-          placeholder={t("email")}
-          aria-label={t("email")}
+          placeholder={m.email()}
+          aria-label={m.email()}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
@@ -55,14 +57,14 @@ export function AuthScreen() {
           autoComplete={mode === "in" ? "current-password" : "new-password"}
           minLength={8}
           required
-          placeholder={t("password")}
-          aria-label={t("password")}
+          placeholder={m.password()}
+          aria-label={m.password()}
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
         {err && (
           <p role="alert" className="text-sm text-red-400">
-            {t(err)}
+            {m[err]()}
           </p>
         )}
         <button
@@ -70,7 +72,7 @@ export function AuthScreen() {
           disabled={busy}
           className="rounded-2xl bg-linear-to-br from-accent to-accent2 py-3.5 text-base font-semibold text-on-accent transition-transform active:scale-[0.98] disabled:opacity-60"
         >
-          {mode === "in" ? t("signIn") : t("signUp")}
+          {mode === "in" ? m.signIn() : m.signUp()}
         </button>
         <button
           type="button"
@@ -80,9 +82,10 @@ export function AuthScreen() {
           }}
           className="py-1 text-sm text-muted"
         >
-          {mode === "in" ? t("noAccount") : t("haveAccount")}
+          {mode === "in" ? m.noAccount() : m.haveAccount()}
         </button>
       </form>
+      <LanguagePicker compact className="mt-6" />
     </main>
   );
 }
