@@ -2,7 +2,12 @@ import type { Database } from "./database.types";
 import { supabase } from "./supabase";
 
 export type Profile = Database["public"]["Tables"]["profiles"]["Row"];
-export type ProfilePatch = Partial<Pick<Profile, "locale" | "home_airport" | "distance_unit">>;
+export type ProfilePatch = Partial<
+  Pick<
+    Profile,
+    "locale" | "home_airport" | "distance_unit" | "passport_name_latin" | "ai_parsing_enabled"
+  >
+>;
 
 export async function fetchProfile(): Promise<Profile | null> {
   if (!supabase) return null;
