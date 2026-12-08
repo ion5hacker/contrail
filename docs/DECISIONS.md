@@ -1,0 +1,11 @@
+# Решения
+2026-12-08 — `gh api` частично доступен в песочнице (чтение репозитория работает, `/pages` и запуск воркфлоу — нет) — прокси блокирует часть путей; поэтому Pages включает Влад вручную, PR/мердж — через `gh api` где разрешено.
+2026-12-08 — Pages: source «GitHub Actions», включается Владом (1 минута) — токен Actions не может включать Pages сам.
+2026-12-08 — Vite 8 + React 19 + Tailwind v4 + TS strict + Biome 2 + Vitest, пакеты последних версий — по плану.
+2026-12-08 — Тема: `data-theme` на `<html>` + inline-скрипт в index.html (без мигания), выбор в localStorage `contrail.theme`.
+2026-12-08 — Шрифты: @fontsource-variable (Inter, JetBrains Mono) self-hosted; greek/vietnamese исключены из precache SW.
+2026-12-08 — Иконки и splash (10 размеров iPhone) генерируются `pnpm assets` (sharp) из SVG-кода в scripts/gen-assets.mjs, результат коммитится.
+2026-12-08 — Роутер: TanStack Router hash history, `defaultViewTransition: true`; `/` → редирект на `/flights`.
+2026-12-08 — Публичные значения Supabase передаются в сборку из GitHub Variables (`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`) — они не секретные.
+2026-12-08 — Двойной тап-зум отключён глобально через `touch-action: manipulation`.
+2026-12-08 — Добавлен ci.yml (check+build на ветках и PR), deploy.yml — только main.
