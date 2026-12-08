@@ -1,11 +1,15 @@
 import { Link } from "@tanstack/react-router";
 import { BarChart3, Globe2, Plane, Plus, User } from "lucide-react";
+import { useFlights } from "../data/queries";
+import { needsMiles } from "../lib/flights";
 import { m } from "../lib/i18n";
 
 const tab = "flex flex-1 flex-col items-center gap-1 py-2 text-[11px] text-muted transition-colors";
 const active = { className: "text-accent" };
 
 export function TabBar() {
+  const now = Date.now();
+  const todo = (useFlights().data ?? []).filter((f) => needsMiles(f, now)).length;
   return (
     <nav
       aria-label={m.navLabel()}
@@ -13,7 +17,19 @@ export function TabBar() {
       style={{ bottom: "max(env(safe-area-inset-bottom), 12px)" }}
     >
       <Link to="/flights" className={tab} activeProps={active}>
-        <Plane size={22} /> {m.tabFlights()}
+        <span className="relative">
+          <Plane size={22} />
+          {todo > 0 && (
+            <span
+              role="status"
+              aria-label={m.unclaimedBanner({ count: todo })}
+              className="absolute -top-1.5 -right-2.5 grid min-w-4 place-items-center rounded-full bg-amber-500 px-1 text-[10px] font-bold text-black"
+            >
+              {todo}
+            </span>
+          )}
+        </span>
+        {m.tabFlights()}
       </Link>
       <Link to="/globe" className={tab} activeProps={active}>
         <Globe2 size={22} /> {m.tabGlobe()}

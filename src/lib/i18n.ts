@@ -59,3 +59,14 @@ export function formatDuration(minutes: number, locale: Locale = getLocale()): s
   const sign = minutes < 0 ? "−" : "";
   return sign + (h ? m.durationHm({ h, min }, { locale }) : m.durationM({ min }, { locale }));
 }
+
+/** Дата из местного времени «YYYY-MM-DDTHH:mm» без сдвига поясом устройства. */
+export function formatLocalDate(
+  local: string,
+  opts: Intl.DateTimeFormatOptions = { dateStyle: "medium" },
+  locale: Locale = getLocale(),
+): string {
+  return formatDate(`${local.slice(0, 10)}T12:00:00Z`, { ...opts, timeZone: "UTC" }, locale);
+}
+
+export const localTime = (local: string | null | undefined) => local?.slice(11, 16) ?? "";

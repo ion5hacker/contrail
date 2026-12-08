@@ -1,14 +1,17 @@
 import { Link } from "@tanstack/react-router";
-import { ChevronRight, Info, Monitor, Moon, Sun } from "lucide-react";
-import { type ReactNode, useEffect, useState } from "react";
+import { ChevronRight, Info, Monitor, Moon, Sun, Users } from "lucide-react";
+import { type ReactNode, useState } from "react";
 import { AirportPicker } from "../components/AirportPicker";
 import { LanguagePicker } from "../components/LanguagePicker";
+import { LoyaltyPrograms } from "../components/LoyaltyPrograms";
 import { Screen } from "../components/Screen";
 import { signOut, useSession } from "../data/auth";
-import { fetchProfile, updateProfile } from "../data/profile";
+import { type ProfilePatch, updateProfile } from "../data/profile";
+import { qc, useAirports } from "../data/queries";
+import { useProfile } from "../data/useProfile";
 import type { DistanceUnit } from "../lib/geo";
 import { m, useLocale } from "../lib/i18n";
-import { type Airport, airportLabel, loadAirports } from "../lib/reference";
+import { airportLabel } from "../lib/reference";
 import { setPref, type ThemePref, useThemePref } from "../lib/theme";
 
 const themes: { v: ThemePref; label: () => string; Icon: typeof Sun }[] = [
@@ -35,31 +38,20 @@ export function Profile() {
   const pref = useThemePref();
   const locale = useLocale();
   const { session } = useSession();
-  const [unit, setUnit] = useState<DistanceUnit>("km");
-  const [home, setHome] = useState<string | null>(null);
-  const [homeAirport, setHomeAirport] = useState<Airport | null>(null);
+  const profile = useProfile().data;
+  const airports = useAirports().data;
   const [picking, setPicking] = useState(false);
+  const unit: DistanceUnit = profile?.distance_unit === "mi" ? "mi" : "km";
+  const home = profile?.home_airport ?? null;
+  const homeAirport = home ? airports?.get(home) : undefined;
 
-  useEffect(() => {
-    fetchProfile().then((p) => {
-      if (!p) return;
-      setUnit(p.distance_unit === "mi" ? "mi" : "km");
-      setHome(p.home_airport);
-    });
-  }, []);
-
-  useEffect(() => {
-    if (!home) return setHomeAirport(null);
-    loadAirports().then(
-      (idx) => setHomeAirport(idx.get(home) ?? null),
-      () => {},
-    );
-  }, [home]);
-
+  const patch = (p: ProfilePatch) => {
+    qc.setQueryData(["profile"], (old: typeof profile) => (old ? { ...old, ...p } : old));
+    void updateProfile(p).then(() => qc.invalidateQueries({ queryKey: ["profile"] }));
+  };
   const saveHome = (code: string | null) => {
-    setHome(code);
     setPicking(false);
-    void updateProfile({ home_airport: code });
+    patch({ home_airport: code });
   };
   const homeText = homeAirport
     ? `${homeAirport.iata} · ${airportLabel(homeAirport, locale).city}`
@@ -121,10 +113,7 @@ export function Profile() {
               key={u}
               type="button"
               aria-pressed={unit === u}
-              onClick={() => {
-                setUnit(u);
-                void updateProfile({ distance_unit: u });
-              }}
+              onClick={() => patch({ distance_unit: u })}
               className={seg(unit === u)}
             >
               {u === "km" ? m.unitKm() : m.unitMi()}
@@ -132,6 +121,14 @@ export function Profile() {
           ))}
         </div>
       </Section>
+
+      <LoyaltyPrograms />
+
+      <Link to="/companions" className="glass mb-4 flex items-center gap-3 rounded-card p-4">
+        <Users size={20} className="text-accent" />
+        <span className="flex-1">{m.companions()}</span>
+        <ChevronRight size={20} className="text-muted" />
+      </Link>
 
       <Link to="/about" className="glass mb-4 flex items-center gap-3 rounded-card p-4">
         <Info size={20} className="text-accent" />

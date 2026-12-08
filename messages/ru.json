@@ -108,5 +108,121 @@
         "countPlural=*": "{count} перелётов"
       }
     }
+  ],
+  "add": "Добавить",
+  "addCompanion": "Новый попутчик",
+  "addFlight": "Добавить перелёт",
+  "addManually": "Добавить вручную",
+  "aircraft": "Самолёт",
+  "airline": "Авиакомпания",
+  "allAirlines": "Авиакомпании",
+  "allCompanions": "Попутчики",
+  "allMiles": "Мили",
+  "allYears": "Годы",
+  "alliance": "Альянс",
+  "allianceNone": "Без альянса",
+  "arrival": "Прилёт",
+  "cabin": "Класс",
+  "cabin_economy": "Эконом",
+  "cabin_premium": "Премиум-эконом",
+  "cabin_business": "Бизнес",
+  "cabin_first": "Первый",
+  "cdDays": "дн",
+  "cdHours": "ч",
+  "cdMinutes": "мин",
+  "claimBy": "Заявить мили до {date}",
+  "claimOverdue": "Срок заявки истёк {date}",
+  "claimWindow": "Срок заявки, дней",
+  "close": "Закрыть",
+  "color": "Цвет",
+  "companionName": "Имя",
+  "companions": "Попутчики",
+  "confirmDeleteCompanion": "Удалить попутчика? Перелёты останутся.",
+  "confirmDeleteFlight": "Удалить перелёт?",
+  "confirmDeleteProgram": "Удалить программу? Мили у перелётов останутся.",
+  "delete": "Удалить",
+  "departure": "Вылет",
+  "distance": "Расстояние",
+  "duration": "В пути",
+  "editFlight": "Редактирование",
+  "errDuplicate": "Этот рейс в этот день уже есть в журнале",
+  "errSave": "Не удалось сохранить. Проверьте сеть",
+  "fareClass": "Тариф (буква)",
+  "flightNo": "Номер рейса",
+  "flightNotFound": "Перелёт не найден",
+  "from": "Откуда",
+  "to": "Куда",
+  "localTimeNote": "Время местное",
+  "loyaltyPrograms": "Программы лояльности",
+  "miles": "Мили",
+  "milesAmount": "Сколько миль",
+  "milesTodo": "Мили не заявлены",
+  "miles_none": "Не копятся",
+  "miles_not_claimed": "Не заявлены",
+  "miles_claimed": "Заявлены",
+  "miles_credited": "Начислены",
+  "moreFields": "Подробнее",
+  "newFlight": "Новый перелёт",
+  "newProgram": "Новая программа",
+  "nextFlight": "Ближайший рейс",
+  "noCompanions": "Попутчиков пока нет. Добавьте их в форме перелёта.",
+  "noProgram": "Без программы",
+  "noPrograms": "Программ пока нет",
+  "notes": "Заметки",
+  "operatedBy": "Выполняет",
+  "program": "Программа",
+  "programName": "Название",
+  "resetFilters": "Сбросить",
+  "retry": "Повторить",
+  "save": "Сохранить",
+  "searchAirline": "Код или название авиакомпании",
+  "searchFlights": "Город, код или номер рейса",
+  "seat": "Место",
+  "status": "Статус",
+  "status_planned": "Запланирован",
+  "status_flown": "Выполнен",
+  "status_cancelled": "Отменён",
+  "ticketPdf": "Исходный билет (PDF)",
+  "time": "Время",
+  "together": "пролетели вместе",
+  "upcoming": "Предстоящие",
+  "errRequired": "Заполните поле",
+  "errAirport": "Выберите аэропорт",
+  "errSameAirport": "Аэропорты совпадают",
+  "errAirline": "Код из 2 символов",
+  "errFlightNo": "До 4 цифр",
+  "errArrBeforeDep": "Прилёт должен быть позже вылета",
+  "errNumber": "Только число",
+  "unclaimedBanner": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} рейс без заявленных миль",
+        "countPlural=few": "{count} рейса без заявленных миль",
+        "countPlural=*": "{count} рейсов без заявленных миль"
+      }
+    }
+  ],
+  "sharedFlights": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} совместный перелёт",
+        "countPlural=few": "{count} совместных перелёта",
+        "countPlural=*": "{count} совместных перелётов"
+      }
+    }
   ]
 }

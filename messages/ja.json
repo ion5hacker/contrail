@@ -102,5 +102,117 @@
         "countPlural=*": "{count}便"
       }
     }
+  ],
+  "add": "追加",
+  "addCompanion": "同行者を追加",
+  "addFlight": "フライトを追加",
+  "addManually": "手動で追加",
+  "aircraft": "機材",
+  "airline": "航空会社",
+  "allAirlines": "航空会社",
+  "allCompanions": "同行者",
+  "allMiles": "マイル",
+  "allYears": "年",
+  "alliance": "アライアンス",
+  "allianceNone": "なし",
+  "arrival": "到着",
+  "cabin": "クラス",
+  "cabin_economy": "エコノミー",
+  "cabin_premium": "プレミアムエコノミー",
+  "cabin_business": "ビジネス",
+  "cabin_first": "ファースト",
+  "cdDays": "日",
+  "cdHours": "時間",
+  "cdMinutes": "分",
+  "claimBy": "{date}までにマイルを申請",
+  "claimOverdue": "申請期限切れ（{date}）",
+  "claimWindow": "申請期限（日）",
+  "close": "閉じる",
+  "color": "色",
+  "companionName": "名前",
+  "companions": "同行者",
+  "confirmDeleteCompanion": "この同行者を削除しますか？フライトは残ります。",
+  "confirmDeleteFlight": "このフライトを削除しますか？",
+  "confirmDeleteProgram": "このプログラムを削除しますか？フライトのマイルは残ります。",
+  "delete": "削除",
+  "departure": "出発",
+  "distance": "距離",
+  "duration": "所要時間",
+  "editFlight": "フライトを編集",
+  "errDuplicate": "この日のこの便は既に登録されています",
+  "errSave": "保存できませんでした。通信状況を確認してください",
+  "fareClass": "予約クラス",
+  "flightNo": "便名",
+  "flightNotFound": "フライトが見つかりません",
+  "from": "出発地",
+  "to": "到着地",
+  "localTimeNote": "現地時間",
+  "loyaltyPrograms": "マイレージプログラム",
+  "miles": "マイル",
+  "milesAmount": "マイル数",
+  "milesTodo": "マイル未申請",
+  "miles_none": "対象外",
+  "miles_not_claimed": "未申請",
+  "miles_claimed": "申請済み",
+  "miles_credited": "加算済み",
+  "moreFields": "詳細",
+  "newFlight": "新しいフライト",
+  "newProgram": "新しいプログラム",
+  "nextFlight": "次のフライト",
+  "noCompanions": "同行者はまだいません。フライトの入力画面で追加できます。",
+  "noProgram": "なし",
+  "noPrograms": "プログラムはまだありません",
+  "notes": "メモ",
+  "operatedBy": "運航会社",
+  "program": "プログラム",
+  "programName": "名前",
+  "resetFilters": "リセット",
+  "retry": "再試行",
+  "save": "保存",
+  "searchAirline": "航空会社コード・名前",
+  "searchFlights": "都市・コード・便名",
+  "seat": "座席",
+  "status": "ステータス",
+  "status_planned": "予定",
+  "status_flown": "搭乗済み",
+  "status_cancelled": "欠航",
+  "ticketPdf": "元のチケット（PDF）",
+  "time": "時刻",
+  "together": "一緒に飛んだ距離",
+  "upcoming": "今後の予定",
+  "errRequired": "入力してください",
+  "errAirport": "空港を選んでください",
+  "errSameAirport": "出発地と到着地が同じです",
+  "errAirline": "2文字のコード",
+  "errFlightNo": "4桁まで",
+  "errArrBeforeDep": "到着は出発より後にしてください",
+  "errNumber": "数字のみ",
+  "unclaimedBanner": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=*": "マイル未申請のフライトが{count}件あります"
+      }
+    }
+  ],
+  "sharedFlights": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=*": "一緒に{count}便"
+      }
+    }
   ]
 }
