@@ -63,3 +63,32 @@ export function formatDistance(km: number, unit: DistanceUnit, locale: string): 
     maximumFractionDigits: 0,
   }).format(value);
 }
+
+/** Точки дуги большого круга между a и b (n отрезков). Долготы «развёрнуты» без скачка через 180°. */
+export function greatCircle(a: LatLon, b: LatLon, n = 64): LatLon[] {
+  const toV = (p: LatLon) => {
+    const la = rad(p.lat);
+    const lo = rad(p.lon);
+    return [Math.cos(la) * Math.cos(lo), Math.cos(la) * Math.sin(lo), Math.sin(la)] as const;
+  };
+  const va = toV(a);
+  const vb = toV(b);
+  const dot = Math.min(1, Math.max(-1, va[0] * vb[0] + va[1] * vb[1] + va[2] * vb[2]));
+  const w = Math.acos(dot);
+  const pts: LatLon[] = [];
+  let prevLon = a.lon;
+  for (let i = 0; i <= n; i++) {
+    const t = i / n;
+    const k1 = w ? Math.sin((1 - t) * w) / Math.sin(w) : 1 - t;
+    const k2 = w ? Math.sin(t * w) / Math.sin(w) : t;
+    const x = k1 * va[0] + k2 * vb[0];
+    const y = k1 * va[1] + k2 * vb[1];
+    const z = k1 * va[2] + k2 * vb[2];
+    let lon = (Math.atan2(y, x) * 180) / Math.PI;
+    while (lon - prevLon > 180) lon -= 360;
+    while (lon - prevLon < -180) lon += 360;
+    prevLon = lon;
+    pts.push({ lat: (Math.atan2(z, Math.hypot(x, y)) * 180) / Math.PI, lon });
+  }
+  return pts;
+}

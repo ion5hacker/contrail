@@ -1,6 +1,7 @@
-import { type ReactNode, useEffect } from "react";
+import { type ReactNode, useEffect, useRef } from "react";
 import { useSession } from "../data/auth";
 import { fetchProfile } from "../data/profile";
+import { qc } from "../data/queries";
 import { isConfigured } from "../data/supabase";
 import { changeLocale, isLocale, m } from "../lib/i18n";
 import { AuthScreen } from "../routes/Auth";
@@ -8,9 +9,13 @@ import { AuthScreen } from "../routes/Auth";
 export function AuthGate({ children }: { children: ReactNode }) {
   const { loading, session } = useSession();
   const uid = session?.user.id;
+  const prevUid = useRef(uid);
 
   // Язык из профиля — общий для всех устройств: применяем после входа.
   useEffect(() => {
+    // другой пользователь или выход — кеш прежнего не показываем
+    if (prevUid.current && prevUid.current !== uid) qc.clear();
+    prevUid.current = uid;
     if (!uid) return;
     fetchProfile().then((p) => {
       if (p && isLocale(p.locale)) changeLocale(p.locale);

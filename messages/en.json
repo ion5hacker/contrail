@@ -105,5 +105,119 @@
         "countPlural=*": "{count} flights"
       }
     }
+  ],
+  "add": "Add",
+  "addCompanion": "New companion",
+  "addFlight": "Add flight",
+  "addManually": "Add manually",
+  "aircraft": "Aircraft",
+  "airline": "Airline",
+  "allAirlines": "Airlines",
+  "allCompanions": "Companions",
+  "allMiles": "Miles",
+  "allYears": "Years",
+  "alliance": "Alliance",
+  "allianceNone": "No alliance",
+  "arrival": "Arrival",
+  "cabin": "Cabin",
+  "cabin_economy": "Economy",
+  "cabin_premium": "Premium economy",
+  "cabin_business": "Business",
+  "cabin_first": "First",
+  "cdDays": "days",
+  "cdHours": "hrs",
+  "cdMinutes": "min",
+  "claimBy": "Claim miles by {date}",
+  "claimOverdue": "Claim window closed on {date}",
+  "claimWindow": "Claim window, days",
+  "close": "Close",
+  "color": "Color",
+  "companionName": "Name",
+  "companions": "Companions",
+  "confirmDeleteCompanion": "Delete this companion? Flights will stay.",
+  "confirmDeleteFlight": "Delete this flight?",
+  "confirmDeleteProgram": "Delete this program? Miles on flights will stay.",
+  "delete": "Delete",
+  "departure": "Departure",
+  "distance": "Distance",
+  "duration": "Duration",
+  "editFlight": "Edit flight",
+  "errDuplicate": "This flight on this date is already in your log",
+  "errSave": "Couldn't save. Check your connection",
+  "fareClass": "Fare class",
+  "flightNo": "Flight no.",
+  "flightNotFound": "Flight not found",
+  "from": "From",
+  "to": "To",
+  "localTimeNote": "Local times",
+  "loyaltyPrograms": "Loyalty programs",
+  "miles": "Miles",
+  "milesAmount": "Miles",
+  "milesTodo": "Miles to claim",
+  "miles_none": "Not tracked",
+  "miles_not_claimed": "Not claimed",
+  "miles_claimed": "Claimed",
+  "miles_credited": "Credited",
+  "moreFields": "More details",
+  "newFlight": "New flight",
+  "newProgram": "New program",
+  "nextFlight": "Next flight",
+  "noCompanions": "No companions yet. Add them in the flight form.",
+  "noProgram": "No program",
+  "noPrograms": "No programs yet",
+  "notes": "Notes",
+  "operatedBy": "Operated by",
+  "program": "Program",
+  "programName": "Name",
+  "resetFilters": "Reset",
+  "retry": "Retry",
+  "save": "Save",
+  "searchAirline": "Airline code or name",
+  "searchFlights": "City, code or flight no.",
+  "seat": "Seat",
+  "status": "Status",
+  "status_planned": "Planned",
+  "status_flown": "Flown",
+  "status_cancelled": "Cancelled",
+  "ticketPdf": "Original ticket (PDF)",
+  "time": "Time",
+  "together": "flown together",
+  "upcoming": "Upcoming",
+  "errRequired": "Required",
+  "errAirport": "Choose an airport",
+  "errSameAirport": "Airports are the same",
+  "errAirline": "2-character code",
+  "errFlightNo": "Up to 4 digits",
+  "errArrBeforeDep": "Arrival must be after departure",
+  "errNumber": "Numbers only",
+  "unclaimedBanner": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} flight without claimed miles",
+        "countPlural=*": "{count} flights without claimed miles"
+      }
+    }
+  ],
+  "sharedFlights": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} flight together",
+        "countPlural=*": "{count} flights together"
+      }
+    }
   ]
 }

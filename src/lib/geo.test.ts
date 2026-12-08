@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { dayShift, flightMinutes, formatDistance, haversineKm, zonedToUtc } from "./geo";
+import {
+  dayShift,
+  flightMinutes,
+  formatDistance,
+  greatCircle,
+  haversineKm,
+  zonedToUtc,
+} from "./geo";
 
 const SVO = { lat: 55.9726, lon: 37.4146 };
 const NRT = { lat: 35.7647, lon: 140.3864 };
@@ -51,5 +58,16 @@ describe("formatDistance", () => {
     expect(formatDistance(1609.344, "mi", "en")).toBe("1,000 mi");
     expect(formatDistance(7530.4, "km", "en")).toBe("7,530 km");
     expect(formatDistance(100, "km", "ru").replace(/\s/g, " ")).toBe("100 км");
+  });
+});
+
+describe("greatCircle", () => {
+  it("ends at endpoints and unwraps the date line", () => {
+    const p = greatCircle(NRT, JFK, 32);
+    expect(p[0]?.lat).toBeCloseTo(NRT.lat, 6);
+    expect(p.at(-1)?.lat).toBeCloseTo(JFK.lat, 6);
+    expect(p.at(-1)?.lon).toBeCloseTo(JFK.lon + 360, 6);
+    // NRT–JFK идёт через север: середина выше 60°
+    expect(Math.max(...p.map((x) => x.lat))).toBeGreaterThan(60);
   });
 });

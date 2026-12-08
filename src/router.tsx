@@ -5,12 +5,17 @@ import {
   createRouter,
   Outlet,
   redirect,
+  useParams,
 } from "@tanstack/react-router";
 import { Fragment } from "react";
 import { AuthGate } from "./components/AuthGate";
+import { FlightFormHost } from "./components/FlightForm";
 import { TabBar } from "./components/TabBar";
+import { Toaster } from "./components/Toaster";
 import { useLocale } from "./lib/i18n";
 import { About } from "./routes/About";
+import { CompanionDetail, Companions } from "./routes/Companions";
+import { FlightDetail } from "./routes/FlightDetail";
 import { Flights } from "./routes/Flights";
 import { Profile } from "./routes/Profile";
 import { Globe, Import, Stats } from "./routes/Stubs";
@@ -23,7 +28,9 @@ function Root() {
       <Fragment key={locale}>
         <Outlet />
         <TabBar />
+        <FlightFormHost />
       </Fragment>
+      <Toaster />
     </AuthGate>
   );
 }
@@ -48,6 +55,23 @@ const routeTree = root.addChildren([
   r("/profile", Profile),
   r("/import", Import),
   r("/about", About),
+  r("/companions", Companions),
+  createRoute({
+    getParentRoute: () => root,
+    path: "/flights/$id",
+    component: function FlightRoute() {
+      const { id } = useParams({ from: "/flights/$id" });
+      return <FlightDetail id={id} />;
+    },
+  }),
+  createRoute({
+    getParentRoute: () => root,
+    path: "/companions/$id",
+    component: function CompanionRoute() {
+      const { id } = useParams({ from: "/companions/$id" });
+      return <CompanionDetail id={id} />;
+    },
+  }),
 ]);
 
 export const router = createRouter({
