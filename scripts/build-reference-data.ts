@@ -119,21 +119,27 @@ SELECT ?iata ?icao ?ru ?ja ?cru ?cja ?cen WHERE {
 }
 
 async function wikidataAirlines(): Promise<
-  Map<string, { icao: string; ru: string; ja: string }[]>
+  Map<string, { icao: string; ru: string; ja: string; en: string }[]>
 > {
   const rows = await sparql(`
-SELECT ?iata ?icao ?ru ?ja WHERE {
+SELECT ?iata ?icao ?ru ?ja ?en WHERE {
   ?a wdt:P229 ?iata .
   FILTER NOT EXISTS { ?a wdt:P576 [] }
   OPTIONAL { ?a wdt:P230 ?icao }
+  OPTIONAL { ?a rdfs:label ?en FILTER(LANG(?en) = "en") }
   OPTIONAL { ?a rdfs:label ?ru FILTER(LANG(?ru) = "ru") }
   OPTIONAL { ?a rdfs:label ?ja FILTER(LANG(?ja) = "ja") }
 }`);
-  const map = new Map<string, { icao: string; ru: string; ja: string }[]>();
+  const map = new Map<string, { icao: string; ru: string; ja: string; en: string }[]>();
   for (const b of rows) {
     const k = v(b, "iata");
     const list = map.get(k) ?? [];
-    list.push({ icao: v(b, "icao"), ru: clean(v(b, "ru")), ja: clean(v(b, "ja")) });
+    list.push({
+      icao: v(b, "icao"),
+      ru: clean(v(b, "ru")),
+      ja: clean(v(b, "ja")),
+      en: clean(v(b, "en")).toLowerCase(),
+    });
     map.set(k, list);
   }
   return map;
@@ -263,7 +269,8 @@ async function buildAirlines() {
     const key = `${iata}|${ic}|${name}`;
     if (seen.has(key)) continue;
     seen.add(key);
-    const w = pick(wd.get(iata), ic);
+    // Совпадение английского названия главнее (TK/THY: Turkish Airlines, а не AJet).
+    const w = pick(wd.get(iata), ic, (x) => (x.en === name.toLowerCase() ? 5 : 0));
     const row = [iata, ic, name, countries.get(country) ?? "", w?.ru ?? "", w?.ja ?? ""];
     while (row.at(-1) === "") row.pop();
     rows.push(row);
