@@ -27,3 +27,7 @@ double_confirm_changes = false
 [storage]
 enabled = true
 file_size_limit = "20MiB"
+
+# Edge Function: JWT проверяется в коде (auth.getUser) — работает и с новыми ключами подписи.
+[functions.parse-ticket]
+verify_jwt = false

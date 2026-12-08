@@ -3,6 +3,7 @@ import {
   createRootRoute,
   createRoute,
   createRouter,
+  lazyRouteComponent,
   Outlet,
   redirect,
   useParams,
@@ -18,7 +19,7 @@ import { CompanionDetail, Companions } from "./routes/Companions";
 import { FlightDetail } from "./routes/FlightDetail";
 import { Flights } from "./routes/Flights";
 import { Profile } from "./routes/Profile";
-import { Globe, Import, Stats } from "./routes/Stubs";
+import { Globe, Stats } from "./routes/Stubs";
 
 // key={locale}: смена языка мгновенно перерисовывает весь интерфейс.
 function Root() {
@@ -53,7 +54,12 @@ const routeTree = root.addChildren([
   r("/globe", Globe),
   r("/stats", Stats),
   r("/profile", Profile),
-  r("/import", Import),
+  createRoute({
+    getParentRoute: () => root,
+    path: "/import",
+    // Импорт (парсер, экран проверки) — отдельный чанк; pdf.js грузится ещё позже.
+    component: lazyRouteComponent(() => import("./routes/Import"), "Import"),
+  }),
   r("/about", About),
   r("/companions", Companions),
   createRoute({

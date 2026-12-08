@@ -43,6 +43,7 @@ export function Profile() {
   const [picking, setPicking] = useState(false);
   const unit: DistanceUnit = profile?.distance_unit === "mi" ? "mi" : "km";
   const home = profile?.home_airport ?? null;
+  const ai = profile?.ai_parsing_enabled !== false;
   const homeAirport = home ? airports?.get(home) : undefined;
 
   const patch = (p: ProfilePatch) => {
@@ -120,6 +121,45 @@ export function Profile() {
             </button>
           ))}
         </div>
+      </Section>
+
+      <Section title={m.passportName()}>
+        <input
+          key={profile?.passport_name_latin ?? ""}
+          defaultValue={profile?.passport_name_latin ?? ""}
+          placeholder="IVANOV IVAN"
+          autoCapitalize="characters"
+          autoComplete="off"
+          aria-label={m.passportName()}
+          onBlur={(e) => {
+            const v = e.target.value
+              .toUpperCase()
+              .replace(/[^A-Z' -]/g, "")
+              .replace(/\s+/g, " ")
+              .trim();
+            if (v !== (profile?.passport_name_latin ?? ""))
+              patch({ passport_name_latin: v || null });
+          }}
+          className="w-full rounded-2xl border border-line bg-surface2 px-3.5 py-3 font-mono text-base uppercase outline-none focus:border-accent"
+        />
+        <p className="mt-2 text-xs text-muted">{m.passportNameHint()}</p>
+      </Section>
+
+      <Section title={m.aiParsing()}>
+        <div className="grid grid-cols-2 gap-2">
+          {[true, false].map((on) => (
+            <button
+              key={String(on)}
+              type="button"
+              aria-pressed={ai === on}
+              onClick={() => patch({ ai_parsing_enabled: on })}
+              className={seg(ai === on)}
+            >
+              {on ? m.on() : m.off()}
+            </button>
+          ))}
+        </div>
+        <p className="mt-3 text-xs leading-relaxed text-muted">{m.aiParsingHint()}</p>
       </Section>
 
       <LoyaltyPrograms />

@@ -1,0 +1,20 @@
+Emirates
+Your booking is confirmed
+Booking reference: EK7Q2R
+
+Passenger
+MR JOHN SMITH (SMITH/JOHN MR)  e-ticket 176 2198765432
+
+Thursday, 10 June 2027
+EK 132
+Moscow (DME) 15:25
+Dubai (DXB) 21:10
+Economy Class (Q), Boeing 777-300ER
+
+Friday, 11 June 2027
+EK 318
+Dubai (DXB) 02:40
+Tokyo Narita (NRT) 17:35
+Economy Class (Q), Boeing 777-300ER
+
+Fare: AED 4,250
