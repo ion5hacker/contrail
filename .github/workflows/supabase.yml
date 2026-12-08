@@ -43,10 +43,10 @@ jobs:
           args=()
           if [ -n "$GEMINI_API_KEY" ]; then args+=("GEMINI_API_KEY=$GEMINI_API_KEY"); else echo "::warning::GEMINI_API_KEY не задан — ИИ-распознавание выключено"; fi
           if [ -n "$GEMINI_MODEL" ]; then args+=("GEMINI_MODEL=$GEMINI_MODEL"); fi
-          if [ ${#args[@]} -gt 0 ]; then supabase secrets set --project-ref "$PROJECT_REF" "${args[@]}"; fi
+          if [ ${#args[@]} -gt 0 ]; then supabase secrets set --yes "${args[@]}"; fi
       - name: Деплой функций (если есть)
         run: |
-          if ls supabase/functions/*/index.ts >/dev/null 2>&1; then supabase functions deploy --project-ref "$PROJECT_REF"; else echo "functions: нет"; fi
+          if ls supabase/functions/*/index.ts >/dev/null 2>&1; then supabase functions deploy --yes; else echo "functions: нет"; fi
       - name: Генерация типов
         run: supabase gen types typescript --project-id "$PROJECT_REF" --schema public > src/data/database.types.ts
       - name: Коммит типов

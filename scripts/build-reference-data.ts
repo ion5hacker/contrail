@@ -68,17 +68,25 @@ function parseCsv(text: string): string[][] {
 }
 
 type Binding = Record<string, { value: string } | undefined>;
-async function sparql(query: string): Promise<Binding[]> {
-  const body = new URLSearchParams({ query });
-  const text = await get(SRC.sparql, {
-    method: "POST",
-    body,
-    headers: {
-      Accept: "application/sparql-results+json",
-      "Content-Type": "application/x-www-form-urlencoded",
-    },
-  });
-  return (JSON.parse(text) as { results: { bindings: Binding[] } }).results.bindings;
+async function sparql(query: string, attempts = 3): Promise<Binding[]> {
+  for (let i = 1; ; i++) {
+    const text = await get(SRC.sparql, {
+      method: "POST",
+      body: new URLSearchParams({ query }),
+      headers: {
+        Accept: "application/sparql-results+json",
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+    });
+    try {
+      return (JSON.parse(text) as { results: { bindings: Binding[] } }).results.bindings;
+    } catch (e) {
+      // Таймаут Wikidata отдаёт обрезанный JSON с текстом ошибки — пробуем ещё раз.
+      if (i >= attempts) throw e;
+      console.warn(`SPARQL: битый ответ, повтор ${i}/${attempts - 1}`);
+      await new Promise((r) => setTimeout(r, 15000 * i));
+    }
+  }
 }
 const v = (b: Binding, k: string) => b[k]?.value ?? "";
 
