@@ -1,5 +1,6 @@
+import { useRouterState } from "@tanstack/react-router";
 import { ChevronDown, Plus } from "lucide-react";
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { DbError } from "../data/db";
 import type { Flight } from "../data/flights";
 import {
@@ -90,6 +91,10 @@ export function Segmented<T extends string>({
 
 export function FlightFormHost() {
   const cur = useStore(flightForm);
+  const path = useRouterState({ select: (st) => st.location.pathname });
+  // Переход на другой экран закрывает форму.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: реагируем только на смену пути
+  useEffect(() => flightForm.set(null), [path]);
   if (!cur) return null;
   return (
     <FlightForm
@@ -186,7 +191,7 @@ function FlightForm({ flight, onClose }: { flight?: Flight; onClose: () => void 
   const title = flight ? m.editFlight() : m.newFlight();
   if (picking)
     return (
-      <Sheet open onClose={() => setPicking(null)} title={title}>
+      <Sheet open tall onClose={() => setPicking(null)} title={title}>
         {picking === "dep" || picking === "arr" ? (
           <AirportPicker
             onPick={(a) => {

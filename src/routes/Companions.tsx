@@ -122,7 +122,9 @@ export function CompanionDetail({ id }: { id: string }) {
           </form>
           <div className="grid grid-cols-2 gap-3">
             <div className="glass rounded-card p-4">
-              <p className="text-xl font-bold">{m.sharedFlights({ count: flown.length })}</p>
+              <p className="text-lg leading-tight font-bold">
+                {m.sharedFlights({ count: flown.length })}
+              </p>
             </div>
             <div className="glass rounded-card p-4">
               <p className="text-2xl font-bold">{formatDistance(km, unit, locale)}</p>

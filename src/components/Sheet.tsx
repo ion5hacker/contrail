@@ -10,12 +10,15 @@ export function Sheet({
   title,
   children,
   footer,
+  tall,
 }: {
   open: boolean;
   onClose: () => void;
   title: string;
   children: ReactNode;
   footer?: ReactNode;
+  /** На всю высоту — поле поиска наверху, над клавиатурой. */
+  tall?: boolean;
 }) {
   useEffect(() => {
     if (!open) return;
@@ -37,7 +40,7 @@ export function Sheet({
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className="sheet-panel relative mx-auto flex max-h-[92dvh] w-full max-w-xl flex-col rounded-t-[28px] border border-line bg-bg2 shadow-card"
+        className={`sheet-panel relative mx-auto flex max-h-[92dvh] ${tall ? "h-[92dvh]" : ""} w-full max-w-xl flex-col rounded-t-[28px] border border-line bg-bg2 shadow-card`}
       >
         <header className="flex items-center gap-2 px-5 pt-3 pb-2">
           <div className="absolute top-2 left-1/2 h-1 w-10 -translate-x-1/2 rounded-full bg-line" />
