@@ -1,7 +1,14 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
   "files": {
-    "includes": ["src/**", "scripts/**", "*.ts", "*.json", "!**/pnpm-lock.yaml"]
+    "includes": [
+      "src/**",
+      "scripts/**",
+      "*.ts",
+      "*.json",
+      "!**/pnpm-lock.yaml",
+      "!src/data/database.types.ts"
+    ]
   },
   "formatter": {
     "indentStyle": "space",
