@@ -1,0 +1,36 @@
+name: Reference data
+# Пересборка справочников аэропортов и авиакомпаний: вручную, раз в месяц
+# и при изменении скрипта. Результат коммитится в main, затем запускается деплой.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 1 * *"
+  push:
+    branches: [main]
+    paths: [scripts/build-reference-data.ts]
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: reference-data
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/build-reference-data.ts
+      - name: Коммит и деплой
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A public/data src/lib/reference-files.ts
+          if git diff --cached --quiet; then echo "Без изменений"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: обновить справочники"
+          git push
+          gh workflow run deploy.yml --ref main
