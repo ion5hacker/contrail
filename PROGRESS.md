@@ -23,7 +23,7 @@
 - [x] профиль: имя латиницей, переключатель ИИ с пояснением о приватности
 - [x] смоук в Chromium с подменой Supabase: PDF → проверка → RPC (без ИИ и с ИИ), ru/ja, тёмная/светлая
 - [x] справочник: названия авиакомпаний сверяются по английскому имени (TK был «AJet»)
-- [ ] Влад: добавить GEMINI_API_KEY и запустить Supabase workflow
+- [x] GEMINI_API_KEY уже в Secrets; supabase.yml передал его в функцию, parse-ticket задеплоена (без JWT отвечает 401)
 
 ## Этап 4 — отметки
 - [x] src/data: flights, companions, loyalty, db (DbError), queries (TanStack Query, оптимистичные изменения + откат + тост)
@@ -53,7 +53,8 @@
 - Этап 5 сделан. Импорт: src/routes/Import.tsx (lazy) → src/lib/importTicket.ts (recognize/validateDrafts/saveImport) → src/components/ReviewImport.tsx. Парсер: src/lib/parser/{heuristic,review}.ts, схема — supabase/functions/_shared/ticket.ts.
 - Без GEMINI_API_KEY функция отвечает disabled → работает эвристика (с пометкой на экране проверки).
 - Долг: главный чанк ~166 KB gzip (бюджет 150; до этапа было 161) — разобрать на этапе 8 (lazy-экраны, сообщения).
-- Проверить: supabase.yml после мерджа зелёный (миграция import + деплой parse-ticket), reference-data не нужен — справочник пересобран и закоммичен.
+- supabase.yml и reference-data зелёные после мерджа (#10: `--yes` для CLI, повтор SPARQL).
+- Проверить на iPhone: реальный импорт через ИИ (в песочнице проверен только мок функции).
 - Этап 4 сделан. Форма открывается глобально: `openFlightForm(flight?)` (src/components/FlightForm.tsx), тосты — `toast()` из src/lib/store.ts.
 - Этап 5 (импорт PDF) должен создавать bookings/documents и затем перелёты через createFlight; дубликаты ловит уникальный индекс (код 23505 → errDuplicate).
 - Этап 3 сделан. Тексты UI — только в messages/{ru,en,ja}.json, в коде `m.key()` из src/lib/i18n.ts; src/paraglide генерируется (`pnpm i18n`, входит в build/check/test).
