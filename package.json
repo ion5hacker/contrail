@@ -14,7 +14,8 @@
     "check": "pnpm typecheck && pnpm lint && pnpm test",
     "assets": "node scripts/gen-assets.mjs",
     "i18n": "paraglide-js compile --project ./project.inlang --outdir ./src/paraglide --strategy localStorage preferredLanguage baseLocale --silent --no-emit-readme --no-emit-prettier-ignore",
-    "reference": "node scripts/build-reference-data.ts"
+    "reference": "node scripts/build-reference-data.ts",
+    "globe-data": "node scripts/build-globe-data.ts"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.1",

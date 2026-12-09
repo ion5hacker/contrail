@@ -57,6 +57,12 @@ export default defineConfig({
               expiration: { maxEntries: 4 },
             },
           },
+          // Текстура «Ночная Земля» (~100 KB) — только по требованию, не в precache.
+          {
+            urlPattern: /\/globe\/[\w-]+\.jpg$/,
+            handler: "StaleWhileRevalidate",
+            options: { cacheName: "globe-textures", expiration: { maxEntries: 4 } },
+          },
         ],
       },
     }),

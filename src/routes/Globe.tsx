@@ -46,6 +46,17 @@ import { airlineLabel, airportLabel } from "../lib/reference";
 import { createStore, toast, useStore } from "../lib/store";
 import { useResolvedTheme } from "../lib/theme";
 
+// 3D-движок начинает грузиться вместе с чанком экрана (в т.ч. при предзагрузке по касанию таба).
+let scene3d: Promise<typeof import("../lib/globe/scene")> | undefined;
+const loadScene = () => {
+  scene3d ??= import("../lib/globe/scene");
+  scene3d.catch(() => {
+    scene3d = undefined;
+  });
+  return scene3d;
+};
+if (typeof window !== "undefined") loadScene();
+
 // ===== настройки экрана: живут вне компонента и в localStorage =====
 type Settings = { period: Period; companion: string; by: ColorBy; style: GlobeStyle };
 const KEY = "contrail.globe";
@@ -110,6 +121,8 @@ export function periodLabel(p: Period, today: string): string {
   return m.periodAll();
 }
 
+const NO_FLIGHTS: Flight[] = [];
+
 type Card = { kind: "route"; route: GlobeRoute } | { kind: "point"; point: GlobePoint };
 type Story = { status: "making" } | { status: "ready"; file: File; url: string };
 
@@ -124,9 +137,10 @@ export function Globe() {
   const ap = useAirports().data;
   const al = useAirlines().data;
   const companions = useCompanions().data ?? [];
-  const home = useProfile().data?.home_airport;
+  const profileQ = useProfile();
+  const home = profileQ.data?.home_airport;
   const today = localToday();
-  const all = fq.data ?? [];
+  const all = fq.data ?? NO_FLIGHTS;
   const companion = companions.some((c) => c.id === st.companion) ? st.companion : "";
 
   const selected = useMemo(
@@ -156,7 +170,7 @@ export function Globe() {
     }
     let alive = true;
     let c: GlobeController | undefined;
-    import("../lib/globe/scene")
+    loadScene()
       .then((mod) => {
         if (!alive || !hostRef.current) return;
         c = mod.getGlobe();
@@ -205,10 +219,12 @@ export function Globe() {
     ctl.setData({ routes: scene.routes, points: scene.points, by: st.by, play: play?.k });
   }, [ctl, scene, st.by, play?.k]);
 
-  // Камера: наводится на выборку при первом показе и смене периода/попутчика.
+  // Камера: наводится на выборку при первом показе и смене периода/попутчика
+  // (после загрузки рейсов и профиля — иначе нацелится в пустоту).
   const selKey = `${JSON.stringify(st.period)}|${companion}`;
+  const loaded = fq.isSuccess && !profileQ.isPending;
   useEffect(() => {
-    if (!ctl || !scene || centeredFor === selKey) return;
+    if (!ctl || !scene || !loaded || centeredFor === selKey) return;
     const first = centeredFor === "";
     centeredFor = selKey;
     const hp = scene.points.find((p) => p.home);
@@ -217,7 +233,7 @@ export function Globe() {
       centerOf(scene.points.map((p) => ({ lat: p.lat, lng: p.lng, w: p.visits || 0.5 }))) ??
       (hp ? { lat: hp.lat, lon: hp.lng } : { lat: 30, lon: 40 });
     ctl.flyTo(Math.max(-50, Math.min(60, c.lat)), c.lon, ctl.fitAltitude(), first ? 0 : 1200);
-  }, [ctl, scene, selKey]);
+  }, [ctl, scene, loaded, selKey]);
 
   // ===== касания =====
   const [card, setCard] = useState<Card | null>(null);
@@ -245,11 +261,12 @@ export function Globe() {
   useEffect(() => {
     ctl?.onTap(onTap);
   }, [ctl, onTap]);
-  // карточка устаревает при смене выборки
+  // карточка и проигрывание устаревают при смене выборки
   const [cardScene, setCardScene] = useState(scene);
   if (cardScene !== scene) {
     setCardScene(scene);
     setCard(null);
+    setPlay(null);
   }
 
   // ===== подписи =====
@@ -297,14 +314,15 @@ export function Globe() {
     try {
       const { renderStory } = await import("../lib/globe/story");
       const globe = ctl.snapshot(1080);
-      const around = (scene.stats.km / 40075).toFixed(1);
+      // что на экране, то и в картинке (в т.ч. посреди проигрывания)
+      const around = (stats.km / 40075).toFixed(1);
       const blob = await renderStory({
         globe,
         mode,
         period,
-        stats: tilesOf(scene.stats),
+        stats: tiles,
         extra:
-          scene.stats.km >= 20000
+          stats.km >= 20000
             ? m.aroundEarth({ x: Number(around).toLocaleString(locale) })
             : undefined,
         legend,

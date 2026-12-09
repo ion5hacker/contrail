@@ -107,6 +107,8 @@ function createController() {
     waitForGlobeReady: true,
     animateIn: !matchMedia("(prefers-reduced-motion: reduce)").matches,
   });
+  // ретина ×3 рисуется в ×2: разница не видна, а пикселей вдвое меньше
+  globe.renderer().setPixelRatio(Math.min(2, dpr));
   const R = globe.getGlobeRadius();
   const camera = globe.camera() as PerspectiveCamera;
   const controls = globe.controls();
