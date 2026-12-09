@@ -13,4 +13,13 @@ jobs:
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
-      - run: pnpm build
+      # смоук сам собирает приложение (с подменой Supabase) — отдельная сборка не нужна
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm smoke
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke-screenshots
+          path: .smoke/
+          include-hidden-files: true
+          retention-days: 7

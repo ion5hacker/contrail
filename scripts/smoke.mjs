@@ -5,7 +5,8 @@
 // Запуск: pnpm smoke (сам собирает приложение с поддельным адресом Supabase).
 // Падает при ошибках в консоли и при невыполненных проверках.
 import { execSync } from "node:child_process";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { chromium, devices } from "playwright";
 import { preview } from "vite";
 
@@ -244,6 +245,19 @@ async function newPage(locale, theme, expiresInSec = 3600) {
 
 const shot = (page, name) => page.screenshot({ path: `${OUT}/${name}.png` });
 
+// a11y: axe-core (то же, что в Lighthouse) — серьёзные и критичные нарушения = провал.
+const AXE = readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
+async function axe(page, tag) {
+  await page.addScriptTag({ content: AXE });
+  const v = await page.evaluate(async () => {
+    const r = await window.axe.run(document, { resultTypes: ["violations"] });
+    return r.violations
+      .filter((x) => x.impact === "serious" || x.impact === "critical")
+      .map((x) => `${x.id} (${x.nodes.length}): ${x.nodes[0]?.target.join(" ")}`);
+  });
+  check(v.length === 0, `${tag}: a11y${v.length ? ` — ${v.join("; ")}` : ""}`);
+}
+
 for (const locale of process.env.SMOKE_FAST ? [] : ["ru", "en", "ja"]) {
   for (const theme of ["dark", "light"]) {
     const tag = `${locale}-${theme}`;
@@ -254,20 +268,25 @@ for (const locale of process.env.SMOKE_FAST ? [] : ["ru", "en", "ja"]) {
     check((await page.locator("html").getAttribute("lang")) === locale, `${tag}: язык`);
     await page.waitForTimeout(400);
     await shot(page, `${tag}-1-flights`);
+    await axe(page, `${tag} #/flights`);
     await card.click();
     await page.waitForURL(/#\/flights\/[0-9a-f-]+$/);
     await page.waitForTimeout(500);
     await shot(page, `${tag}-2-flight`);
+    await axe(page, `${tag} карточка`);
     await page.locator('nav a[href$="#/globe"]').click();
     await page.locator("canvas").first().waitFor({ timeout: 20000 });
     await page.waitForTimeout(2500);
     await shot(page, `${tag}-3-globe`);
+    await axe(page, `${tag} #/globe`);
     await page.locator('nav a[href$="#/stats"]').click();
     await page.waitForTimeout(1800);
     await shot(page, `${tag}-4-stats`);
+    await axe(page, `${tag} #/stats`);
     await page.locator('nav a[href$="#/profile"]').click();
     await page.waitForTimeout(500);
     await shot(page, `${tag}-5-profile`);
+    await axe(page, `${tag} #/profile`);
     // горизонтальная прокрутка = огрех вёрстки (длинные строки, японские переносы)
     for (const route of ["flights", "stats", "profile"]) {
       await page.goto(`${BASE}#/${route}`);
