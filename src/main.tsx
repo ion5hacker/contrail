@@ -7,12 +7,14 @@ import { registerSW } from "virtual:pwa-register";
 import { CACHE_BUSTER, CACHE_MAX_AGE, idbPersister, persistable } from "./data/offline";
 import { qc } from "./data/queries";
 import { syncDocument } from "./lib/i18n";
+import { warmReferenceCache } from "./lib/reference";
 import { initTheme } from "./lib/theme";
 import { router } from "./router";
 
 initTheme();
 syncDocument();
 registerSW({ immediate: true });
+warmReferenceCache();
 
 // biome-ignore lint/style/noNonNullAssertion: root exists in index.html
 createRoot(document.getElementById("root")!).render(

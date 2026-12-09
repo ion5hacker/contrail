@@ -220,3 +220,20 @@ export function airportLabel(a: Airport, locale: string): { name: string; city: 
 export function airlineLabel(a: Airline, locale: string): string {
   return (locale === "ru" ? a.nameRu : locale === "ja" ? a.nameJa : "") || a.name;
 }
+
+/**
+ * Первый визит: справочники скачаны до того, как Service Worker взял страницу под
+ * контроль, — в его кеш они не попали и в авиарежиме не откроются. Как только SW
+ * начинает управлять страницей, запрашиваем их ещё раз (из HTTP-кеша, быстро).
+ */
+export function warmReferenceCache() {
+  const sw = typeof navigator !== "undefined" ? navigator.serviceWorker : undefined;
+  if (!sw || sw.controller) return;
+  sw.addEventListener(
+    "controllerchange",
+    () => {
+      for (const f of [AIRPORTS_FILE, AIRLINES_FILE]) fetch(url(f)).catch(() => {});
+    },
+    { once: true },
+  );
+}

@@ -10,6 +10,11 @@ export class OfflineError extends Error {
   }
 }
 
+// TanStack стартует с «сеть есть» и ждёт события offline. Если приложение открыли
+// уже в авиарежиме, события не будет — берём начальное состояние у браузера.
+if (typeof navigator !== "undefined" && "onLine" in navigator)
+  onlineManager.setOnline(navigator.onLine);
+
 export const isOnline = () => onlineManager.isOnline();
 
 export function assertOnline() {

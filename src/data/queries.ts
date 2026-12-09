@@ -62,10 +62,21 @@ type Ctx = { rollback: () => void };
 const rollback = (_e: unknown, _v: unknown, ctx: Ctx | undefined) => ctx?.rollback();
 
 // ===== справочники =====
+// offlineFirst: без сети запрос всё равно идёт — файлы отдаст кеш Service Worker.
 export const useAirports = () =>
-  useQuery({ queryKey: ["ref", "airports"], queryFn: loadAirports, staleTime: Infinity });
+  useQuery({
+    queryKey: ["ref", "airports"],
+    queryFn: loadAirports,
+    staleTime: Infinity,
+    networkMode: "offlineFirst",
+  });
 export const useAirlines = () =>
-  useQuery({ queryKey: ["ref", "airlines"], queryFn: loadAirlines, staleTime: Infinity });
+  useQuery({
+    queryKey: ["ref", "airlines"],
+    queryFn: loadAirlines,
+    staleTime: Infinity,
+    networkMode: "offlineFirst",
+  });
 
 // ===== перелёты =====
 export const useFlights = () => useQuery({ queryKey: K.flights, queryFn: listFlights });
