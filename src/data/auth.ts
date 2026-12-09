@@ -12,16 +12,34 @@ export type ErrKey =
 
 export type AuthState = { loading: boolean; session: Session | null };
 
+/**
+ * Сессия из хранилища как есть — для офлайна. Если токен истёк, а обновить его нельзя
+ * (нет сети), supabase отвечает «сессии нет», хотя refresh-токен цел и лежит в хранилище.
+ * Тогда показываем журнал из офлайн-кеша; при выходе и отозванном токене supabase сам
+ * чистит хранилище — и здесь будет null.
+ */
+export function storedSession(): Session | null {
+  if (!supabase) return null;
+  const key = (supabase.auth as unknown as { storageKey?: string }).storageKey;
+  try {
+    const raw = key ? localStorage.getItem(key) : null;
+    const s = raw ? (JSON.parse(raw) as Session) : null;
+    return s?.user?.id && s.refresh_token ? s : null;
+  } catch {
+    return null;
+  }
+}
+
 export function useSession(): AuthState {
   const [state, setState] = useState<AuthState>({ loading: true, session: null });
   useEffect(() => {
     if (!supabase) return setState({ loading: false, session: null });
     let alive = true;
     supabase.auth.getSession().then(({ data }) => {
-      if (alive) setState({ loading: false, session: data.session });
+      if (alive) setState({ loading: false, session: data.session ?? storedSession() });
     });
     const { data } = supabase.auth.onAuthStateChange((_e, session) =>
-      setState({ loading: false, session }),
+      setState({ loading: false, session: session ?? storedSession() }),
     );
     return () => {
       alive = false;

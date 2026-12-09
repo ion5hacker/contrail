@@ -155,7 +155,7 @@ export function Flights() {
       }
     >
       {q.isPending && <p className="text-muted">{m.loading()}</p>}
-      {q.isError && (
+      {q.isError && !q.data && (
         <div className="glass rounded-card p-4">
           <p className="mb-2 text-red-400">{m.errNetwork()}</p>
           <button type="button" className="text-accent" onClick={() => q.refetch()}>
@@ -163,7 +163,7 @@ export function Flights() {
           </button>
         </div>
       )}
-      {q.isSuccess && !flights.length && <Empty />}
+      {q.data && !flights.length && <Empty />}
       {flights.length > 0 && (
         <>
           {searching && (

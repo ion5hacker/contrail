@@ -1,9 +1,10 @@
-import { QueryClientProvider } from "@tanstack/react-query";
+import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client";
 import { RouterProvider } from "@tanstack/react-router";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
 import { registerSW } from "virtual:pwa-register";
+import { CACHE_BUSTER, CACHE_MAX_AGE, idbPersister, persistable } from "./data/offline";
 import { qc } from "./data/queries";
 import { syncDocument } from "./lib/i18n";
 import { initTheme } from "./lib/theme";
@@ -16,8 +17,20 @@ registerSW({ immediate: true });
 // biome-ignore lint/style/noNonNullAssertion: root exists in index.html
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <QueryClientProvider client={qc}>
+    {/* Кеш журнала в IndexedDB: в авиарежиме список, карточки, глобус и статистика работают. */}
+    <PersistQueryClientProvider
+      client={qc}
+      persistOptions={{
+        persister: idbPersister,
+        maxAge: CACHE_MAX_AGE,
+        buster: CACHE_BUSTER,
+        dehydrateOptions: {
+          shouldDehydrateQuery: (q) => q.state.status === "success" && persistable(q.queryKey),
+          shouldDehydrateMutation: () => false,
+        },
+      }}
+    >
       <RouterProvider router={router} />
-    </QueryClientProvider>
+    </PersistQueryClientProvider>
   </StrictMode>,
 );

@@ -589,5 +589,8 @@
       }
     }
   ],
-  "yearReviewTitle": "Итоги {year}"
+  "yearReviewTitle": "Итоги {year}",
+  "errOffline": "Нет сети — изменения недоступны",
+  "offlineBanner": "Офлайн — показаны сохранённые данные",
+  "offlineSynced": "обновлено {time}"
 }

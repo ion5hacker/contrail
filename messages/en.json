@@ -570,5 +570,8 @@
       }
     }
   ],
-  "yearReviewTitle": "{year} in review"
+  "yearReviewTitle": "{year} in review",
+  "errOffline": "You're offline — changes are unavailable",
+  "offlineBanner": "Offline — showing saved data",
+  "offlineSynced": "updated {time}"
 }

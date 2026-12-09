@@ -132,7 +132,7 @@ export function Stats() {
         />
       </div>
 
-      {fq.isError && (
+      {fq.isError && !fq.data && (
         <div className="glass rounded-card p-4">
           <p className="mb-2 text-red-400">{m.errNetwork()}</p>
           <button type="button" className="text-accent" onClick={() => fq.refetch()}>
@@ -142,7 +142,7 @@ export function Stats() {
       )}
       {loading && <p className="text-muted">{m.loading()}</p>}
 
-      {st.tab === "miles" && fq.isSuccess && <MilesPanel flights={all} programs={programs} />}
+      {st.tab === "miles" && fq.data && <MilesPanel flights={all} programs={programs} />}
 
       {st.tab !== "miles" &&
         sel &&

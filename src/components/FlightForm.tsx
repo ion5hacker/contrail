@@ -3,6 +3,7 @@ import { ChevronDown, Plus } from "lucide-react";
 import { type ReactNode, useEffect, useState } from "react";
 import { DbError } from "../data/db";
 import type { Flight } from "../data/flights";
+import { OfflineError } from "../data/offline";
 import {
   useAirlines,
   useAirports,
@@ -43,7 +44,11 @@ export const flightForm = createStore<Flight | "new" | null>(null);
 export const openFlightForm = (f?: Flight) => flightForm.set(f ?? "new");
 
 export const saveErrorText = (e: unknown) =>
-  e instanceof DbError && e.code === "23505" ? m.errDuplicate() : m.errSave();
+  e instanceof OfflineError
+    ? m.errOffline()
+    : e instanceof DbError && e.code === "23505"
+      ? m.errDuplicate()
+      : m.errSave();
 
 const field =
   "w-full rounded-2xl border border-line bg-surface2 px-3.5 py-3 text-base outline-none focus:border-accent";
