@@ -258,3 +258,8 @@ input[type="search"]::-webkit-search-cancel-button {
     animation: none;
   }
 }
+
+/* Таб-бар: плотнее обычного стекла — под ним прокручивается текст. */
+.tabbar {
+  background: color-mix(in oklab, var(--bg-2) 92%, transparent);
+}

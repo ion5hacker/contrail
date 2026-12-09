@@ -14,7 +14,7 @@ export function TabBar() {
   return (
     <nav
       aria-label={m.navLabel()}
-      className="glass fixed inset-x-3 z-10 flex items-center rounded-[28px] px-2 shadow-card"
+      className="glass tabbar fixed inset-x-3 z-10 flex items-center rounded-[28px] px-2 shadow-card"
       style={{ bottom: "max(env(safe-area-inset-bottom), 12px)" }}
     >
       <OfflineBanner />
