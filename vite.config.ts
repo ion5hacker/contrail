@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 import pkg from "./package.json" with { type: "json" };
+import { paraglideSplit } from "./scripts/vite-paraglide-split.mjs";
 
 export default defineConfig({
   base: "/contrail/",
@@ -19,6 +20,7 @@ export default defineConfig({
   },
   plugins: [
     react(),
+    paraglideSplit(),
     tailwindcss(),
     VitePWA({
       registerType: "autoUpdate",

@@ -26,6 +26,18 @@ import { AirlinePicker, AirportPicker } from "./AirportPicker";
 import { cabinLabel, milesLabel, statusLabel } from "./BoardingPass";
 import { Sheet } from "./Sheet";
 
+/** Явная таблица вместо доступа по ключу: иначе бандлер тянет все сообщения в главный чанк. */
+const FORM_ERR: Record<FormErr, () => string> = {
+  errRequired: m.errRequired,
+  errAirport: m.errAirport,
+  errSameAirport: m.errSameAirport,
+  errAirline: m.errAirline,
+  errFlightNo: m.errFlightNo,
+  errArrBeforeDep: m.errArrBeforeDep,
+  errNumber: m.errNumber,
+};
+export const formErrText = (e: FormErr) => FORM_ERR[e]();
+
 /** Глобально: какая форма открыта (null — закрыта, "new" — новый перелёт). */
 export const flightForm = createStore<Flight | "new" | null>(null);
 export const openFlightForm = (f?: Flight) => flightForm.set(f ?? "new");
@@ -49,7 +61,7 @@ function Field({
     <div className="flex min-w-0 flex-col gap-1">
       <span className="px-1 text-xs font-medium text-muted">{label}</span>
       {children}
-      {error && <span className="px-1 text-xs text-red-400">{m[error]()}</span>}
+      {error && <span className="px-1 text-xs text-red-400">{formErrText(error)}</span>}
     </div>
   );
 }

@@ -4,6 +4,15 @@ import { LanguagePicker } from "../components/LanguagePicker";
 import { type ErrKey, signIn, signUp } from "../data/auth";
 import { m, useLocale } from "../lib/i18n";
 
+const AUTH_ERR: Record<ErrKey, () => string> = {
+  errInvalid: m.errInvalid,
+  errExists: m.errExists,
+  errWeak: m.errWeak,
+  errClosed: m.errClosed,
+  errNetwork: m.errNetwork,
+  errGeneric: m.errGeneric,
+};
+
 export function AuthScreen() {
   useLocale();
   const [mode, setMode] = useState<"in" | "up">("in");
@@ -64,7 +73,7 @@ export function AuthScreen() {
         />
         {err && (
           <p role="alert" className="text-sm text-red-400">
-            {m[err]()}
+            {AUTH_ERR[err]()}
           </p>
         )}
         <button

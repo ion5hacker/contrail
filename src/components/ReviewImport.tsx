@@ -11,7 +11,7 @@ import type { Draft, DraftSegment, SegAction } from "../lib/parser/review";
 import { airlineLabel, airportLabel } from "../lib/reference";
 import { toast } from "../lib/store";
 import { cabinLabel } from "./BoardingPass";
-import { Segmented, saveErrorText } from "./FlightForm";
+import { formErrText, Segmented, saveErrorText } from "./FlightForm";
 import { Screen } from "./Screen";
 
 const input =
@@ -62,7 +62,7 @@ function SegmentCard({
   const skip = seg.action === "skip";
   const err = (k: keyof FormValues) => {
     const e = errors?.[k];
-    return e ? m[e]() : undefined;
+    return e ? formErrText(e) : undefined;
   };
   const city = (code: string) => {
     const a = code.length === 3 ? airports?.get(code) : undefined;

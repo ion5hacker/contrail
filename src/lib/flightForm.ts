@@ -1,7 +1,13 @@
 // Форма перелёта: значения-строки → проверка Zod → FlightInput для БД.
-import { z } from "zod";
 import type { Flight, FlightInput } from "../data/flights";
-import { CABINS, MILES, STATUSES } from "./flights";
+import {
+  CABINS,
+  type Cabin,
+  type FlightStatus,
+  MILES,
+  type MilesStatus,
+  STATUSES,
+} from "./flights";
 import { flightMinutes, haversineKm } from "./geo";
 import type { Airport } from "./reference";
 
@@ -15,39 +21,82 @@ export type FormErr =
   | "errArrBeforeDep"
   | "errNumber";
 
-const iata = z.string().regex(/^[A-Z]{3}$/, "errAirport");
-const opt = (s: z.ZodString) => z.union([z.literal(""), s]);
+// Проверка вручную, без Zod: zod — ~20 KB gzip в главном чанке ради десятка регулярок.
+export type FormValues = {
+  dep: string;
+  arr: string;
+  depDate: string;
+  depTime: string;
+  arrDate: string;
+  arrTime: string;
+  airline: string;
+  flightNo: string;
+  operatingAirline: string;
+  operatingFlightNo: string;
+  cabin: Cabin;
+  fareClass: string;
+  seat: string;
+  aircraft: string;
+  status: FlightStatus;
+  notes: string;
+  milesStatus: MilesStatus;
+  milesAmount: string;
+  programId: string;
+  companionIds: string[];
+};
 
-export const flightSchema = z
-  .object({
-    dep: iata,
-    arr: iata,
-    depDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "errRequired"),
-    depTime: z.string().regex(/^\d{2}:\d{2}$/, "errRequired"),
-    arrDate: opt(z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "errRequired")),
-    arrTime: opt(z.string().regex(/^\d{2}:\d{2}$/, "errRequired")),
-    airline: z.string().regex(/^[A-Z0-9]{2}$/, "errAirline"),
-    flightNo: z.string().regex(/^\d{1,4}[A-Z]?$/, "errFlightNo"),
-    operatingAirline: opt(z.string().regex(/^[A-Z0-9]{2}$/, "errAirline")),
-    operatingFlightNo: opt(z.string().regex(/^\d{1,4}[A-Z]?$/, "errFlightNo")),
-    cabin: z.enum(CABINS),
-    fareClass: z.string().max(2),
-    seat: z.string().max(5),
-    aircraft: z.string().max(40),
-    status: z.enum(STATUSES),
-    notes: z.string().max(2000),
-    milesStatus: z.enum(MILES),
-    milesAmount: opt(z.string().regex(/^\d{1,7}$/, "errNumber")),
-    programId: z.string(),
-    companionIds: z.array(z.string()),
-  })
-  .superRefine((v, ctx) => {
-    if (v.dep === v.arr) ctx.addIssue({ code: "custom", path: ["arr"], message: "errSameAirport" });
-    if (!!v.arrTime !== !!v.arrDate)
-      ctx.addIssue({ code: "custom", path: ["arrTime"], message: "errRequired" });
-  });
+type Rule = {
+  re?: RegExp;
+  optional?: boolean;
+  max?: number;
+  oneOf?: readonly string[];
+  err: FormErr;
+};
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+const TIME = /^\d{2}:\d{2}$/;
+const AIRLINE = /^[A-Z0-9]{2}$/;
+const FLIGHT_NO = /^\d{1,4}[A-Z]?$/;
+const RULES: Partial<Record<keyof FormValues, Rule>> = {
+  dep: { re: /^[A-Z]{3}$/, err: "errAirport" },
+  arr: { re: /^[A-Z]{3}$/, err: "errAirport" },
+  depDate: { re: DATE, err: "errRequired" },
+  depTime: { re: TIME, err: "errRequired" },
+  arrDate: { re: DATE, optional: true, err: "errRequired" },
+  arrTime: { re: TIME, optional: true, err: "errRequired" },
+  airline: { re: AIRLINE, err: "errAirline" },
+  flightNo: { re: FLIGHT_NO, err: "errFlightNo" },
+  operatingAirline: { re: AIRLINE, optional: true, err: "errAirline" },
+  operatingFlightNo: { re: FLIGHT_NO, optional: true, err: "errFlightNo" },
+  cabin: { oneOf: CABINS, err: "errRequired" },
+  fareClass: { max: 2, err: "errRequired" },
+  seat: { max: 5, err: "errRequired" },
+  aircraft: { max: 40, err: "errRequired" },
+  status: { oneOf: STATUSES, err: "errRequired" },
+  notes: { max: 2000, err: "errRequired" },
+  milesStatus: { oneOf: MILES, err: "errRequired" },
+  milesAmount: { re: /^\d{1,7}$/, optional: true, err: "errNumber" },
+};
 
-export type FormValues = z.input<typeof flightSchema>;
+/** Ошибки полей (первая на поле); пустой объект — всё в порядке. */
+export function checkForm(v: FormValues): Partial<Record<keyof FormValues, FormErr>> {
+  const errors: Partial<Record<keyof FormValues, FormErr>> = {};
+  for (const [k, r] of Object.entries(RULES) as [keyof FormValues, Rule][]) {
+    const x = v[k];
+    if (typeof x !== "string") {
+      errors[k] = r.err;
+      continue;
+    }
+    if (r.optional && x === "") continue;
+    const bad =
+      (r.re && !r.re.test(x)) ||
+      (r.max !== undefined && x.length > r.max) ||
+      (r.oneOf && !r.oneOf.includes(x));
+    if (bad) errors[k] = r.err;
+  }
+  if (v.dep === v.arr) errors.arr ??= "errSameAirport";
+  if (!!v.arrTime !== !!v.arrDate) errors.arrTime ??= "errRequired";
+  return errors;
+}
 
 /** Чистка ввода: верхний регистр, «SU 260» → SU + 260. */
 export function tidy(v: FormValues): FormValues {
@@ -81,16 +130,9 @@ export function validate(
   raw: FormValues,
   airport: (code: string) => Airport | undefined,
 ): Validated {
-  const r = flightSchema.safeParse(tidy(raw));
-  const errors: Partial<Record<keyof FormValues, FormErr>> = {};
-  if (!r.success) {
-    for (const i of r.error.issues) {
-      const k = i.path[0] as keyof FormValues;
-      errors[k] ??= (i.message.startsWith("err") ? i.message : "errRequired") as FormErr;
-    }
-    return { ok: false, errors };
-  }
-  const v = r.data;
+  const v = tidy(raw);
+  const errors = checkForm(v);
+  if (Object.keys(errors).length) return { ok: false, errors };
   const a = airport(v.dep);
   const b = airport(v.arr);
   if (!a) errors.dep = "errAirport";
