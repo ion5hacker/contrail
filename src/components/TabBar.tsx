@@ -41,7 +41,7 @@ export function TabBar() {
       >
         <Plus size={28} strokeWidth={2.5} />
       </Link>
-      <Link to="/stats" className={tab} activeProps={active}>
+      <Link to="/stats" preload="intent" className={tab} activeProps={active}>
         <BarChart3 size={22} /> {m.tabStats()}
       </Link>
       <Link to="/profile" className={tab} activeProps={active}>

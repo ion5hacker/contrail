@@ -11,7 +11,7 @@ export function Toaster() {
       {list.map((t) => (
         <p
           key={t.id}
-          className={`sheet-backdrop glass rounded-2xl px-4 py-3 text-sm shadow-card ${
+          className={`sheet-backdrop rounded-2xl border border-line bg-bg2 px-4 py-3 text-sm shadow-card ${
             t.tone === "error" ? "text-red-400" : ""
           }`}
         >

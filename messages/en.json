@@ -29,7 +29,6 @@
   "flightsEmptyTitle": "No flights yet",
   "flightsEmptyText": "Upload your e-ticket receipt — we'll handle the rest.",
   "flightsEmptyCta": "Upload your first ticket",
-  "statsSoon": "Stats and your year in review are coming in stage 7.",
   "theme": "Appearance",
   "themeSystem": "System",
   "themeDark": "Dark",
@@ -318,5 +317,258 @@
         "countPlural=*": "{count} more flights ahead"
       }
     }
-  ]
+  ],
+  "asTable": "As a table",
+  "hoursShort": "{h} h",
+  "statsOverview": "Overview",
+  "statsPassport": "Passport",
+  "statsEmpty": "Statistics will appear once you add flights.",
+  "statsEmptyPeriod": "No flights in this period",
+  "statsKm": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "kilometre",
+        "countPlural=*": "kilometres"
+      }
+    }
+  ],
+  "statsMiles": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "mile",
+        "countPlural=*": "miles"
+      }
+    }
+  ],
+  "statsHours": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "hour in the air",
+        "countPlural=*": "hours in the air"
+      }
+    }
+  ],
+  "statsDays": "≈ {x} days",
+  "statsEstimated": "partly estimated",
+  "statsAirports": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "airport",
+        "countPlural=*": "airports"
+      }
+    }
+  ],
+  "statsCountries": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "country",
+        "countPlural=*": "countries"
+      }
+    }
+  ],
+  "statsAirlines": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "airline",
+        "countPlural=*": "airlines"
+      }
+    }
+  ],
+  "statsSpace": "Earth and Moon",
+  "statsLap": "Lap {n} around the Earth",
+  "statsToNextLap": "{dist} more to complete lap {n}",
+  "statsMoonPct": "{pct}% of the way to the Moon",
+  "statsMoonTimes": "{x} × the distance to the Moon",
+  "statsMoonLabel": "Way to the Moon",
+  "statsRecords": "Records",
+  "statsLongest": "Longest",
+  "statsShortest": "Shortest",
+  "statsTopRoute": "Most frequent route",
+  "statsByYear": "By year",
+  "statsByMonth": "By month",
+  "statsMetricFlights": "Flights",
+  "statsMetricHours": "Hours",
+  "statsTopAirports": "Airports",
+  "statsTopAirlines": "Airlines",
+  "statsTopCompanions": "Companions",
+  "statsCo2": "CO₂ footprint",
+  "statsCo2Note": "Per-passenger estimate from distance and cabin (DEFRA factors, excluding non-CO₂ effects).",
+  "statsCo2PerFlight": "{kg} kg per flight on average",
+  "statsTonnes": "t",
+  "statsFirstVisit": "first: {date}",
+  "statsNew": "new",
+  "milesToClaim": "Miles to claim",
+  "milesWaiting": "Awaiting credit",
+  "milesAllClaimed": "All miles are claimed",
+  "milesActionClaimed": "Claimed",
+  "milesActionCredited": "Credited",
+  "milesMarkedClaimed": "Marked as claimed",
+  "milesMarkedCredited": "Marked as credited",
+  "milesCredited": "miles credited",
+  "milesPendingAmount": "+{amount} awaiting credit",
+  "milesExpected": "{amount} miles expected",
+  "milesNoDeadline": "No deadline — set a program on the flight",
+  "milesNoPrograms": "No loyalty programs yet.",
+  "milesAddProgram": "Add one in Profile",
+  "reviewCta": "Your year in the sky, card by card",
+  "reviewIntro": "and {dist} above the clouds",
+  "reviewFlew": "You flew",
+  "reviewHours": "{h} h in the air",
+  "reviewNewCountries": "First time in: {list}",
+  "reviewNoNewCountries": "No new countries — but familiar routes feel like home.",
+  "reviewBusiest": "Busiest month",
+  "reviewFirst": "First flight of the year: {route}, {date}",
+  "reviewTopAirline": "Favourite airline",
+  "reviewTopCompanion": "Flew most often with",
+  "reviewCo2": "CO₂ footprint — about {t} t",
+  "reviewShare": "Share as image",
+  "reviewEarthLaps": "around the Earth",
+  "statsFlights": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "flight",
+        "countPlural=*": "flights"
+      }
+    }
+  ],
+  "statsUpcoming": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} more flight ahead — it will count once flown",
+        "countPlural=*": "{count} more flights ahead — they will count once flown"
+      }
+    }
+  ],
+  "statsTimes": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} time",
+        "countPlural=*": "{count} times"
+      }
+    }
+  ],
+  "statsNewCount": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} new",
+        "countPlural=*": "{count} new"
+      }
+    }
+  ],
+  "milesPendingFlights": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} flight awaiting credit",
+        "countPlural=*": "{count} flights awaiting credit"
+      }
+    }
+  ],
+  "milesDaysLeft": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} day left",
+        "countPlural=*": "{count} days left"
+      }
+    }
+  ],
+  "reviewAirlines": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} airline this year",
+        "countPlural=*": "{count} airlines this year"
+      }
+    }
+  ],
+  "yearReviewTitle": "{year} in review"
 }

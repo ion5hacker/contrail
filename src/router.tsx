@@ -19,7 +19,6 @@ import { CompanionDetail, Companions } from "./routes/Companions";
 import { FlightDetail } from "./routes/FlightDetail";
 import { Flights } from "./routes/Flights";
 import { Profile } from "./routes/Profile";
-import { Stats } from "./routes/Stubs";
 
 // key={locale}: смена языка мгновенно перерисовывает весь интерфейс.
 function Root() {
@@ -57,7 +56,12 @@ const routeTree = root.addChildren([
     // Экран глобуса — отдельный чанк; сам globe.gl/three.js грузится из него ещё одним чанком.
     component: lazyRouteComponent(() => import("./routes/Globe"), "Globe"),
   }),
-  r("/stats", Stats),
+  createRoute({
+    getParentRoute: () => root,
+    path: "/stats",
+    // Статистика (агрегаты, графики, мили) — отдельный чанк; итоги года и картинка — ещё позже.
+    component: lazyRouteComponent(() => import("./routes/Stats"), "Stats"),
+  }),
   r("/profile", Profile),
   createRoute({
     getParentRoute: () => root,

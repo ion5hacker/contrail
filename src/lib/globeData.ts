@@ -1,12 +1,12 @@
 // Чистая логика глобуса: период, выборка, маршруты, аэропорты, цвета, счётчики, проигрывание.
 import type { Flight } from "../data/flights";
-import { depUtc, year } from "./flights";
+import { airlineOf, depUtc, year } from "./flights";
 import { greatCircle, haversineKm, type LatLon } from "./geo";
+import { inRange, type Period, periodRange } from "./period";
 import type { Airport } from "./reference";
 
-export type PeriodPreset = "all" | "thisYear" | "lastYear" | "custom";
-/** from/to — даты YYYY-MM-DD включительно (только для custom). */
-export type Period = { preset: PeriodPreset; from?: string; to?: string };
+export { type Period, type PeriodPreset, periodRange } from "./period";
+export { airlineOf };
 export type ColorBy = "year" | "airline";
 export type GlobeStyle = "dots" | "night";
 export type Mode = "dark" | "light";
@@ -25,22 +25,6 @@ export const AIRLINE_SLOTS: Record<Mode, readonly string[]> = {
 export const OTHER_COLOR: Record<Mode, string> = { dark: "#7a84a3", light: "#9a937f" };
 export const HOME_COLOR: Record<Mode, string> = { dark: "#f0abfc", light: "#a21caf" };
 
-const day = (local: string) => local.slice(0, 10);
-export const airlineOf = (f: Pick<Flight, "operating_airline" | "marketing_airline">) =>
-  f.operating_airline || f.marketing_airline;
-
-/** Границы периода (включительно) по дате «сегодня» YYYY-MM-DD. */
-export function periodRange(p: Period, today: string): { from?: string; to?: string } {
-  const y = Number(today.slice(0, 4));
-  if (p.preset === "thisYear") return { from: `${y}-01-01`, to: `${y}-12-31` };
-  if (p.preset === "lastYear") return { from: `${y - 1}-01-01`, to: `${y - 1}-12-31` };
-  if (p.preset === "custom") {
-    const { from, to } = p;
-    return from && to && from > to ? { from: to, to: from } : { from, to };
-  }
-  return {};
-}
-
 /** Неотменённые рейсы периода (и попутчика), по возрастанию времени вылета. */
 export function selectFlights(
   list: Flight[],
@@ -48,13 +32,12 @@ export function selectFlights(
   companion: string,
   today: string,
 ): Flight[] {
-  const { from, to } = periodRange(period, today);
+  const range = periodRange(period, today);
   return list
     .filter(
       (f) =>
         f.status !== "cancelled" &&
-        (!from || day(f.dep_local) >= from) &&
-        (!to || day(f.dep_local) <= to) &&
+        inRange(f.dep_local, range) &&
         (!companion || f.companion_ids.includes(companion)),
     )
     .sort((a, b) => depUtc(a) - depUtc(b));
