@@ -328,7 +328,10 @@ for (const locale of process.env.SMOKE_FAST ? [] : ["ru", "en", "ja"]) {
     .then(() => true)
     .catch(() => false);
   check(out, "выход: снова экран входа");
-  check(errors.length === 0, `вход/выход: консоль без ошибок${errors.length ? `: ${errors.join(" | ")}` : ""}`);
+  check(
+    errors.length === 0,
+    `вход/выход: консоль без ошибок${errors.length ? `: ${errors.join(" | ")}` : ""}`,
+  );
   await ctx.close();
 }
 
