@@ -2,15 +2,7 @@
 // проигрывание по хронологии и картинка для сторис.
 import { Link } from "@tanstack/react-router";
 import { Download, Pause, Play, RotateCcw, Share, X } from "lucide-react";
-import {
-  type ReactNode,
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FilterChip } from "../components/FilterChip";
 import { iconBtn } from "../components/Screen";
 import { Sheet } from "../components/Sheet";
@@ -42,6 +34,7 @@ import {
   selectFlights,
 } from "../lib/globeData";
 import { countryName, formatLocalDate, formatNumber, m, useLocale } from "../lib/i18n";
+import { useReducedMotion } from "../lib/motion";
 import { localToday, periodLabel } from "../lib/period";
 import { airlineLabel, airportLabel } from "../lib/reference";
 import { createStore, toast, useStore } from "../lib/store";
@@ -79,19 +72,6 @@ const settings = createStore<Settings>(loadSettings());
 settings.subscribe(() => localStorage.setItem(KEY, JSON.stringify(settings.get())));
 /** Ключ выборки, для которой камера уже наведена (переживает уход с экрана). */
 let centeredFor = "";
-
-const mqReduced = () => matchMedia("(prefers-reduced-motion: reduce)");
-function useReducedMotion() {
-  return useSyncExternalStore(
-    (cb) => {
-      const q = mqReduced();
-      q.addEventListener("change", cb);
-      return () => q.removeEventListener("change", cb);
-    },
-    () => mqReduced().matches,
-  );
-}
-
 
 let webgl: boolean | undefined;
 function hasWebGL(): boolean {

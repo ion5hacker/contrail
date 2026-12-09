@@ -29,7 +29,6 @@
   "flightsEmptyTitle": "まだフライトがありません",
   "flightsEmptyText": "eチケットの控えをアップロードするだけ。あとはお任せください。",
   "flightsEmptyCta": "最初のチケットをアップロード",
-  "statsSoon": "統計と年間まとめはステージ7で追加されます。",
   "theme": "テーマ",
   "themeSystem": "システム",
   "themeDark": "ダーク",
@@ -312,5 +311,181 @@
         "countPlural=*": "このほか予定{count}便"
       }
     }
-  ]
+  ],
+  "asTable": "表で表示",
+  "hoursShort": "{h}時間",
+  "statsOverview": "概要",
+  "statsPassport": "パスポート",
+  "statsEmpty": "フライトを追加すると統計が表示されます。",
+  "statsEmptyPeriod": "この期間のフライトはありません",
+  "statsKm": "キロメートル",
+  "statsMiles": "マイル",
+  "statsHours": "飛行時間",
+  "statsDays": "約{x}日",
+  "statsEstimated": "一部は距離から推定",
+  "statsAirports": "空港",
+  "statsCountries": "か国",
+  "statsAirlines": "航空会社",
+  "statsSpace": "地球と月",
+  "statsLap": "地球{n}周目",
+  "statsToNextLap": "{n}周目まであと{dist}",
+  "statsMoonPct": "月までの{pct}%",
+  "statsMoonTimes": "月までの距離の{x}倍",
+  "statsMoonLabel": "月までの道のり",
+  "statsRecords": "記録",
+  "statsLongest": "最長",
+  "statsShortest": "最短",
+  "statsTopRoute": "よく飛ぶ路線",
+  "statsByYear": "年別",
+  "statsByMonth": "月別",
+  "statsMetricFlights": "便数",
+  "statsMetricHours": "時間",
+  "statsTopAirports": "空港",
+  "statsTopAirlines": "航空会社",
+  "statsTopCompanions": "同行者",
+  "statsCo2": "CO₂排出量",
+  "statsCo2Note": "距離と座席クラスから推定した乗客1人あたりの値（DEFRA係数、CO₂以外の影響は含まない）。",
+  "statsCo2PerFlight": "1便あたり平均{kg} kg",
+  "statsTonnes": "t",
+  "statsFirstVisit": "初訪問：{date}",
+  "statsNew": "初",
+  "milesToClaim": "申請するマイル",
+  "milesWaiting": "加算待ち",
+  "milesAllClaimed": "すべてのマイルを申請済み",
+  "milesActionClaimed": "申請済み",
+  "milesActionCredited": "加算済み",
+  "milesMarkedClaimed": "申請済みにしました",
+  "milesMarkedCredited": "加算済みにしました",
+  "milesCredited": "マイル加算済み",
+  "milesPendingAmount": "+{amount} 加算待ち",
+  "milesExpected": "{amount}マイル加算予定",
+  "milesNoDeadline": "期限なし — フライトにプログラムを設定してください",
+  "milesNoPrograms": "マイレージプログラムはまだありません。",
+  "milesAddProgram": "プロフィールで追加",
+  "reviewCta": "空の1年をカードで振り返る",
+  "reviewIntro": "雲の上を{dist}",
+  "reviewFlew": "飛行距離",
+  "reviewHours": "空の上で{h}時間",
+  "reviewNewCountries": "初めての国：{list}",
+  "reviewNoNewCountries": "新しい国はなし — でもおなじみの路線がもっと身近に。",
+  "reviewBusiest": "いちばん飛んだ月",
+  "reviewFirst": "今年最初のフライト：{route}（{date}）",
+  "reviewTopAirline": "いちばん乗った航空会社",
+  "reviewTopCompanion": "いちばん一緒に飛んだ人",
+  "reviewCo2": "CO₂排出量 — 約{t} t",
+  "reviewShare": "画像でシェア",
+  "reviewEarthLaps": "地球周",
+  "statsFlights": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=*": "便"
+      }
+    }
+  ],
+  "statsUpcoming": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=*": "あと{count}便の予定 — 搭乗後に集計されます"
+      }
+    }
+  ],
+  "statsTimes": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=*": "{count}回"
+      }
+    }
+  ],
+  "statsCountriesCount": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=*": "か国"
+      }
+    }
+  ],
+  "statsNewCount": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=*": "初訪問{count}か国"
+      }
+    }
+  ],
+  "milesPendingFlights": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=*": "{count}便が加算待ち"
+      }
+    }
+  ],
+  "milesDaysLeft": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=*": "残り{count}日"
+      }
+    }
+  ],
+  "reviewAirlines": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=*": "今年は{count}社"
+      }
+    }
+  ],
+  "yearReviewTitle": "{year}年のまとめ"
 }

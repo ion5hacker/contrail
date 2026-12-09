@@ -44,6 +44,13 @@ export async function updateFlight(
   return { ...row, companion_ids: companionIds };
 }
 
+/** Быстрая смена статуса миль (и, при начислении, суммы). */
+export type MilesPatch = Pick<FlightRow, "miles_status"> & Partial<Pick<FlightRow, "miles_amount">>;
+
+export async function setFlightMiles(id: string, patch: MilesPatch): Promise<void> {
+  must(await db().from("flights").update(patch).eq("id", id));
+}
+
 export async function deleteFlight(id: string): Promise<void> {
   must(await db().from("flights").delete().eq("id", id));
 }

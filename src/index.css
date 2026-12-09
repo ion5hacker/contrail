@@ -15,6 +15,15 @@
   --accent-2: #f0abfc;
   --on-accent: #04101f;
   --shadow: 0 10px 40px -12px rgb(0 0 0 / 0.7);
+  /* графики: палитра dataviz (проверена валидатором на фоне карточек) */
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --meter-track: #0e3d7e;
+  --flap-top: rgb(255 255 255 / 0.1);
+  --flap-bottom: rgb(255 255 255 / 0.06);
+  --flap-line: rgb(0 0 0 / 0.55);
   color-scheme: dark;
 }
 [data-theme="light"] {
@@ -29,6 +38,14 @@
   --accent-2: #a21caf;
   --on-accent: #fff;
   --shadow: 0 10px 30px -12px rgb(30 40 70 / 0.25);
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --meter-track: #cce3fd;
+  --flap-top: rgb(30 40 70 / 0.07);
+  --flap-bottom: rgb(30 40 70 / 0.035);
+  --flap-line: rgb(255 255 255 / 0.9);
   color-scheme: light;
 }
 
@@ -143,6 +160,54 @@ textarea {
 }
 input[type="search"]::-webkit-search-cancel-button {
   appearance: none;
+}
+
+/* ===== split-flap ===== */
+.flap {
+  position: relative;
+  display: inline-block;
+  min-width: 0.68em;
+  margin: 0 0.025em;
+  padding: 0 0.05em;
+  border-radius: 0.14em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(to bottom, var(--flap-top) 50%, var(--flap-bottom) 50%);
+  transform-origin: 50% 50%;
+  animation: flap 0.11s ease-out;
+}
+.flap::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--flap-line);
+}
+@keyframes flap {
+  from {
+    transform: perspective(240px) rotateX(75deg);
+    opacity: 0.5;
+  }
+}
+
+/* ===== итоги года ===== */
+.review-scroller {
+  scroll-snap-type: x mandatory;
+  overscroll-behavior: contain;
+}
+.review-card {
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+@keyframes review-progress {
+  from {
+    transform: scaleX(0);
+  }
+}
+.review-progress {
+  transform-origin: left;
+  animation: review-progress linear forwards;
 }
 
 /* ===== глобус ===== */

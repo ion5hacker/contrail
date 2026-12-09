@@ -14,6 +14,8 @@ import {
   type Flight,
   type FlightInput,
   listFlights,
+  type MilesPatch,
+  setFlightMiles,
   updateFlight,
 } from "./flights";
 import {
@@ -85,6 +87,18 @@ export const useDeleteFlight = () =>
     mutationFn: deleteFlight,
     onMutate: async (id) => ({
       rollback: await optimistic<Flight>(K.flights, (l) => l.filter((f) => f.id !== id)),
+    }),
+    onError: rollback,
+    onSettled: () => qc.invalidateQueries({ queryKey: K.flights }),
+  });
+
+export const useSetMiles = () =>
+  useMutation<void, Error, { id: string; patch: MilesPatch }, Ctx>({
+    mutationFn: ({ id, patch }) => setFlightMiles(id, patch),
+    onMutate: async ({ id, patch }) => ({
+      rollback: await optimistic<Flight>(K.flights, (l) =>
+        l.map((f) => (f.id === id ? { ...f, ...patch } : f)),
+      ),
     }),
     onError: rollback,
     onSettled: () => qc.invalidateQueries({ queryKey: K.flights }),

@@ -29,7 +29,6 @@
   "flightsEmptyTitle": "Пока ни одного рейса",
   "flightsEmptyText": "Загрузите маршрутную квитанцию — остальное мы сделаем сами.",
   "flightsEmptyCta": "Загрузить первый билет",
-  "statsSoon": "Статистика и итоги года появятся на этапе 7.",
   "theme": "Тема оформления",
   "themeSystem": "Системная",
   "themeDark": "Тёмная",
@@ -324,5 +323,197 @@
         "countPlural=*": "ещё {count} рейсов впереди"
       }
     }
-  ]
+  ],
+  "asTable": "Таблицей",
+  "hoursShort": "{h} ч",
+  "statsOverview": "Обзор",
+  "statsPassport": "Паспорт",
+  "statsEmpty": "Здесь появится статистика, когда вы добавите перелёты.",
+  "statsEmptyPeriod": "За этот период перелётов нет",
+  "statsKm": "километров",
+  "statsMiles": "миль",
+  "statsHours": "часов в воздухе",
+  "statsDays": "≈ {x} сут.",
+  "statsEstimated": "часть — по расстоянию",
+  "statsAirports": "аэропортов",
+  "statsCountries": "стран",
+  "statsAirlines": "авиакомпаний",
+  "statsSpace": "Земля и Луна",
+  "statsLap": "Круг {n} вокруг Земли",
+  "statsToNextLap": "ещё {dist} до {n}-го круга",
+  "statsMoonPct": "{pct} % пути до Луны",
+  "statsMoonTimes": "{x} × расстояние до Луны",
+  "statsMoonLabel": "Путь до Луны",
+  "statsRecords": "Рекорды",
+  "statsLongest": "Самый длинный",
+  "statsShortest": "Самый короткий",
+  "statsTopRoute": "Частый маршрут",
+  "statsByYear": "По годам",
+  "statsByMonth": "По месяцам",
+  "statsMetricFlights": "Рейсы",
+  "statsMetricHours": "Часы",
+  "statsTopAirports": "Аэропорты",
+  "statsTopAirlines": "Авиакомпании",
+  "statsTopCompanions": "Попутчики",
+  "statsCo2": "След CO₂",
+  "statsCo2Note": "Оценка на одного пассажира по расстоянию и классу (коэффициенты DEFRA, без неуглеродных эффектов).",
+  "statsCo2PerFlight": "в среднем {kg} кг на рейс",
+  "statsTonnes": "т",
+  "statsFirstVisit": "впервые: {date}",
+  "statsNew": "новая",
+  "milesToClaim": "Заявить мили",
+  "milesWaiting": "Ждут начисления",
+  "milesAllClaimed": "Все мили заявлены",
+  "milesActionClaimed": "Заявлено",
+  "milesActionCredited": "Начислено",
+  "milesMarkedClaimed": "Отмечено: мили заявлены",
+  "milesMarkedCredited": "Отмечено: мили начислены",
+  "milesCredited": "миль начислено",
+  "milesPendingAmount": "+{amount} ждут начисления",
+  "milesExpected": "ожидается {amount} миль",
+  "milesNoDeadline": "Срок не задан — укажите программу в рейсе",
+  "milesNoPrograms": "Программ лояльности пока нет.",
+  "milesAddProgram": "Добавить в профиле",
+  "reviewCta": "Ваш год в небе — карточками",
+  "reviewIntro": "и {dist} над облаками",
+  "reviewFlew": "Вы пролетели",
+  "reviewHours": "{h} ч в воздухе",
+  "reviewNewCountries": "Впервые: {list}",
+  "reviewNoNewCountries": "Новых стран не было — зато старые маршруты стали роднее.",
+  "reviewBusiest": "Самый лётный месяц",
+  "reviewFirst": "Первый рейс года: {route}, {date}",
+  "reviewTopAirline": "Любимая авиакомпания",
+  "reviewTopCompanion": "Чаще всего летали с",
+  "reviewCo2": "След CO₂ — около {t} т",
+  "reviewShare": "Картинка итогов",
+  "reviewEarthLaps": "вокруг Земли",
+  "statsFlights": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "рейс",
+        "countPlural=few": "рейса",
+        "countPlural=*": "рейсов"
+      }
+    }
+  ],
+  "statsUpcoming": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "Ещё {count} рейс впереди — попадёт в статистику после вылета",
+        "countPlural=few": "Ещё {count} рейса впереди — попадут в статистику после вылета",
+        "countPlural=*": "Ещё {count} рейсов впереди — попадут в статистику после вылета"
+      }
+    }
+  ],
+  "statsTimes": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} раз",
+        "countPlural=few": "{count} раза",
+        "countPlural=*": "{count} раз"
+      }
+    }
+  ],
+  "statsCountriesCount": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "страна",
+        "countPlural=few": "страны",
+        "countPlural=*": "стран"
+      }
+    }
+  ],
+  "statsNewCount": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} новая",
+        "countPlural=few": "{count} новые",
+        "countPlural=*": "{count} новых"
+      }
+    }
+  ],
+  "milesPendingFlights": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} рейс ждёт начисления",
+        "countPlural=few": "{count} рейса ждут начисления",
+        "countPlural=*": "{count} рейсов ждут начисления"
+      }
+    }
+  ],
+  "milesDaysLeft": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "остался {count} день",
+        "countPlural=few": "осталось {count} дня",
+        "countPlural=*": "осталось {count} дней"
+      }
+    }
+  ],
+  "reviewAirlines": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} авиакомпания за год",
+        "countPlural=few": "{count} авиакомпании за год",
+        "countPlural=*": "{count} авиакомпаний за год"
+      }
+    }
+  ],
+  "yearReviewTitle": "Итоги {year}"
 }
