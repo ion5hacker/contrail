@@ -10,7 +10,8 @@ import {
 } from "@tanstack/react-router";
 import { Fragment } from "react";
 import { AuthGate } from "./components/AuthGate";
-import { FlightFormHost } from "./components/FlightForm";
+import { ErrorScreen } from "./components/ErrorScreen";
+import { FlightFormHost } from "./components/forms";
 import { TabBar } from "./components/TabBar";
 import { Toaster } from "./components/Toaster";
 import { useLocale } from "./lib/i18n";
@@ -93,6 +94,7 @@ export const router = createRouter({
   routeTree,
   history: createHashHistory(),
   defaultViewTransition: true,
+  defaultErrorComponent: ErrorScreen,
 });
 
 declare module "@tanstack/react-router" {

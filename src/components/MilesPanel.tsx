@@ -10,7 +10,7 @@ import { flightCode } from "../lib/flights";
 import { formatDate, formatLocalDate, formatNumber, m, useLocale } from "../lib/i18n";
 import { awaitingCredit, type MilesTodo, milesByProgram, milesTodo } from "../lib/stats";
 import { toast } from "../lib/store";
-import { saveErrorText } from "./FlightForm";
+import { saveErrorText } from "./forms";
 import { Sheet } from "./Sheet";
 
 const btn = "shrink-0 rounded-pill px-3.5 py-2 text-sm font-semibold active:scale-95 transition";

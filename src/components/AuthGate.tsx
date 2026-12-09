@@ -17,9 +17,11 @@ export function AuthGate({ children }: { children: ReactNode }) {
     if (prevUid.current && prevUid.current !== uid) qc.clear();
     prevUid.current = uid;
     if (!uid) return;
-    fetchProfile().then((p) => {
-      if (p && isLocale(p.locale)) changeLocale(p.locale);
-    });
+    fetchProfile()
+      .then((p) => {
+        if (p && isLocale(p.locale)) changeLocale(p.locale);
+      })
+      .catch(() => {}); // офлайн: язык уже есть в localStorage
   }, [uid]);
 
   if (!isConfigured)

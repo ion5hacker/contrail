@@ -589,5 +589,25 @@
       }
     }
   ],
-  "yearReviewTitle": "Итоги {year}"
+  "yearReviewTitle": "Итоги {year}",
+  "errOffline": "Нет сети — изменения недоступны",
+  "offlineBanner": "Офлайн",
+  "offlineSynced": "данные на {time}",
+  "dataSection": "Данные",
+  "exportBackup": "Полный бэкап (JSON)",
+  "exportCsv": "Рейсы таблицей (CSV)",
+  "exportIcs": "Будущие рейсы в календарь (.ics)",
+  "restoreBackup": "Восстановить из бэкапа",
+  "dataHint": "Бэкап — все рейсы, попутчики и программы, без PDF билетов. Восстановление только добавляет недостающее: существующие рейсы не меняются.",
+  "fileReady": "Файл готов",
+  "preparing": "Готовим…",
+  "exportFailed": "Не удалось подготовить файл",
+  "icsNone": "Будущих рейсов нет",
+  "restoreBadFile": "Это не бэкап Contrail или файл повреждён",
+  "restoreDone": "Добавлено рейсов: {added}, уже были: {skipped}",
+  "restoreConfirm": "В бэкапе {count} рейсов от {date}. Добавить недостающие в журнал?",
+  "icsTitle": "Рейс {flight}: {from} → {to}",
+  "crashTitle": "Что-то пошло не так",
+  "crashHint": "Ваши данные в порядке. Попробуйте перезагрузить приложение.",
+  "reload": "Перезагрузить"
 }

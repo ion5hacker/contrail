@@ -13,10 +13,11 @@ import {
   SLOT_COLORS,
 } from "../components/charts";
 import { FilterChip } from "../components/FilterChip";
-import { Segmented } from "../components/FlightForm";
+import { Segmented } from "../components/forms";
 import { MilesPanel } from "../components/MilesPanel";
 import { Screen } from "../components/Screen";
 import { SplitFlap } from "../components/SplitFlap";
+import { ErrorCard, Skeleton } from "../components/States";
 import type { Flight } from "../data/flights";
 import { useAirlines, useAirports, useCompanions, useFlights, useLoyalty } from "../data/queries";
 import { useUnit } from "../data/useProfile";
@@ -132,17 +133,10 @@ export function Stats() {
         />
       </div>
 
-      {fq.isError && (
-        <div className="glass rounded-card p-4">
-          <p className="mb-2 text-red-400">{m.errNetwork()}</p>
-          <button type="button" className="text-accent" onClick={() => fq.refetch()}>
-            {m.retry()}
-          </button>
-        </div>
-      )}
-      {loading && <p className="text-muted">{m.loading()}</p>}
+      {fq.isError && !fq.data && <ErrorCard onRetry={() => fq.refetch()} />}
+      {loading && <Skeleton rows={3} height="h-24" />}
 
-      {st.tab === "miles" && fq.isSuccess && <MilesPanel flights={all} programs={programs} />}
+      {st.tab === "miles" && fq.data && <MilesPanel flights={all} programs={programs} />}
 
       {st.tab !== "miles" &&
         sel &&
@@ -356,12 +350,7 @@ function Overview({
 
   const recordRow = (title: string, l: Leg | undefined) =>
     l && (
-      <Link
-        to="/flights/$id"
-        params={{ id: l.f.id }}
-        className="flex items-center gap-3 py-2.5"
-        aria-label={`${title}: ${l.f.dep_iata} → ${l.f.arr_iata}`}
-      >
+      <Link to="/flights/$id" params={{ id: l.f.id }} className="flex items-center gap-3 py-2.5">
         <span className="min-w-0 flex-1">
           <span className="block text-xs text-muted">{title}</span>
           <span className="block truncate">

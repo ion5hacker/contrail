@@ -551,5 +551,25 @@
       }
     }
   ],
-  "yearReviewTitle": "{year}年のまとめ"
+  "yearReviewTitle": "{year}年のまとめ",
+  "errOffline": "オフラインのため変更できません",
+  "offlineBanner": "オフライン",
+  "offlineSynced": "{time}時点のデータ",
+  "dataSection": "データ",
+  "exportBackup": "フルバックアップ（JSON）",
+  "exportCsv": "フライト一覧（CSV）",
+  "exportIcs": "今後のフライトをカレンダーへ（.ics）",
+  "restoreBackup": "バックアップから復元",
+  "dataHint": "バックアップにはすべてのフライト・同行者・プログラムが含まれます（航空券のPDFは除く）。復元は不足分の追加のみで、既存のフライトは変更されません。",
+  "fileReady": "ファイルの準備ができました",
+  "preparing": "準備中…",
+  "exportFailed": "ファイルを作成できませんでした",
+  "icsNone": "今後のフライトはありません",
+  "restoreBadFile": "Contrailのバックアップではないか、ファイルが壊れています",
+  "restoreDone": "追加したフライト：{added}件、既存：{skipped}件",
+  "restoreConfirm": "{date}のバックアップに{count}件のフライトがあります。不足分を追加しますか？",
+  "icsTitle": "{flight}便：{from} → {to}",
+  "crashTitle": "問題が発生しました",
+  "crashHint": "データは無事です。アプリを再読み込みしてください。",
+  "reload": "再読み込み"
 }

@@ -1,5 +1,5 @@
 # Прогресс
-Текущий этап: 8
+Текущий этап: — (MVP готов, дальше — бэклог)
 Прод: https://ion5hacker.github.io/contrail/
 
 ## Этапы
@@ -10,7 +10,17 @@
 - [x] 5 Импорт PDF и распознавание
 - [x] 6 3D-глобус
 - [x] 7 Статистика, мили, итоги года
-- [ ] 8 Офлайн, экспорт, полировка
+- [x] 8 Офлайн, экспорт, полировка
+
+## Этап 8 — отметки
+- [x] главный чанк прод-сборки 193 → 141 KB gzip (бюджет 150): плагин scripts/vite-paraglide-split.mjs (тексты ленивых экранов — в их чанки), форма рейса без zod и ленивая, свой лёгкий клиент Supabase (без Realtime; auth-js и Storage — лениво); `pnpm budget` в CI
+- [x] офлайн: кеш журнала в IndexedDB (src/data/offline.ts), справочники из кеша SW, баннер «Офлайн · данные на …», запись без сети запрещена с понятным тостом, сессия из хранилища при истёкшем токене
+- [x] «Профиль → Данные»: полный бэкап JSON и восстановление (дописывает, без дублей), CSV рейсов, будущие рейсы в .ics; 7 юнит-тестов форматов
+- [x] скелетоны, карточки ошибок с «Повторить», экран сбоя (авто-перезагрузка при устаревшем чанке), данные из кеша не прячутся при ошибке обновления
+- [x] Playwright-смоук `pnpm smoke`: вход по email/паролю и выход, iPhone 13, ru/en/ja × тёмная/светлая, список → рейс → глобус → статистика → профиль, axe-core (0 серьёзных нарушений), без горизонтальной прокрутки, авиарежим; в CI
+- [x] Lighthouse mobile (экран входа): Performance/Accessibility/Best Practices/SEO — 100
+- [x] README: развёртывание с нуля, переезд на свой сервер
+- [ ] проверить на iPhone: авиарежим (журнал, карточка, глобус, статистика), бэкап «Поделиться» → «Файлы», .ics → «Календарь», восстановление из бэкапа
 
 ## Этап 7 — отметки
 - [x] src/lib/stats.ts: выборка периода, итоги (рейсы, км, часы, аэропорты, страны, авиакомпании), Земля/Луна, рекорды, частый маршрут, топы, классы, CO₂, по годам/месяцам, паспорт стран, мили по программам, незаявленные со сроком, итоги года + 17 юнит-тестов на справочнике
@@ -74,6 +84,10 @@
 - [x] supabase.yml прошёл, Влад зарегистрирован, регистрация закрыта (enable_signup=false)
 
 ## Передача
+- Этап 8 сделан — MVP готов. Клиент Supabase свой (src/data/supabase.ts): `db().from/rpc`, `await db().auth()`, `await db().storage()`, `db().invoke()`, `db().userId()`. Офлайн: src/data/offline.ts (persister IndexedDB, OfflineError, useOnline), подключение — PersistQueryClientProvider в src/main.tsx. Экспорт: форматы src/lib/exportFormats.ts (+тесты), данные src/data/backup.ts, UI src/components/DataSection.tsx. Состояния: src/components/States.tsx, ErrorScreen.tsx.
+- Сообщения Paraglide: только `m.key(...)`, никакого `m[key]` — плагин сборки упадёт (нужна явная таблица, как FORM_ERR).
+- Новые таблицы БД → добавить в backup.ts (выгрузка/восстановление) и в `persistable` (offline.ts), если их надо видеть офлайн.
+- CI теперь гоняет `pnpm smoke` (скриншоты — артефакт smoke-screenshots) и `pnpm budget`.
 - Этап 7 сделан. Статистика: src/routes/Stats.tsx (lazy) → агрегаты src/lib/stats.ts (+тесты), графики src/components/charts.tsx, числа src/components/SplitFlap.tsx, мили src/components/MilesPanel.tsx, итоги — src/components/YearReview.tsx (lazy) + картинка src/lib/yearStory.ts (общие помощники — src/lib/storyCanvas.ts).
 - Быстрая смена миль — `useSetMiles()` (src/data/queries.ts) → `setFlightMiles` (src/data/flights.ts).
 - Долг: главный чанк 172 KB gzip (бюджет 150) — растёт с каждым экраном за счёт сообщений Paraglide; разобрать на этапе 8 первым делом.

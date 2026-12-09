@@ -187,7 +187,7 @@ export function Globe() {
   // Камера: наводится на выборку при первом показе и смене периода/попутчика
   // (после загрузки рейсов и профиля — иначе нацелится в пустоту).
   const selKey = `${JSON.stringify(st.period)}|${companion}`;
-  const loaded = fq.isSuccess && !profileQ.isPending;
+  const loaded = fq.data !== undefined && !profileQ.isPending;
   useEffect(() => {
     if (!ctl || !scene || !loaded || centeredFor === selKey) return;
     const first = centeredFor === "";
@@ -475,7 +475,7 @@ export function Globe() {
         )}
       </div>
 
-      {(failed || (fq.isSuccess && empty)) && (
+      {(failed || (fq.data && empty)) && (
         <div className="pointer-events-none absolute inset-x-0 top-1/2 mx-auto max-w-xs -translate-y-1/2 px-5">
           <p className="glass rounded-card p-4 text-center text-sm">
             {failed ? m.globeUnsupported() : all.length === 0 ? m.globeNoFlights() : m.globeEmpty()}

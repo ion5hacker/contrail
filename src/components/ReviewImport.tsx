@@ -1,6 +1,7 @@
 // Экран проверки распознанного билета: правка полей, «кто я», попутчики, дубли, сохранение.
 import { Bot, CopyCheck, Info, Loader2, Save, TriangleAlert } from "lucide-react";
 import { type ReactNode, useId, useState } from "react";
+import { isOnline } from "../data/offline";
 import { qc, useAirlines, useAirports } from "../data/queries";
 import { useProfile } from "../data/useProfile";
 import type { FormValues } from "../lib/flightForm";
@@ -11,7 +12,7 @@ import type { Draft, DraftSegment, SegAction } from "../lib/parser/review";
 import { airlineLabel, airportLabel } from "../lib/reference";
 import { toast } from "../lib/store";
 import { cabinLabel } from "./BoardingPass";
-import { Segmented, saveErrorText } from "./FlightForm";
+import { formErrText, Segmented, saveErrorText } from "./forms";
 import { Screen } from "./Screen";
 
 const input =
@@ -62,7 +63,7 @@ function SegmentCard({
   const skip = seg.action === "skip";
   const err = (k: keyof FormValues) => {
     const e = errors?.[k];
-    return e ? m[e]() : undefined;
+    return e ? formErrText(e) : undefined;
   };
   const city = (code: string) => {
     const a = code.length === 3 ? airports?.get(code) : undefined;
@@ -339,6 +340,7 @@ export function ReviewImport({
 
   const save = async () => {
     if (!airports || saving) return;
+    if (!isOnline()) return toast(m.errOffline());
     const r = validateDrafts(drafts, airports.get);
     setErrors(r.errors);
     if (Object.keys(r.errors).length) {

@@ -238,3 +238,28 @@ input[type="search"]::-webkit-search-cancel-button {
     opacity: 1;
   }
 }
+
+/* Скелетон: мягкое «дыхание» поверхности; при reduced-motion — статичный. */
+.skeleton {
+  background: var(--color-surface2);
+  animation: skeleton-pulse 1.4s ease-in-out infinite both;
+}
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
+
+/* Таб-бар: плотнее обычного стекла — под ним прокручивается текст. */
+.tabbar {
+  background: color-mix(in oklab, var(--bg-2) 92%, transparent);
+}

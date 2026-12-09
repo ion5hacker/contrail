@@ -1,5 +1,5 @@
 // Хуки TanStack Query: кеш, оптимистичные изменения, откат при ошибке.
-import { QueryClient, useMutation, useQuery } from "@tanstack/react-query";
+import { MutationCache, QueryClient, useMutation, useQuery } from "@tanstack/react-query";
 import { loadAirlines, loadAirports } from "../lib/reference";
 import {
   type Companion,
@@ -25,9 +25,23 @@ import {
   listLoyalty,
   saveLoyalty,
 } from "./loyalty";
+import { assertOnline } from "./offline";
 
 export const qc = new QueryClient({
-  defaultOptions: { queries: { staleTime: 60_000, retry: 1, refetchOnWindowFocus: true } },
+  // Без сети любая запись сразу падает с OfflineError (до оптимистичного изменения),
+  // а не встаёт в очередь, которая потеряется при закрытии приложения.
+  mutationCache: new MutationCache({ onMutate: assertOnline }),
+  defaultOptions: {
+    queries: {
+      staleTime: 60_000,
+      // Не выбрасывать неиспользуемые запросы: иначе они выпадут и из офлайн-кеша
+      // (Infinity — без таймера; конечное значение > 24,8 сут переполняет setTimeout).
+      gcTime: Number.POSITIVE_INFINITY,
+      retry: 1,
+      refetchOnWindowFocus: true,
+    },
+    mutations: { networkMode: "always" },
+  },
 });
 
 const K = {
@@ -48,10 +62,21 @@ type Ctx = { rollback: () => void };
 const rollback = (_e: unknown, _v: unknown, ctx: Ctx | undefined) => ctx?.rollback();
 
 // ===== справочники =====
+// offlineFirst: без сети запрос всё равно идёт — файлы отдаст кеш Service Worker.
 export const useAirports = () =>
-  useQuery({ queryKey: ["ref", "airports"], queryFn: loadAirports, staleTime: Infinity });
+  useQuery({
+    queryKey: ["ref", "airports"],
+    queryFn: loadAirports,
+    staleTime: Infinity,
+    networkMode: "offlineFirst",
+  });
 export const useAirlines = () =>
-  useQuery({ queryKey: ["ref", "airlines"], queryFn: loadAirlines, staleTime: Infinity });
+  useQuery({
+    queryKey: ["ref", "airlines"],
+    queryFn: loadAirlines,
+    staleTime: Infinity,
+    networkMode: "offlineFirst",
+  });
 
 // ===== перелёты =====
 export const useFlights = () => useQuery({ queryKey: K.flights, queryFn: listFlights });

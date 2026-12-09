@@ -11,16 +11,19 @@ export type ProfilePatch = Partial<
 
 export async function fetchProfile(): Promise<Profile | null> {
   if (!supabase) return null;
-  const { data: u } = await supabase.auth.getUser();
-  if (!u.user) return null;
-  const { data } = await supabase.from("profiles").select("*").eq("id", u.user.id).maybeSingle();
+  // id — из локальной сессии (без сетевого getUser); ошибка сети — исключение,
+  // чтобы не затереть сохранённый офлайн-кеш профиля значением null.
+  const uid = await supabase.userId();
+  if (!uid) return null;
+  const { data, error } = await supabase.from("profiles").select("*").eq("id", uid).maybeSingle();
+  if (error) throw new Error(error.message);
   return data;
 }
 
 export async function updateProfile(patch: ProfilePatch): Promise<boolean> {
   if (!supabase) return false;
-  const { data: u } = await supabase.auth.getUser();
-  if (!u.user) return false;
-  const { error } = await supabase.from("profiles").update(patch).eq("id", u.user.id);
+  const uid = await supabase.userId();
+  if (!uid) return false;
+  const { error } = await supabase.from("profiles").update(patch).eq("id", uid);
   return !error;
 }

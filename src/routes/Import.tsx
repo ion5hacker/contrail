@@ -1,7 +1,7 @@
 import { useNavigate } from "@tanstack/react-router";
 import { ClipboardPaste, FileText, Loader2, Sparkles, TriangleAlert } from "lucide-react";
 import { type DragEvent, useRef, useState } from "react";
-import { openFlightForm } from "../components/FlightForm";
+import { openFlightForm } from "../components/forms";
 import { ReviewImport } from "../components/ReviewImport";
 import { Screen } from "../components/Screen";
 import { useProfile } from "../data/useProfile";

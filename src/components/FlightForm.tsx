@@ -1,8 +1,7 @@
-import { useRouterState } from "@tanstack/react-router";
 import { ChevronDown, Plus } from "lucide-react";
-import { type ReactNode, useEffect, useState } from "react";
-import { DbError } from "../data/db";
+import { type ReactNode, useState } from "react";
 import type { Flight } from "../data/flights";
+import { isOnline } from "../data/offline";
 import {
   useAirlines,
   useAirports,
@@ -21,17 +20,11 @@ import {
 import { CABINS, MILES, STATUSES } from "../lib/flights";
 import { m, useLocale } from "../lib/i18n";
 import { airlineLabel, airportLabel } from "../lib/reference";
-import { createStore, toast, useStore } from "../lib/store";
+import { toast } from "../lib/store";
 import { AirlinePicker, AirportPicker } from "./AirportPicker";
 import { cabinLabel, milesLabel, statusLabel } from "./BoardingPass";
+import { formErrText, Segmented, saveErrorText } from "./forms";
 import { Sheet } from "./Sheet";
-
-/** Глобально: какая форма открыта (null — закрыта, "new" — новый перелёт). */
-export const flightForm = createStore<Flight | "new" | null>(null);
-export const openFlightForm = (f?: Flight) => flightForm.set(f ?? "new");
-
-export const saveErrorText = (e: unknown) =>
-  e instanceof DbError && e.code === "23505" ? m.errDuplicate() : m.errSave();
 
 const field =
   "w-full rounded-2xl border border-line bg-surface2 px-3.5 py-3 text-base outline-none focus:border-accent";
@@ -49,65 +42,14 @@ function Field({
     <div className="flex min-w-0 flex-col gap-1">
       <span className="px-1 text-xs font-medium text-muted">{label}</span>
       {children}
-      {error && <span className="px-1 text-xs text-red-400">{m[error]()}</span>}
+      {error && <span className="px-1 text-xs text-red-400">{formErrText(error)}</span>}
     </div>
-  );
-}
-
-export function Segmented<T extends string>({
-  value,
-  options,
-  label,
-  onChange,
-  cols = options.length,
-}: {
-  value: T;
-  options: readonly T[];
-  label: (v: T) => string;
-  onChange: (v: T) => void;
-  cols?: number;
-}) {
-  return (
-    <div
-      className="grid gap-1.5"
-      style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
-    >
-      {options.map((o) => (
-        <button
-          key={o}
-          type="button"
-          aria-pressed={value === o}
-          onClick={() => onChange(o)}
-          className={`truncate rounded-xl border px-1 py-2.5 text-sm transition-colors ${
-            value === o ? "border-accent bg-surface2 text-accent" : "border-line text-muted"
-          }`}
-        >
-          {label(o)}
-        </button>
-      ))}
-    </div>
-  );
-}
-
-export function FlightFormHost() {
-  const cur = useStore(flightForm);
-  const path = useRouterState({ select: (st) => st.location.pathname });
-  // Переход на другой экран закрывает форму.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: реагируем только на смену пути
-  useEffect(() => flightForm.set(null), [path]);
-  if (!cur) return null;
-  return (
-    <FlightForm
-      key={cur === "new" ? "new" : cur.id}
-      flight={cur === "new" ? undefined : cur}
-      onClose={() => flightForm.set(null)}
-    />
   );
 }
 
 const today = () => new Date().toLocaleDateString("sv-SE");
 
-function FlightForm({ flight, onClose }: { flight?: Flight; onClose: () => void }) {
+export function FlightForm({ flight, onClose }: { flight?: Flight; onClose: () => void }) {
   const locale = useLocale();
   const airports = useAirports().data;
   const airlines = useAirlines().data;
@@ -134,6 +76,8 @@ function FlightForm({ flight, onClose }: { flight?: Flight; onClose: () => void 
 
   const submit = () => {
     if (!airports) return;
+    // офлайн — не закрываем шторку, чтобы не потерять введённое
+    if (!isOnline()) return toast(m.errOffline());
     const r = validate(v, airports.get);
     if (!r.ok) {
       setErrors(r.errors);
