@@ -9,6 +9,14 @@ export default defineConfig({
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
   },
+  resolve: {
+    // globe.gl: WebGPU, TSL и h3 нужны только неиспользуемым слоям — подменяем заглушками.
+    alias: [
+      { find: /^three\/webgpu$/, replacement: "/src/lib/globe/stubs/webgpu.ts" },
+      { find: /^three\/tsl$/, replacement: "/src/lib/globe/stubs/empty.ts" },
+      { find: /^h3-js$/, replacement: "/src/lib/globe/stubs/h3.ts" },
+    ],
+  },
   plugins: [
     react(),
     tailwindcss(),
@@ -48,6 +56,12 @@ export default defineConfig({
               cacheName: "reference-data",
               expiration: { maxEntries: 4 },
             },
+          },
+          // Текстура «Ночная Земля» (~100 KB) — только по требованию, не в precache.
+          {
+            urlPattern: /\/globe\/[\w-]+\.jpg$/,
+            handler: "StaleWhileRevalidate",
+            options: { cacheName: "globe-textures", expiration: { maxEntries: 4 } },
           },
         ],
       },

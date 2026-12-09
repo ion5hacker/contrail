@@ -31,7 +31,7 @@ export function TabBar() {
         </span>
         {m.tabFlights()}
       </Link>
-      <Link to="/globe" className={tab} activeProps={active}>
+      <Link to="/globe" preload="intent" className={tab} activeProps={active}>
         <Globe2 size={22} /> {m.tabGlobe()}
       </Link>
       <Link

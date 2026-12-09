@@ -27,6 +27,24 @@ const sources: { label: () => string; name: string; url: string; license: string
     license: "ODbL 1.0",
   },
   {
+    label: m.srcLand,
+    name: "Natural Earth",
+    url: "https://www.naturalearthdata.com/",
+    license: "Public Domain",
+  },
+  {
+    label: m.srcNight,
+    name: "NASA Earth Observatory — Black Marble",
+    url: "https://earthobservatory.nasa.gov/features/NightLights",
+    license: "Public Domain",
+  },
+  {
+    label: m.srcGlobe,
+    name: "globe.gl, three.js",
+    url: "https://globe.gl/",
+    license: "MIT",
+  },
+  {
     label: m.srcFonts,
     name: "Inter, JetBrains Mono, Lucide",
     url: "https://lucide.dev/",

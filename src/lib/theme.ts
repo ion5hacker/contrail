@@ -41,3 +41,15 @@ export function useThemePref(): ThemePref {
     };
   }, getPref);
 }
+
+const readTheme = (): "dark" | "light" =>
+  document.documentElement.dataset.theme === "light" ? "light" : "dark";
+
+/** Текущая (применённая) тема: следит за data-theme на <html>. */
+export function useResolvedTheme(): "dark" | "light" {
+  return useSyncExternalStore((cb) => {
+    const mo = new MutationObserver(cb);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => mo.disconnect();
+  }, readTheme);
+}
