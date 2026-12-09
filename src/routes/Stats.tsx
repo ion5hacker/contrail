@@ -17,6 +17,7 @@ import { Segmented } from "../components/FlightForm";
 import { MilesPanel } from "../components/MilesPanel";
 import { Screen } from "../components/Screen";
 import { SplitFlap } from "../components/SplitFlap";
+import { ErrorCard, Skeleton } from "../components/States";
 import type { Flight } from "../data/flights";
 import { useAirlines, useAirports, useCompanions, useFlights, useLoyalty } from "../data/queries";
 import { useUnit } from "../data/useProfile";
@@ -132,15 +133,8 @@ export function Stats() {
         />
       </div>
 
-      {fq.isError && !fq.data && (
-        <div className="glass rounded-card p-4">
-          <p className="mb-2 text-red-400">{m.errNetwork()}</p>
-          <button type="button" className="text-accent" onClick={() => fq.refetch()}>
-            {m.retry()}
-          </button>
-        </div>
-      )}
-      {loading && <p className="text-muted">{m.loading()}</p>}
+      {fq.isError && !fq.data && <ErrorCard onRetry={() => fq.refetch()} />}
+      {loading && <Skeleton rows={3} height="h-24" />}
 
       {st.tab === "miles" && fq.data && <MilesPanel flights={all} programs={programs} />}
 

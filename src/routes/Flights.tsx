@@ -6,6 +6,7 @@ import { FilterChip } from "../components/FilterChip";
 import { openFlightForm } from "../components/FlightForm";
 import { NextFlight } from "../components/NextFlight";
 import { iconBtn, Screen } from "../components/Screen";
+import { ErrorCard, Skeleton } from "../components/States";
 import type { Flight } from "../data/flights";
 import { useAirlines, useAirports, useCompanions, useFlights } from "../data/queries";
 import { useUnit } from "../data/useProfile";
@@ -154,15 +155,8 @@ export function Flights() {
         )
       }
     >
-      {q.isPending && <p className="text-muted">{m.loading()}</p>}
-      {q.isError && !q.data && (
-        <div className="glass rounded-card p-4">
-          <p className="mb-2 text-red-400">{m.errNetwork()}</p>
-          <button type="button" className="text-accent" onClick={() => q.refetch()}>
-            {m.retry()}
-          </button>
-        </div>
-      )}
+      {q.isPending && !q.isError && <Skeleton rows={4} />}
+      {q.isError && !q.data && <ErrorCard onRetry={() => q.refetch()} />}
       {q.data && !flights.length && <Empty />}
       {flights.length > 0 && (
         <>

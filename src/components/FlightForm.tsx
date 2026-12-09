@@ -3,7 +3,7 @@ import { ChevronDown, Plus } from "lucide-react";
 import { type ReactNode, useEffect, useState } from "react";
 import { DbError } from "../data/db";
 import type { Flight } from "../data/flights";
-import { OfflineError } from "../data/offline";
+import { isOnline, OfflineError } from "../data/offline";
 import {
   useAirlines,
   useAirports,
@@ -151,6 +151,8 @@ function FlightForm({ flight, onClose }: { flight?: Flight; onClose: () => void 
 
   const submit = () => {
     if (!airports) return;
+    // офлайн — не закрываем шторку, чтобы не потерять введённое
+    if (!isOnline()) return toast(m.errOffline());
     const r = validate(v, airports.get);
     if (!r.ok) {
       setErrors(r.errors);

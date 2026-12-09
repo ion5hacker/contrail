@@ -12,7 +12,9 @@ import {
 import { openFlightForm, saveErrorText } from "../components/FlightForm";
 import { RouteArc } from "../components/RouteArc";
 import { iconBtn, Screen } from "../components/Screen";
+import { ErrorCard, Skeleton } from "../components/States";
 import { type Flight, ticketUrl } from "../data/flights";
+import { isOnline } from "../data/offline";
 import {
   useAirlines,
   useCompanions,
@@ -64,8 +66,12 @@ export function FlightDetail({ id }: { id: string }) {
       <BackLink to="/flights" label={m.tabFlights()} />
       {f ? (
         <Detail f={f} />
+      ) : q.isPending && !q.isError ? (
+        <Skeleton rows={2} height="h-48" />
+      ) : q.isError && !q.data ? (
+        <ErrorCard onRetry={() => q.refetch()} />
       ) : (
-        <p className="text-muted">{q.isPending ? m.loading() : m.flightNotFound()}</p>
+        <p className="text-muted">{m.flightNotFound()}</p>
       )}
     </Screen>
   );
@@ -89,6 +95,7 @@ function Actions({ f }: { f: Flight }) {
         className={`${iconBtn} text-red-400`}
         aria-label={m.delete()}
         onClick={() => {
+          if (!isOnline()) return toast(m.errOffline());
           if (!confirm(m.confirmDeleteFlight())) return;
           del.mutate(f.id, { onError: (e) => toast(saveErrorText(e)) });
           nav({ to: "/flights" });

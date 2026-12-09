@@ -1,6 +1,7 @@
 // Экран проверки распознанного билета: правка полей, «кто я», попутчики, дубли, сохранение.
 import { Bot, CopyCheck, Info, Loader2, Save, TriangleAlert } from "lucide-react";
 import { type ReactNode, useId, useState } from "react";
+import { isOnline } from "../data/offline";
 import { qc, useAirlines, useAirports } from "../data/queries";
 import { useProfile } from "../data/useProfile";
 import type { FormValues } from "../lib/flightForm";
@@ -339,6 +340,7 @@ export function ReviewImport({
 
   const save = async () => {
     if (!airports || saving) return;
+    if (!isOnline()) return toast(m.errOffline());
     const r = validateDrafts(drafts, airports.get);
     setErrors(r.errors);
     if (Object.keys(r.errors).length) {

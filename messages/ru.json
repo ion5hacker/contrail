@@ -606,5 +606,8 @@
   "restoreBadFile": "Это не бэкап Contrail или файл повреждён",
   "restoreDone": "Добавлено рейсов: {added}, уже были: {skipped}",
   "restoreConfirm": "В бэкапе {count} рейсов от {date}. Добавить недостающие в журнал?",
-  "icsTitle": "Рейс {flight}: {from} → {to}"
+  "icsTitle": "Рейс {flight}: {from} → {to}",
+  "crashTitle": "Что-то пошло не так",
+  "crashHint": "Ваши данные в порядке. Попробуйте перезагрузить приложение.",
+  "reload": "Перезагрузить"
 }

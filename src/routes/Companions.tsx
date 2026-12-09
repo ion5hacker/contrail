@@ -4,6 +4,8 @@ import { useState } from "react";
 import { BoardingPass } from "../components/BoardingPass";
 import { saveErrorText } from "../components/FlightForm";
 import { iconBtn, Screen } from "../components/Screen";
+import { ErrorCard, Skeleton } from "../components/States";
+import { isOnline } from "../data/offline";
 import { useCompanions, useDeleteCompanion, useFlights, useUpdateCompanion } from "../data/queries";
 import { useUnit } from "../data/useProfile";
 import { depUtc } from "../lib/flights";
@@ -20,35 +22,38 @@ export function Companions() {
   return (
     <Screen title={m.companions()}>
       <BackLink to="/profile" label={m.tabProfile()} />
-      {list.isPending && <p className="text-muted">{m.loading()}</p>}
+      {list.isPending && !list.isError && <Skeleton rows={3} height="h-16" />}
+      {list.isError && !list.data && <ErrorCard onRetry={() => list.refetch()} />}
       {list.data?.length === 0 && (
         <div className="glass flex flex-col items-center gap-3 rounded-card p-6 text-center text-muted">
           <Users size={32} />
           <p>{m.noCompanions()}</p>
         </div>
       )}
-      <ul className="glass divide-y divide-line overflow-hidden rounded-card">
-        {list.data?.map((c) => (
-          <li key={c.id}>
-            <Link
-              to="/companions/$id"
-              params={{ id: c.id }}
-              className="flex items-center gap-3 px-4 py-3.5"
-            >
-              <span className="grid size-10 place-items-center rounded-full bg-linear-to-br from-accent to-accent2 font-semibold text-on-accent">
-                {c.name.slice(0, 1).toUpperCase()}
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block truncate">{c.name}</span>
-                <span className="block text-sm text-muted">
-                  {m.sharedFlights({ count: count(c.id) })}
+      {!!list.data?.length && (
+        <ul className="glass divide-y divide-line overflow-hidden rounded-card">
+          {list.data.map((c) => (
+            <li key={c.id}>
+              <Link
+                to="/companions/$id"
+                params={{ id: c.id }}
+                className="flex items-center gap-3 px-4 py-3.5"
+              >
+                <span className="grid size-10 place-items-center rounded-full bg-linear-to-br from-accent to-accent2 font-semibold text-on-accent">
+                  {c.name.slice(0, 1).toUpperCase()}
                 </span>
-              </span>
-              <ChevronRight size={20} className="text-muted" />
-            </Link>
-          </li>
-        ))}
-      </ul>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate">{c.name}</span>
+                  <span className="block text-sm text-muted">
+                    {m.sharedFlights({ count: count(c.id) })}
+                  </span>
+                </span>
+                <ChevronRight size={20} className="text-muted" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
     </Screen>
   );
 }
@@ -78,6 +83,7 @@ export function CompanionDetail({ id }: { id: string }) {
             className={`${iconBtn} text-red-400`}
             aria-label={m.delete()}
             onClick={() => {
+              if (!isOnline()) return toast(m.errOffline());
               if (!confirm(m.confirmDeleteCompanion())) return;
               del.mutate(id, { onError: (e) => toast(saveErrorText(e)) });
               nav({ to: "/companions" });

@@ -587,5 +587,8 @@
   "restoreBadFile": "This isn't a Contrail backup, or the file is damaged",
   "restoreDone": "Flights added: {added}, already there: {skipped}",
   "restoreConfirm": "The backup has {count} flights from {date}. Add the missing ones to your log?",
-  "icsTitle": "Flight {flight}: {from} → {to}"
+  "icsTitle": "Flight {flight}: {from} → {to}",
+  "crashTitle": "Something went wrong",
+  "crashHint": "Your data is safe. Try reloading the app.",
+  "reload": "Reload"
 }

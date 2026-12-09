@@ -568,5 +568,8 @@
   "restoreBadFile": "Contrailのバックアップではないか、ファイルが壊れています",
   "restoreDone": "追加したフライト：{added}件、既存：{skipped}件",
   "restoreConfirm": "{date}のバックアップに{count}件のフライトがあります。不足分を追加しますか？",
-  "icsTitle": "{flight}便：{from} → {to}"
+  "icsTitle": "{flight}便：{from} → {to}",
+  "crashTitle": "問題が発生しました",
+  "crashHint": "データは無事です。アプリを再読み込みしてください。",
+  "reload": "再読み込み"
 }

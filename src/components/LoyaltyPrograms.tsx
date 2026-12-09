@@ -1,6 +1,7 @@
 import { Plus } from "lucide-react";
 import { useState } from "react";
 import type { LoyaltyProgram } from "../data/loyalty";
+import { isOnline } from "../data/offline";
 import { useDeleteLoyalty, useFlights, useLoyalty, useSaveLoyalty } from "../data/queries";
 import { formatNumber, m, useLocale } from "../lib/i18n";
 import { toast } from "../lib/store";
@@ -91,6 +92,7 @@ function LoyaltyEditor({ p, onClose }: { p?: LoyaltyProgram; onClose: () => void
             <button
               type="button"
               onClick={() => {
+                if (!isOnline()) return toast(m.errOffline());
                 if (!confirm(m.confirmDeleteProgram())) return;
                 del.mutate(p.id, { onError: onErr });
                 onClose();
