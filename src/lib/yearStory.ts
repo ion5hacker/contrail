@@ -40,15 +40,15 @@ export async function renderYearStory(input: YearStoryInput): Promise<Blob> {
   hero.addColorStop(1, ink.accent2);
   ctx.fillStyle = hero;
   fitText(ctx, input.hero.value, 800, 280, W - 200);
-  ctx.fillText(input.hero.value, W / 2, 540);
+  ctx.fillText(input.hero.value, W / 2, 555);
   ctx.fillStyle = ink.muted;
   ctx.font = `500 44px ${FONT}`;
-  ctx.fillText(input.hero.label, W / 2, 610);
+  ctx.fillText(input.hero.label, W / 2, 622);
 
   // плитки 2×3
   input.tiles.slice(0, 6).forEach((t, i) => {
     const cx = i % 2 ? W * 0.72 : W * 0.28;
-    const y = 750 + Math.floor(i / 2) * 140;
+    const y = 765 + Math.floor(i / 2) * 138;
     ctx.fillStyle = ink.fg;
     fitText(ctx, t.value, 700, 80, 440);
     ctx.fillText(t.value, cx, y);

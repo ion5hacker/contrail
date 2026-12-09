@@ -16,6 +16,9 @@ describe("i18n", () => {
     ]);
     expect(m.flightsCount({ count: 1 }, { locale: "en" })).toBe("1 flight");
     expect(m.flightsCount({ count: 3 }, { locale: "ja" })).toBe("3便");
+    expect(m.statsAirlines({ count: 1 }, { locale: "en" })).toBe("airline");
+    expect(m.statsAirlines({ count: 3 }, { locale: "ru" })).toBe("авиакомпании");
+    expect(m.statsCountries({ count: 5 }, { locale: "ru" })).toBe("стран");
   });
   it("every message exists in every locale", () => {
     for (const l of ["ru", "en", "ja"] as const) expect(m.signIn({}, { locale: l })).toBeTruthy();

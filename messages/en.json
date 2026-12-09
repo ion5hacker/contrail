@@ -324,17 +324,101 @@
   "statsPassport": "Passport",
   "statsEmpty": "Statistics will appear once you add flights.",
   "statsEmptyPeriod": "No flights in this period",
-  "statsKm": "kilometres",
-  "statsMiles": "miles",
-  "statsHours": "hours in the air",
+  "statsKm": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "kilometre",
+        "countPlural=*": "kilometres"
+      }
+    }
+  ],
+  "statsMiles": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "mile",
+        "countPlural=*": "miles"
+      }
+    }
+  ],
+  "statsHours": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "hour in the air",
+        "countPlural=*": "hours in the air"
+      }
+    }
+  ],
   "statsDays": "≈ {x} days",
   "statsEstimated": "partly estimated",
-  "statsAirports": "airports",
-  "statsCountries": "countries",
-  "statsAirlines": "airlines",
+  "statsAirports": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "airport",
+        "countPlural=*": "airports"
+      }
+    }
+  ],
+  "statsCountries": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "country",
+        "countPlural=*": "countries"
+      }
+    }
+  ],
+  "statsAirlines": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "airline",
+        "countPlural=*": "airlines"
+      }
+    }
+  ],
   "statsSpace": "Earth and Moon",
   "statsLap": "Lap {n} around the Earth",
-  "statsToNextLap": "{dist} to go until lap {n}",
+  "statsToNextLap": "{dist} more to complete lap {n}",
   "statsMoonPct": "{pct}% of the way to the Moon",
   "statsMoonTimes": "{x} × the distance to the Moon",
   "statsMoonLabel": "Way to the Moon",
@@ -423,21 +507,6 @@
       "match": {
         "countPlural=one": "{count} time",
         "countPlural=*": "{count} times"
-      }
-    }
-  ],
-  "statsCountriesCount": [
-    {
-      "declarations": [
-        "input count",
-        "local countPlural = count: plural"
-      ],
-      "selectors": [
-        "countPlural"
-      ],
-      "match": {
-        "countPlural=one": "country",
-        "countPlural=*": "countries"
       }
     }
   ],

@@ -330,17 +330,107 @@
   "statsPassport": "Паспорт",
   "statsEmpty": "Здесь появится статистика, когда вы добавите перелёты.",
   "statsEmptyPeriod": "За этот период перелётов нет",
-  "statsKm": "километров",
-  "statsMiles": "миль",
-  "statsHours": "часов в воздухе",
+  "statsKm": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "километр",
+        "countPlural=few": "километра",
+        "countPlural=*": "километров"
+      }
+    }
+  ],
+  "statsMiles": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "миля",
+        "countPlural=few": "мили",
+        "countPlural=*": "миль"
+      }
+    }
+  ],
+  "statsHours": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "час в воздухе",
+        "countPlural=few": "часа в воздухе",
+        "countPlural=*": "часов в воздухе"
+      }
+    }
+  ],
   "statsDays": "≈ {x} сут.",
   "statsEstimated": "часть — по расстоянию",
-  "statsAirports": "аэропортов",
-  "statsCountries": "стран",
-  "statsAirlines": "авиакомпаний",
+  "statsAirports": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "аэропорт",
+        "countPlural=few": "аэропорта",
+        "countPlural=*": "аэропортов"
+      }
+    }
+  ],
+  "statsCountries": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "страна",
+        "countPlural=few": "страны",
+        "countPlural=*": "стран"
+      }
+    }
+  ],
+  "statsAirlines": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "авиакомпания",
+        "countPlural=few": "авиакомпании",
+        "countPlural=*": "авиакомпаний"
+      }
+    }
+  ],
   "statsSpace": "Земля и Луна",
   "statsLap": "Круг {n} вокруг Земли",
-  "statsToNextLap": "ещё {dist} до {n}-го круга",
+  "statsToNextLap": "до {n}-го полного круга — ещё {dist}",
   "statsMoonPct": "{pct} % пути до Луны",
   "statsMoonTimes": "{x} × расстояние до Луны",
   "statsMoonLabel": "Путь до Луны",
@@ -432,22 +522,6 @@
         "countPlural=one": "{count} раз",
         "countPlural=few": "{count} раза",
         "countPlural=*": "{count} раз"
-      }
-    }
-  ],
-  "statsCountriesCount": [
-    {
-      "declarations": [
-        "input count",
-        "local countPlural = count: plural"
-      ],
-      "selectors": [
-        "countPlural"
-      ],
-      "match": {
-        "countPlural=one": "страна",
-        "countPlural=few": "страны",
-        "countPlural=*": "стран"
       }
     }
   ],

@@ -148,7 +148,7 @@ export function Stats() {
         sel &&
         summary &&
         whole &&
-        (whole.legs.length === 0 ? (
+        (all.length === 0 ? (
           <EmptyAll />
         ) : (
           <>
@@ -391,11 +391,11 @@ function Overview({
         <Tile value={formatNumber(s.flights)} label={m.statsFlights({ count: s.flights })} />
         <Tile
           value={formatNumber(dist(s.km))}
-          label={unit === "mi" ? m.statsMiles() : m.statsKm()}
+          label={(unit === "mi" ? m.statsMiles : m.statsKm)({ count: dist(s.km) })}
         />
         <Tile
           value={formatNumber(hours)}
-          label={m.statsHours()}
+          label={m.statsHours({ count: hours })}
           sub={
             s.minutes >= 1440
               ? m.statsDays({ x: fmt1(s.minutes / 1440, locale) })
@@ -404,9 +404,9 @@ function Overview({
                 : undefined
           }
         />
-        <Tile value={formatNumber(s.airports)} label={m.statsAirports()} />
-        <Tile value={formatNumber(s.countries)} label={m.statsCountries()} />
-        <Tile value={formatNumber(s.airlines)} label={m.statsAirlines()} />
+        <Tile value={formatNumber(s.airports)} label={m.statsAirports({ count: s.airports })} />
+        <Tile value={formatNumber(s.countries)} label={m.statsCountries({ count: s.countries })} />
+        <Tile value={formatNumber(s.airlines)} label={m.statsAirlines({ count: s.airlines })} />
       </div>
 
       <Card title={m.statsSpace()}>
@@ -617,7 +617,7 @@ function Passport({ legs, allLegs, isAll }: { legs: Leg[]; allLegs: Leg[]; isAll
       <div className="mb-4 flex items-baseline gap-3 px-1">
         <SplitFlap value={formatNumber(list.length)} className="text-4xl font-bold" />
         <span className="text-muted">
-          {m.statsCountriesCount({ count: list.length })}
+          {m.statsCountries({ count: list.length })}
           {!isAll && fresh > 0 && ` · ${m.statsNewCount({ count: fresh })}`}
         </span>
       </div>

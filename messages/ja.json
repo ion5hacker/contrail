@@ -318,17 +318,95 @@
   "statsPassport": "パスポート",
   "statsEmpty": "フライトを追加すると統計が表示されます。",
   "statsEmptyPeriod": "この期間のフライトはありません",
-  "statsKm": "キロメートル",
-  "statsMiles": "マイル",
-  "statsHours": "飛行時間",
+  "statsKm": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=*": "キロメートル"
+      }
+    }
+  ],
+  "statsMiles": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=*": "マイル"
+      }
+    }
+  ],
+  "statsHours": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=*": "飛行時間"
+      }
+    }
+  ],
   "statsDays": "約{x}日",
   "statsEstimated": "一部は距離から推定",
-  "statsAirports": "空港",
-  "statsCountries": "か国",
-  "statsAirlines": "航空会社",
+  "statsAirports": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=*": "空港"
+      }
+    }
+  ],
+  "statsCountries": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=*": "か国"
+      }
+    }
+  ],
+  "statsAirlines": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=*": "航空会社"
+      }
+    }
+  ],
   "statsSpace": "地球と月",
   "statsLap": "地球{n}周目",
-  "statsToNextLap": "{n}周目まであと{dist}",
+  "statsToNextLap": "{n}周達成まであと{dist}",
   "statsMoonPct": "月までの{pct}%",
   "statsMoonTimes": "月までの距離の{x}倍",
   "statsMoonLabel": "月までの道のり",
@@ -414,20 +492,6 @@
       ],
       "match": {
         "countPlural=*": "{count}回"
-      }
-    }
-  ],
-  "statsCountriesCount": [
-    {
-      "declarations": [
-        "input count",
-        "local countPlural = count: plural"
-      ],
-      "selectors": [
-        "countPlural"
-      ],
-      "match": {
-        "countPlural=*": "か国"
       }
     }
   ],

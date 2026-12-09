@@ -78,10 +78,13 @@ export default function YearReview({
   const [index, setIndex] = useState(0);
   const [held, setHeld] = useState(false);
   const [story, setStory] = useState<Story | null>(null);
+  // пока идёт программная прокрутка, промежуточные позиции не меняют текущую карточку
+  const settling = useRef(0);
   const go = (i: number) => {
     const el = scroller.current;
     if (!el) return;
     const k = Math.max(0, Math.min(count - 1, i));
+    settling.current = Date.now() + 700;
     el.scrollTo({ left: k * el.clientWidth, behavior: reduced ? "auto" : "smooth" });
     setIndex(k);
   };
@@ -138,11 +141,11 @@ export default function YearReview({
           <div className="flex gap-10">
             <div>
               <Num v={formatNumber(s.airports)} on={on} className="text-6xl font-bold" />
-              <p className="mt-1 text-lg text-muted">{m.statsAirports()}</p>
+              <p className="mt-1 text-lg text-muted">{m.statsAirports({ count: s.airports })}</p>
             </div>
             <div>
               <Num v={formatNumber(s.countries)} on={on} className="text-6xl font-bold" />
-              <p className="mt-1 text-lg text-muted">{m.statsCountries()}</p>
+              <p className="mt-1 text-lg text-muted">{m.statsCountries({ count: s.countries })}</p>
             </div>
           </div>
           <p className="mt-8 flex flex-wrap gap-2 text-4xl leading-none" aria-hidden="true">
@@ -286,8 +289,8 @@ export default function YearReview({
             {[
               [formatNumber(s.flights), m.statsFlights({ count: s.flights })],
               [dist(s.km), unitShort],
-              [formatNumber(hours), m.statsHours()],
-              [formatNumber(s.countries), m.statsCountries()],
+              [formatNumber(hours), m.statsHours({ count: hours })],
+              [formatNumber(s.countries), m.statsCountries({ count: s.countries })],
             ].map(([v, l]) => (
               <div key={l}>
                 <Num v={v as string} on={on} className="text-4xl font-bold" />
@@ -365,10 +368,10 @@ export default function YearReview({
         hero: { value: formatNumber(s.flights), label: m.statsFlights({ count: s.flights }) },
         tiles: [
           { value: dist(s.km), label: unitShort },
-          { value: formatNumber(hours), label: m.statsHours() },
-          { value: formatNumber(s.airports), label: m.statsAirports() },
-          { value: formatNumber(s.countries), label: m.statsCountries() },
-          { value: formatNumber(s.airlines), label: m.statsAirlines() },
+          { value: formatNumber(hours), label: m.statsHours({ count: hours }) },
+          { value: formatNumber(s.airports), label: m.statsAirports({ count: s.airports }) },
+          { value: formatNumber(s.countries), label: m.statsCountries({ count: s.countries }) },
+          { value: formatNumber(s.airlines), label: m.statsAirlines({ count: s.airlines }) },
           { value: `${fmt1(s.km / EARTH_KM)}×`, label: m.reviewEarthLaps() },
         ],
         monthsTitle: m.statsByMonth(),
@@ -467,6 +470,7 @@ export default function YearReview({
         ref={scroller}
         className="review-scroller no-scrollbar flex min-h-0 flex-1 overflow-x-auto overflow-y-hidden"
         onScroll={(e) => {
+          if (Date.now() < settling.current) return;
           const el = e.currentTarget;
           const i = Math.round(el.scrollLeft / Math.max(1, el.clientWidth));
           if (i !== index) setIndex(i);
