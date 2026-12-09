@@ -2,16 +2,19 @@ import { Link } from "@tanstack/react-router";
 import { ChevronRight, Info, Monitor, Moon, Sun, Users } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { AirportPicker } from "../components/AirportPicker";
+import { DataSection } from "../components/DataSection";
 import { LanguagePicker } from "../components/LanguagePicker";
 import { LoyaltyPrograms } from "../components/LoyaltyPrograms";
 import { Screen } from "../components/Screen";
 import { signOut, useSession } from "../data/auth";
+import { isOnline } from "../data/offline";
 import { type ProfilePatch, updateProfile } from "../data/profile";
 import { qc, useAirports } from "../data/queries";
 import { useProfile } from "../data/useProfile";
 import type { DistanceUnit } from "../lib/geo";
 import { m, useLocale } from "../lib/i18n";
 import { airportLabel } from "../lib/reference";
+import { toast } from "../lib/store";
 import { setPref, type ThemePref, useThemePref } from "../lib/theme";
 
 const themes: { v: ThemePref; label: () => string; Icon: typeof Sun }[] = [
@@ -47,6 +50,7 @@ export function Profile() {
   const homeAirport = home ? airports?.get(home) : undefined;
 
   const patch = (p: ProfilePatch) => {
+    if (!isOnline()) return toast(m.errOffline());
     qc.setQueryData(["profile"], (old: typeof profile) => (old ? { ...old, ...p } : old));
     void updateProfile(p).then(() => qc.invalidateQueries({ queryKey: ["profile"] }));
   };
@@ -169,6 +173,8 @@ export function Profile() {
         <span className="flex-1">{m.companions()}</span>
         <ChevronRight size={20} className="text-muted" />
       </Link>
+
+      <DataSection />
 
       <Link to="/about" className="glass mb-4 flex items-center gap-3 rounded-card p-4">
         <Info size={20} className="text-accent" />

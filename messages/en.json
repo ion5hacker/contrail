@@ -573,5 +573,19 @@
   "yearReviewTitle": "{year} in review",
   "errOffline": "You're offline — changes are unavailable",
   "offlineBanner": "Offline — showing saved data",
-  "offlineSynced": "updated {time}"
+  "offlineSynced": "updated {time}",
+  "dataSection": "Data",
+  "exportBackup": "Full backup (JSON)",
+  "exportCsv": "Flights as a table (CSV)",
+  "exportIcs": "Upcoming flights to calendar (.ics)",
+  "restoreBackup": "Restore from backup",
+  "dataHint": "The backup contains all flights, companions and programs, without ticket PDFs. Restoring only adds what's missing — existing flights stay untouched.",
+  "fileReady": "File ready",
+  "preparing": "Preparing…",
+  "exportFailed": "Couldn't prepare the file",
+  "icsNone": "No upcoming flights",
+  "restoreBadFile": "This isn't a Contrail backup, or the file is damaged",
+  "restoreDone": "Flights added: {added}, already there: {skipped}",
+  "restoreConfirm": "The backup has {count} flights from {date}. Add the missing ones to your log?",
+  "icsTitle": "Flight {flight}: {from} → {to}"
 }
