@@ -42,6 +42,7 @@ import {
   selectFlights,
 } from "../lib/globeData";
 import { countryName, formatLocalDate, formatNumber, m, useLocale } from "../lib/i18n";
+import { localToday, periodLabel } from "../lib/period";
 import { airlineLabel, airportLabel } from "../lib/reference";
 import { createStore, toast, useStore } from "../lib/store";
 import { useResolvedTheme } from "../lib/theme";
@@ -91,11 +92,6 @@ function useReducedMotion() {
   );
 }
 
-const pad = (n: number) => String(n).padStart(2, "0");
-const localToday = () => {
-  const d = new Date();
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-};
 
 let webgl: boolean | undefined;
 function hasWebGL(): boolean {
@@ -108,17 +104,6 @@ function hasWebGL(): boolean {
     }
   }
   return webgl;
-}
-
-export function periodLabel(p: Period, today: string): string {
-  const y = Number(today.slice(0, 4));
-  if (p.preset === "thisYear") return String(y);
-  if (p.preset === "lastYear") return String(y - 1);
-  if (p.preset === "custom" && (p.from || p.to)) {
-    const f = (d?: string) => (d ? formatLocalDate(d, { dateStyle: "medium" }) : "…");
-    return `${f(p.from)} — ${f(p.to)}`;
-  }
-  return m.periodAll();
 }
 
 const NO_FLIGHTS: Flight[] = [];

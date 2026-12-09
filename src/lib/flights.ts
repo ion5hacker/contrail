@@ -25,6 +25,9 @@ export const isUpcoming = (f: Flight, now: number) => depUtc(f) > now;
 export const flightCode = (f: Pick<Flight, "marketing_airline" | "marketing_flight_no">) =>
   `${f.marketing_airline} ${f.marketing_flight_no}`;
 export const year = (f: Pick<Flight, "dep_local">) => Number(f.dep_local.slice(0, 4));
+/** Авиакомпания, которая фактически выполняла рейс. */
+export const airlineOf = (f: Pick<Flight, "operating_airline" | "marketing_airline">) =>
+  f.operating_airline || f.marketing_airline;
 
 /** Ближайший не отменённый рейс в будущем. */
 export function nextFlight(list: Flight[], now: number): Flight | undefined {
