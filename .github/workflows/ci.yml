@@ -13,7 +13,8 @@ jobs:
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
-      # смоук сам собирает приложение (с подменой Supabase) — отдельная сборка не нужна
+      # смоук сам собирает приложение (с адресом-заглушкой Supabase, как в проде) —
+      # отдельная сборка не нужна, и budget меряет именно её
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm smoke
       - run: pnpm budget

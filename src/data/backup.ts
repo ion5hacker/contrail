@@ -10,8 +10,7 @@ const strip = ({ owner_id: _o, ...r }: Row): Row => r;
 
 export async function fetchBackup(now = new Date()): Promise<Backup> {
   const d = db();
-  const { data: s } = await d.auth.getSession();
-  const uid = s.session?.user.id;
+  const uid = await d.userId();
   const [profile, loyalty, companions, bookings, flights, links] = await Promise.all([
     uid ? d.from("profiles").select("*").eq("id", uid).maybeSingle() : { data: null, error: null },
     d.from("loyalty_programs").select("*").order("created_at"),

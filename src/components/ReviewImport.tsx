@@ -12,7 +12,7 @@ import type { Draft, DraftSegment, SegAction } from "../lib/parser/review";
 import { airlineLabel, airportLabel } from "../lib/reference";
 import { toast } from "../lib/store";
 import { cabinLabel } from "./BoardingPass";
-import { formErrText, Segmented, saveErrorText } from "./FlightForm";
+import { formErrText, Segmented, saveErrorText } from "./forms";
 import { Screen } from "./Screen";
 
 const input =

@@ -9,7 +9,7 @@ import {
   statusLabel,
   useFlightLabels,
 } from "../components/BoardingPass";
-import { openFlightForm, saveErrorText } from "../components/FlightForm";
+import { openFlightForm, saveErrorText } from "../components/forms";
 import { RouteArc } from "../components/RouteArc";
 import { iconBtn, Screen } from "../components/Screen";
 import { ErrorCard, Skeleton } from "../components/States";

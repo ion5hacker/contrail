@@ -13,11 +13,11 @@ export async function findDocument(sha256: string): Promise<{ id: string } | nul
 
 /** Загружает PDF в приватный бакет: {user_id}/{sha256}.pdf. */
 export async function uploadTicket(sha256: string, file: Blob): Promise<string> {
-  const { data: u } = await db().auth.getUser();
-  if (!u.user) throw new Error("not signed in");
-  const path = `${u.user.id}/${sha256}.pdf`;
-  const { error } = await db()
-    .storage.from("tickets")
+  const uid = await db().userId();
+  if (!uid) throw new Error("not signed in");
+  const path = `${uid}/${sha256}.pdf`;
+  const { error } = await (await db().storage())
+    .from("tickets")
     .upload(path, file, { upsert: true, contentType: "application/pdf" });
   if (error) throw error;
   return path;
@@ -27,15 +27,12 @@ export async function uploadTicket(sha256: string, file: Blob): Promise<string> 
 export async function parseTicket(
   input: { text: string } | { pdfBase64: string },
 ): Promise<ParseResponse> {
-  const { data, error } = await db().functions.invoke<ParseResponse>("parse-ticket", {
-    body: input,
-  });
-  if (data && typeof data === "object" && "ok" in data) return data;
-  // Тело ответа с ошибкой (429/502…) — в error.context.
-  const ctx = (error as { context?: Response } | null)?.context;
-  if (ctx && typeof ctx.json === "function") {
-    const body = (await ctx.json().catch(() => null)) as ParseResponse | null;
-    if (body && "ok" in body) return body;
+  try {
+    // Тело ответа и при ошибке (429/502…) — тоже ParseResponse.
+    const { data } = await db().invoke<ParseResponse>("parse-ticket", input);
+    if (data && typeof data === "object" && "ok" in data) return data;
+  } catch {
+    // сеть недоступна — эвристика на клиенте
   }
   return { ok: false, error: "failed" };
 }

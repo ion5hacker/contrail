@@ -5,7 +5,7 @@ import { isOnline } from "../data/offline";
 import { useDeleteLoyalty, useFlights, useLoyalty, useSaveLoyalty } from "../data/queries";
 import { formatNumber, m, useLocale } from "../lib/i18n";
 import { toast } from "../lib/store";
-import { Segmented, saveErrorText } from "./FlightForm";
+import { Segmented, saveErrorText } from "./forms";
 import { Sheet } from "./Sheet";
 
 const ALLIANCES = ["", "Star Alliance", "oneworld", "SkyTeam"] as const;

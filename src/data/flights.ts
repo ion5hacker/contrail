@@ -63,6 +63,6 @@ export async function ticketUrl(bookingId: string | null): Promise<string | null
   ) as { documents: { storage_path: string } | null } | null;
   const path = b?.documents?.storage_path;
   if (!path) return null;
-  const { data } = await db().storage.from("tickets").createSignedUrl(path, 600);
+  const { data } = await (await db().storage()).from("tickets").createSignedUrl(path, 600);
   return data?.signedUrl ?? null;
 }

@@ -3,7 +3,7 @@ import { BadgeAlert, Plus, Search, X } from "lucide-react";
 import { type ReactNode, useMemo, useState } from "react";
 import { BoardingPass, milesLabel } from "../components/BoardingPass";
 import { FilterChip } from "../components/FilterChip";
-import { openFlightForm } from "../components/FlightForm";
+import { openFlightForm } from "../components/forms";
 import { NextFlight } from "../components/NextFlight";
 import { iconBtn, Screen } from "../components/Screen";
 import { ErrorCard, Skeleton } from "../components/States";

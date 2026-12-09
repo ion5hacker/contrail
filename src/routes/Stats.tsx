@@ -13,7 +13,7 @@ import {
   SLOT_COLORS,
 } from "../components/charts";
 import { FilterChip } from "../components/FilterChip";
-import { Segmented } from "../components/FlightForm";
+import { Segmented } from "../components/forms";
 import { MilesPanel } from "../components/MilesPanel";
 import { Screen } from "../components/Screen";
 import { SplitFlap } from "../components/SplitFlap";

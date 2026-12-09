@@ -215,7 +215,7 @@ const check = (ok, what) => {
   console.log(`${ok ? "✓" : "✗"} ${what}`);
 };
 
-async function newPage(locale, theme, expiresInSec = 3600) {
+async function newPage(locale, theme, expiresInSec = 3600, signedIn = true) {
   const ctx = await browser.newContext({
     ...devices["iPhone 13"],
     deviceScaleFactor: 1,
@@ -224,10 +224,10 @@ async function newPage(locale, theme, expiresInSec = 3600) {
     serviceWorkers: "allow",
   });
   await mockSupabase(ctx, locale);
-  const s = session(expiresInSec);
+  const s = signedIn ? session(expiresInSec) : null;
   await ctx.addInitScript(
     ([s, locale, theme]) => {
-      if (!localStorage.getItem("sb-mock-auth-token"))
+      if (s && !localStorage.getItem("sb-mock-auth-token"))
         localStorage.setItem("sb-mock-auth-token", JSON.stringify(s));
       localStorage.setItem("PARAGLIDE_LOCALE", locale);
       localStorage.setItem("contrail.theme", theme);
@@ -300,6 +300,36 @@ for (const locale of process.env.SMOKE_FAST ? [] : ["ru", "en", "ja"]) {
     );
     await ctx.close();
   }
+}
+
+// ===== вход через форму =====
+{
+  const { ctx, page, errors } = await newPage("ru", "dark", 3600, false);
+  await page.goto(`${BASE}#/flights`);
+  await page.locator('input[type="email"]').fill("pilot@example.com");
+  await page.locator('input[type="password"]').fill("secret-password");
+  await shot(page, "auth-1-signin");
+  await axe(page, "вход");
+  await page.locator('button[type="submit"]').click();
+  const ok = await page
+    .locator('a[href*="#/flights/"]')
+    .first()
+    .waitFor({ timeout: 15000 })
+    .then(() => true)
+    .catch(() => false);
+  check(ok, "вход: email + пароль → список перелётов");
+  const stored = await page.evaluate(() => !!localStorage.getItem("sb-mock-auth-token"));
+  check(stored, "вход: сессия сохранена");
+  await page.locator('nav a[href$="#/profile"]').click();
+  await page.getByRole("button", { name: "Выйти" }).click();
+  const out = await page
+    .locator('input[type="email"]')
+    .waitFor({ timeout: 10000 })
+    .then(() => true)
+    .catch(() => false);
+  check(out, "выход: снова экран входа");
+  check(errors.length === 0, `вход/выход: консоль без ошибок${errors.length ? `: ${errors.join(" | ")}` : ""}`);
+  await ctx.close();
 }
 
 // ===== авиарежим =====

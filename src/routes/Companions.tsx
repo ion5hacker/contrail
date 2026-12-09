@@ -2,7 +2,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { ChevronRight, Trash2, Users } from "lucide-react";
 import { useState } from "react";
 import { BoardingPass } from "../components/BoardingPass";
-import { saveErrorText } from "../components/FlightForm";
+import { saveErrorText } from "../components/forms";
 import { iconBtn, Screen } from "../components/Screen";
 import { ErrorCard, Skeleton } from "../components/States";
 import { isOnline } from "../data/offline";
