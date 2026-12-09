@@ -16,6 +16,7 @@ jobs:
       # смоук сам собирает приложение (с подменой Supabase) — отдельная сборка не нужна
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm smoke
+      - run: pnpm budget
       - uses: actions/upload-artifact@v4
         if: always()
         with:
