@@ -29,7 +29,6 @@
   "flightsEmptyTitle": "Пока ни одного рейса",
   "flightsEmptyText": "Загрузите маршрутную квитанцию — остальное мы сделаем сами.",
   "flightsEmptyCta": "Загрузить первый билет",
-  "globeSoon": "3D-глобус с маршрутами появится на этапе 6.",
   "statsSoon": "Статистика и итоги года появятся на этапе 7.",
   "theme": "Тема оформления",
   "themeSystem": "Системная",
@@ -268,5 +267,62 @@
   "passportName": "Имя латиницей, как в паспорте",
   "passportNameHint": "Чтобы узнавать вас среди пассажиров билета",
   "on": "Вкл.",
-  "off": "Выкл."
+  "off": "Выкл.",
+  "periodAll": "Всё время",
+  "periodThisYear": "Этот год",
+  "periodLastYear": "Прошлый год",
+  "periodCustom": "Свои даты…",
+  "period": "Период",
+  "periodFrom": "С",
+  "periodTo": "По",
+  "colorByYear": "По годам",
+  "colorByAirline": "По авиакомпаниям",
+  "globeStyle": "Стиль глобуса",
+  "styleDots": "Точки",
+  "styleNight": "Ночная Земля",
+  "statFlights": "рейсы",
+  "statAirports": "аэропорты",
+  "statCountries": "страны",
+  "kmShort": "км",
+  "miShort": "ми",
+  "legendOther": "Другие",
+  "legendHome": "Дом",
+  "legendUpcoming": "Впереди",
+  "globeEmpty": "За этот период перелётов нет",
+  "globeNoFlights": "Добавьте перелёты — маршруты появятся на глобусе",
+  "globeLoading": "Загружаю глобус…",
+  "globeUnsupported": "3D-глобус не поддерживается на этом устройстве",
+  "globeCanvas": "3D-глобус с маршрутами",
+  "play": "Проиграть",
+  "pause": "Пауза",
+  "replay": "Сначала",
+  "timeline": "Хронология",
+  "storyImage": "Картинка для сторис",
+  "storyMaking": "Готовлю картинку…",
+  "storyFailed": "Не удалось сделать картинку",
+  "storyHint": "Можно также нажать на картинку и удерживать — «Сохранить в Фото».",
+  "share": "Поделиться",
+  "download": "Скачать",
+  "aroundEarth": "{x} × вокруг Земли",
+  "openFlight": "Открыть рейс",
+  "moreFlights": "и ещё {count}",
+  "srcLand": "Контуры суши",
+  "srcNight": "Ночная Земля",
+  "srcGlobe": "3D-глобус",
+  "upcomingCount": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "ещё {count} рейс впереди",
+        "countPlural=few": "ещё {count} рейса впереди",
+        "countPlural=*": "ещё {count} рейсов впереди"
+      }
+    }
+  ]
 }

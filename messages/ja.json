@@ -29,7 +29,6 @@
   "flightsEmptyTitle": "まだフライトがありません",
   "flightsEmptyText": "eチケットの控えをアップロードするだけ。あとはお任せください。",
   "flightsEmptyCta": "最初のチケットをアップロード",
-  "globeSoon": "ルートを表示する3D地球儀はステージ6で追加されます。",
   "statsSoon": "統計と年間まとめはステージ7で追加されます。",
   "theme": "テーマ",
   "themeSystem": "システム",
@@ -258,5 +257,60 @@
   "passportName": "パスポートのローマ字氏名",
   "passportNameHint": "チケットの搭乗者からあなたを見分けるため",
   "on": "オン",
-  "off": "オフ"
+  "off": "オフ",
+  "periodAll": "全期間",
+  "periodThisYear": "今年",
+  "periodLastYear": "昨年",
+  "periodCustom": "期間を指定…",
+  "period": "期間",
+  "periodFrom": "開始",
+  "periodTo": "終了",
+  "colorByYear": "年別",
+  "colorByAirline": "航空会社別",
+  "globeStyle": "地球儀のスタイル",
+  "styleDots": "ドット",
+  "styleNight": "夜の地球",
+  "statFlights": "フライト",
+  "statAirports": "空港",
+  "statCountries": "か国",
+  "kmShort": "km",
+  "miShort": "mi",
+  "legendOther": "その他",
+  "legendHome": "ホーム",
+  "legendUpcoming": "予定",
+  "globeEmpty": "この期間のフライトはありません",
+  "globeNoFlights": "フライトを追加すると、ルートが地球儀に表示されます",
+  "globeLoading": "地球儀を読み込み中…",
+  "globeUnsupported": "この端末では3D地球儀を表示できません",
+  "globeCanvas": "ルートを表示した3D地球儀",
+  "play": "再生",
+  "pause": "一時停止",
+  "replay": "最初から",
+  "timeline": "タイムライン",
+  "storyImage": "ストーリー用画像",
+  "storyMaking": "画像を作成中…",
+  "storyFailed": "画像を作成できませんでした",
+  "storyHint": "画像を長押しして「写真に保存」することもできます。",
+  "share": "共有",
+  "download": "ダウンロード",
+  "aroundEarth": "地球{x}周分",
+  "openFlight": "フライトを開く",
+  "moreFlights": "ほか{count}便",
+  "srcLand": "陸地の輪郭",
+  "srcNight": "夜の地球",
+  "srcGlobe": "3D地球儀",
+  "upcomingCount": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=*": "このほか予定{count}便"
+      }
+    }
+  ]
 }

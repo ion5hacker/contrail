@@ -29,7 +29,6 @@
   "flightsEmptyTitle": "No flights yet",
   "flightsEmptyText": "Upload your e-ticket receipt — we'll handle the rest.",
   "flightsEmptyCta": "Upload your first ticket",
-  "globeSoon": "A 3D globe with your routes is coming in stage 6.",
   "statsSoon": "Stats and your year in review are coming in stage 7.",
   "theme": "Appearance",
   "themeSystem": "System",
@@ -263,5 +262,61 @@
   "passportName": "Name in Latin letters, as in passport",
   "passportNameHint": "To recognize you among the passengers on a ticket",
   "on": "On",
-  "off": "Off"
+  "off": "Off",
+  "periodAll": "All time",
+  "periodThisYear": "This year",
+  "periodLastYear": "Last year",
+  "periodCustom": "Custom dates…",
+  "period": "Period",
+  "periodFrom": "From",
+  "periodTo": "To",
+  "colorByYear": "By year",
+  "colorByAirline": "By airline",
+  "globeStyle": "Globe style",
+  "styleDots": "Dots",
+  "styleNight": "Night Earth",
+  "statFlights": "flights",
+  "statAirports": "airports",
+  "statCountries": "countries",
+  "kmShort": "km",
+  "miShort": "mi",
+  "legendOther": "Other",
+  "legendHome": "Home",
+  "legendUpcoming": "Upcoming",
+  "globeEmpty": "No flights in this period",
+  "globeNoFlights": "Add flights and your routes will appear on the globe",
+  "globeLoading": "Loading globe…",
+  "globeUnsupported": "3D globe isn't supported on this device",
+  "globeCanvas": "3D globe with your routes",
+  "play": "Play",
+  "pause": "Pause",
+  "replay": "Replay",
+  "timeline": "Timeline",
+  "storyImage": "Story image",
+  "storyMaking": "Preparing image…",
+  "storyFailed": "Couldn't create the image",
+  "storyHint": "You can also touch and hold the image to save it to Photos.",
+  "share": "Share",
+  "download": "Download",
+  "aroundEarth": "{x} × around the Earth",
+  "openFlight": "Open flight",
+  "moreFlights": "and {count} more",
+  "srcLand": "Land outlines",
+  "srcNight": "Night Earth",
+  "srcGlobe": "3D globe",
+  "upcomingCount": [
+    {
+      "declarations": [
+        "input count",
+        "local countPlural = count: plural"
+      ],
+      "selectors": [
+        "countPlural"
+      ],
+      "match": {
+        "countPlural=one": "{count} more flight ahead",
+        "countPlural=*": "{count} more flights ahead"
+      }
+    }
+  ]
 }

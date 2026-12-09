@@ -14,7 +14,7 @@ export type Mode = "dark" | "light";
 // ===== палитры (проверены валидатором dataviz: ordinal / categorical --pairs all) =====
 // Годы — порядковая шкала одного оттенка: от самого заметного (последний год) к блёклому.
 export const YEAR_STEPS: Record<Mode, readonly string[]> = {
-  dark: ["#cce3fd", "#84b9f3", "#338ced", "#2370cd", "#1757ac"],
+  dark: ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd"],
   light: ["#0e3d7e", "#1757ac", "#2370cd", "#338ced", "#6aabf1"],
 };
 // Авиакомпании — 3 категориальных слота (больше на карте не различимы), остальные — «другие».
