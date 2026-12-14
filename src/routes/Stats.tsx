@@ -1,8 +1,9 @@
 // Экран «Статистика» (lazy-чанк): период, ключевые цифры split-flap, Земля/Луна, рекорды,
-// по годам/месяцам, топы, классы, CO₂; вкладки «Паспорт» и «Мили»; вход в «Итоги года».
+// по годам/месяцам, топы, классы, CO₂; достижения; вкладки «Паспорт» и «Мили»; вход в «Итоги года».
 import { Link } from "@tanstack/react-router";
 import { ChevronRight, Sparkles } from "lucide-react";
 import { lazy, type ReactNode, Suspense, useMemo, useState } from "react";
+import { Achievements } from "../components/Achievements";
 import { cabinLabel } from "../components/BoardingPass";
 import {
   BarList,
@@ -209,6 +210,8 @@ export function Stats() {
                     <ChevronRight size={22} className="shrink-0" />
                   </button>
                 )}
+                {/* достижения — за всё время, не зависят от периода */}
+                <Achievements legs={whole.legs} />
                 {sel.legs.length === 0 ? (
                   <p className="glass rounded-card p-5 text-center text-muted">
                     {m.statsEmptyPeriod()}
