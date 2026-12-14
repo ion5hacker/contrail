@@ -1,5 +1,5 @@
 // Смоук в Chromium (вьюпорт iPhone) с подменой Supabase:
-//   вход (сессия) → список → карточка рейса → глобус → статистика → профиль,
+//   вход (сессия) → список → карточка рейса → глобус → статистика (+ достижения) → профиль,
 //   в ru/en/ja × тёмная/светлая — скриншоты в .smoke/;
 //   затем авиарежим: перезагрузка без сети и с истёкшим токеном → журнал из офлайн-кеша.
 // Запуск: pnpm smoke (сам собирает приложение с поддельным адресом Supabase).
@@ -283,6 +283,21 @@ for (const locale of process.env.SMOKE_FAST ? [] : ["ru", "en", "ja"]) {
     await page.waitForTimeout(1800);
     await shot(page, `${tag}-4-stats`);
     await axe(page, `${tag} #/stats`);
+    // достижения: шторка со всеми значками
+    await page.getByRole("button", { name: /Достижения|Achievements|実績/ }).click();
+    const sheet = page.getByRole("dialog");
+    await sheet.waitFor({ timeout: 5000 });
+    check(
+      (await sheet.locator('a[href*="#/flights/"]').count()) > 0,
+      `${tag}: достижения получены`,
+    );
+    await page.waitForTimeout(400);
+    await shot(page, `${tag}-4b-achievements`);
+    await sheet.locator("h3").last().scrollIntoViewIfNeeded();
+    await page.waitForTimeout(300);
+    await shot(page, `${tag}-4c-achievements-locked`);
+    await axe(page, `${tag} достижения`);
+    await page.keyboard.press("Escape");
     await page.locator('nav a[href$="#/profile"]').click();
     await page.waitForTimeout(500);
     await shot(page, `${tag}-5-profile`);
