@@ -10,25 +10,39 @@ import {
 } from "@tanstack/react-router";
 import { Fragment } from "react";
 import { AuthGate } from "./components/AuthGate";
+import { DesktopExtras, SideNav } from "./components/Desktop";
 import { ErrorScreen } from "./components/ErrorScreen";
 import { FlightFormHost } from "./components/forms";
 import { TabBar } from "./components/TabBar";
 import { Toaster } from "./components/Toaster";
 import { useLocale } from "./lib/i18n";
+import { useDesktop } from "./lib/media";
 import { About } from "./routes/About";
 import { CompanionDetail, Companions } from "./routes/Companions";
 import { FlightDetail } from "./routes/FlightDetail";
-import { Flights } from "./routes/Flights";
+import { FlightsIndex, FlightsShell } from "./routes/Flights";
 import { Profile } from "./routes/Profile";
 
 // key={locale}: смена языка мгновенно перерисовывает весь интерфейс.
+// Десктоп: боковое меню слева вместо таб-бара; Outlet в одной и той же обёртке — при смене
+// ширины окна экран не пересоздаётся.
 function Root() {
   const locale = useLocale();
+  const desktop = useDesktop();
   return (
     <AuthGate>
       <Fragment key={locale}>
-        <Outlet />
-        <TabBar />
+        <div className={desktop ? "h-full pl-(--nav-w)" : "h-full"}>
+          <Outlet />
+        </div>
+        {desktop ? (
+          <>
+            <SideNav />
+            <DesktopExtras />
+          </>
+        ) : (
+          <TabBar />
+        )}
         <FlightFormHost />
       </Fragment>
       <Toaster />
@@ -48,9 +62,27 @@ const index = createRoute({
   },
 });
 
+// Журнал — общий родитель списка и карточки: на десктопе список остаётся на месте
+// (прокрутка, поиск), справа меняется карточка.
+const flights = createRoute({
+  getParentRoute: () => root,
+  path: "/flights",
+  component: FlightsShell,
+});
+
 const routeTree = root.addChildren([
   index,
-  r("/flights", Flights),
+  flights.addChildren([
+    createRoute({ getParentRoute: () => flights, path: "/", component: FlightsIndex }),
+    createRoute({
+      getParentRoute: () => flights,
+      path: "$id",
+      component: function FlightRoute() {
+        const { id } = useParams({ from: "/flights/$id" });
+        return <FlightDetail id={id} />;
+      },
+    }),
+  ]),
   createRoute({
     getParentRoute: () => root,
     path: "/globe",
@@ -72,14 +104,6 @@ const routeTree = root.addChildren([
   }),
   r("/about", About),
   r("/companions", Companions),
-  createRoute({
-    getParentRoute: () => root,
-    path: "/flights/$id",
-    component: function FlightRoute() {
-      const { id } = useParams({ from: "/flights/$id" });
-      return <FlightDetail id={id} />;
-    },
-  }),
   createRoute({
     getParentRoute: () => root,
     path: "/companions/$id",

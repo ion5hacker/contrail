@@ -397,7 +397,9 @@ function createController() {
       tapCb = cb;
     },
     fitAltitude() {
-      return fitAltitude(host ? host.clientWidth / Math.max(1, host.clientHeight) : 0.5);
+      const aspect = host ? host.clientWidth / Math.max(1, host.clientHeight) : 0.5;
+      // широкое окно (десктоп): шар меньше — сверху заголовок и счётчики, снизу легенда
+      return fitAltitude(aspect, aspect > 1.2 ? 0.74 : 0.9);
     },
     pov() {
       return globe.pointOfView();

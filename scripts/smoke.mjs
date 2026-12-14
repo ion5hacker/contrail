@@ -1,6 +1,7 @@
 // Смоук в Chromium (вьюпорт iPhone) с подменой Supabase:
 //   вход (сессия) → список → карточка рейса → глобус → статистика (+ достижения) → профиль,
 //   в ru/en/ja × тёмная/светлая — скриншоты в .smoke/;
+//   затем десктоп 1440×900: боковое меню, список + карточка рядом, горячие клавиши, окно формы;
 //   затем авиарежим: перезагрузка без сети и с истёкшим токеном → журнал из офлайн-кеша.
 // Запуск: pnpm smoke (сам собирает приложение с поддельным адресом Supabase).
 // Падает при ошибках в консоли и при невыполненных проверках.
@@ -215,9 +216,9 @@ const check = (ok, what) => {
   console.log(`${ok ? "✓" : "✗"} ${what}`);
 };
 
-async function newPage(locale, theme, expiresInSec = 3600, signedIn = true) {
+async function newPage(locale, theme, expiresInSec = 3600, signedIn = true, desktop = false) {
   const ctx = await browser.newContext({
-    ...devices["iPhone 13"],
+    ...(desktop ? { viewport: { width: 1440, height: 900 } } : devices["iPhone 13"]),
     deviceScaleFactor: 1,
     locale,
     colorScheme: theme,
@@ -315,6 +316,105 @@ for (const locale of process.env.SMOKE_FAST ? [] : ["ru", "en", "ja"]) {
     );
     await ctx.close();
   }
+}
+
+// ===== десктоп =====
+for (const [locale, theme] of process.env.SMOKE_FAST
+  ? []
+  : [
+      ["ru", "dark"],
+      ["en", "light"],
+      ["ja", "dark"],
+    ]) {
+  const tag = `desktop-${locale}-${theme}`;
+  const { ctx, page, errors } = await newPage(locale, theme, 3600, true, true);
+  await page.goto(`${BASE}#/flights`);
+  const cards = page.locator('a.cv-auto[href*="#/flights/"]');
+  await cards.first().waitFor({ timeout: 15000 });
+  check(await page.locator("nav").first().isVisible(), `${tag}: боковое меню`);
+  check(
+    (await page.getByRole("navigation").locator('a[href$="#/globe"]').count()) === 1,
+    `${tag}: таб-бара нет, ссылки разделов не дублируются`,
+  );
+  await page.waitForTimeout(400);
+  await shot(page, `${tag}-1-flights`);
+  await axe(page, `${tag} #/flights`);
+  await cards.nth(1).click();
+  await page.waitForURL(/#\/flights\/[0-9a-f-]+$/);
+  await page.waitForTimeout(500);
+  check(await cards.first().isVisible(), `${tag}: список виден рядом с карточкой`);
+  const opened = page.url();
+  await page.keyboard.press("ArrowDown");
+  await page.waitForTimeout(300);
+  check(
+    page.url() !== opened && /#\/flights\/[0-9a-f-]+$/.test(page.url()),
+    `${tag}: ↓ — следующий рейс`,
+  );
+  await page.keyboard.press("ArrowUp");
+  await page.waitForTimeout(300);
+  check(page.url() === opened, `${tag}: ↑ — обратно`);
+  check(
+    (await page.locator('[aria-current="page"].cv-auto').count()) === 1,
+    `${tag}: открытый рейс подсвечен`,
+  );
+  await shot(page, `${tag}-2-flight`);
+  await axe(page, `${tag} карточка`);
+  await page.keyboard.press("KeyE");
+  const form = page.getByRole("dialog");
+  check(
+    await form
+      .waitFor({ timeout: 5000 })
+      .then(() => true)
+      .catch(() => false),
+    `${tag}: E — правка рейса в окне`,
+  );
+  await page.waitForTimeout(400);
+  const box = await form.boundingBox();
+  check(!!box && box.y > 20 && box.x > 300, `${tag}: форма — окно по центру, не шторка`);
+  await shot(page, `${tag}-3-form`);
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(200);
+  await page.keyboard.press("Slash");
+  await page.waitForTimeout(200);
+  check(
+    await page.evaluate(() => document.activeElement?.id === "flight-search"),
+    `${tag}: / — поиск`,
+  );
+  await page.keyboard.press("Escape");
+  await page.locator("body").click({ position: { x: 900, y: 450 } });
+  await page.keyboard.press("Shift+Slash");
+  await page.getByRole("dialog").waitFor({ timeout: 5000 });
+  await page.waitForTimeout(400);
+  await shot(page, `${tag}-4-shortcuts`);
+  await axe(page, `${tag} клавиши`);
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(200);
+  await page.keyboard.press("Digit2");
+  await page.locator("canvas").first().waitFor({ timeout: 20000 });
+  await page.waitForTimeout(2500);
+  check(page.url().endsWith("#/globe"), `${tag}: 2 — глобус`);
+  const g = await page.locator("main.globe-screen").boundingBox();
+  check(!!g && g.x > 200, `${tag}: глобус справа от меню`);
+  await shot(page, `${tag}-5-globe`);
+  await page.keyboard.press("Digit3");
+  await page.waitForTimeout(1800);
+  check(page.url().endsWith("#/stats"), `${tag}: 3 — статистика`);
+  await shot(page, `${tag}-6-stats`);
+  await axe(page, `${tag} #/stats`);
+  await page.keyboard.press("Digit4");
+  await page.waitForTimeout(500);
+  await shot(page, `${tag}-7-profile`);
+  for (const route of ["flights", "stats", "profile", "import"]) {
+    await page.goto(`${BASE}#/${route}`);
+    await page.waitForTimeout(600);
+    const wide = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
+    check(!wide, `${tag}: #/${route} без горизонтальной прокрутки`);
+  }
+  check(
+    errors.length === 0,
+    `${tag}: консоль без ошибок${errors.length ? `: ${errors.join(" | ")}` : ""}`,
+  );
+  await ctx.close();
 }
 
 // ===== вход через форму =====

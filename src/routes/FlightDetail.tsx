@@ -34,6 +34,7 @@ import {
   m,
   useLocale,
 } from "../lib/i18n";
+import { useDesktop } from "../lib/media";
 import { airlineLabel } from "../lib/reference";
 import { toast } from "../lib/store";
 
@@ -61,9 +62,11 @@ function Cell({ label, children }: { label: string; children: ReactNode }) {
 export function FlightDetail({ id }: { id: string }) {
   const q = useFlights();
   const f = q.data?.find((x) => x.id === id);
+  // на десктопе список рядом — «назад» не нужен
+  const desktop = useDesktop();
   return (
     <Screen title={f ? flightCode(f) : ""} action={f && <Actions f={f} />}>
-      <BackLink to="/flights" label={m.tabFlights()} />
+      {!desktop && <BackLink to="/flights" label={m.tabFlights()} />}
       {f ? (
         <Detail f={f} />
       ) : q.isPending && !q.isError ? (
@@ -154,7 +157,7 @@ function Detail({ f }: { f: Flight }) {
             to={l.arr}
             fromLabel={f.dep_iata}
             toLabel={f.arr_iata}
-            className="w-full bg-surface"
+            className="w-full bg-surface lg:max-h-56"
           />
         )}
         <div className="flex gap-3 p-4">

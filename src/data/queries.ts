@@ -80,6 +80,9 @@ export const useAirlines = () =>
 
 // ===== перелёты =====
 export const useFlights = () => useQuery({ queryKey: K.flights, queryFn: listFlights });
+/** Перелёт из уже загруженного журнала — для горячих клавиш, без запроса в сеть. */
+export const cachedFlight = (id: string) =>
+  qc.getQueryData<Flight[]>(K.flights)?.find((f) => f.id === id);
 
 export type SaveFlightVars = { id?: string; input: FlightInput; companionIds: string[] };
 

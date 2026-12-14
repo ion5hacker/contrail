@@ -35,3 +35,6 @@ export function toast(text: string, tone: Toast["tone"] = "error") {
   toasts.set([...toasts.get(), { id, text, tone }]);
   setTimeout(() => toasts.set(toasts.get().filter((t) => t.id !== id)), 4000);
 }
+
+/** PDF, брошенный на окно с любого экрана: экран импорта заберёт его при открытии. */
+export const pendingImport = createStore<File | null>(null);

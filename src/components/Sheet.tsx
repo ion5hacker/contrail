@@ -3,7 +3,7 @@ import { type ReactNode, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { m } from "../lib/i18n";
 
-/** Нижняя шторка поверх экрана (форма, редактирование). */
+/** Нижняя шторка поверх экрана (форма, редактирование); на десктопе — окно по центру. */
 export function Sheet({
   open,
   onClose,
@@ -29,7 +29,7 @@ export function Sheet({
 
   if (!open) return null;
   return createPortal(
-    <div className="fixed inset-0 z-50 flex flex-col justify-end">
+    <div className="fixed inset-0 z-50 flex flex-col justify-end lg:items-center lg:justify-center lg:p-8">
       <button
         type="button"
         aria-label={m.close()}
@@ -40,16 +40,16 @@ export function Sheet({
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className={`sheet-panel relative mx-auto flex max-h-[92dvh] ${tall ? "h-[92dvh]" : ""} w-full max-w-xl flex-col rounded-t-[28px] border border-line bg-bg2 shadow-card`}
+        className={`sheet-panel relative mx-auto flex max-h-[92dvh] ${tall ? "h-[92dvh] lg:h-[min(760px,85dvh)]" : ""} w-full max-w-xl flex-col rounded-t-[28px] border border-line bg-bg2 shadow-card lg:max-h-[85dvh] lg:rounded-[28px]`}
       >
         <header className="flex items-center gap-2 px-5 pt-3 pb-2">
-          <div className="absolute top-2 left-1/2 h-1 w-10 -translate-x-1/2 rounded-full bg-line" />
+          <div className="absolute top-2 left-1/2 h-1 w-10 -translate-x-1/2 rounded-full bg-line lg:hidden" />
           <h2 className="flex-1 pt-2 text-lg font-semibold">{title}</h2>
           <button
             type="button"
             onClick={onClose}
             aria-label={m.close()}
-            className="mt-2 grid size-9 place-items-center rounded-full bg-surface2 text-muted"
+            className="mt-2 grid size-9 place-items-center rounded-full bg-surface2 text-muted hover:text-fg"
           >
             <X size={18} />
           </button>
@@ -58,12 +58,7 @@ export function Sheet({
           {children}
         </div>
         {footer && (
-          <footer
-            className="border-t border-line px-5 pt-3"
-            style={{ paddingBottom: "max(env(safe-area-inset-bottom), 12px)" }}
-          >
-            {footer}
-          </footer>
+          <footer className="sheet-footer border-t border-line px-5 pt-3">{footer}</footer>
         )}
       </section>
     </div>,

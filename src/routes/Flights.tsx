@@ -1,7 +1,8 @@
-import { Link } from "@tanstack/react-router";
-import { BadgeAlert, Plus, Search, X } from "lucide-react";
-import { type ReactNode, useMemo, useState } from "react";
+import { Link, Outlet } from "@tanstack/react-router";
+import { BadgeAlert, MousePointerClick, Plus, Search, X } from "lucide-react";
+import { type ReactNode, useEffect, useMemo } from "react";
 import { BoardingPass, milesLabel } from "../components/BoardingPass";
+import { flightSearch, listedFlights } from "../components/Desktop";
 import { FilterChip } from "../components/FilterChip";
 import { openFlightForm } from "../components/forms";
 import { NextFlight } from "../components/NextFlight";
@@ -22,6 +23,7 @@ import {
 } from "../lib/flights";
 import { formatDistance } from "../lib/geo";
 import { m, useLocale } from "../lib/i18n";
+import { useDesktop } from "../lib/media";
 import { airlineLabel } from "../lib/reference";
 import { createStore, useStore } from "../lib/store";
 
@@ -89,7 +91,44 @@ function Empty() {
   );
 }
 
-export function Flights() {
+/** Журнал: на телефоне — список или карточка; на десктопе — список слева, карточка справа. */
+export function FlightsShell() {
+  const desktop = useDesktop();
+  const empty = useFlights().data?.length === 0;
+  if (!desktop || empty) return <Outlet />;
+  return (
+    <div className="flex h-full">
+      <div className="w-[min(30rem,42%)] shrink-0 border-r border-line">
+        <Flights pane />
+      </div>
+      <div className="min-w-0 flex-1">
+        <Outlet />
+      </div>
+    </div>
+  );
+}
+
+export function FlightsIndex() {
+  const desktop = useDesktop();
+  const empty = useFlights().data?.length === 0;
+  return desktop && !empty ? <SelectFlight /> : <Flights />;
+}
+
+function SelectFlight() {
+  return (
+    <div className="flex h-full flex-col items-center justify-center gap-4 p-10 text-center">
+      <span className="grid size-16 place-items-center rounded-full bg-surface2 text-accent">
+        <MousePointerClick size={28} />
+      </span>
+      <div>
+        <h2 className="text-xl font-semibold">{m.selectFlightTitle()}</h2>
+        <p className="mt-1 max-w-sm text-muted">{m.selectFlightText()}</p>
+      </div>
+    </div>
+  );
+}
+
+export function Flights({ pane }: { pane?: boolean }) {
   const locale = useLocale();
   const unit = useUnit();
   const q = useFlights();
@@ -97,8 +136,8 @@ export function Flights() {
   const al = useAirlines().data;
   const companions = useCompanions().data ?? [];
   const filters = useStore(flightFilters);
-  const [query, setQuery] = useState("");
-  const [searching, setSearching] = useState(false);
+  const { open: searching, q: query } = useStore(flightSearch);
+  const setQuery = (q: string) => flightSearch.set({ open: true, q });
   const now = Date.now();
   const flights = q.data ?? [];
 
@@ -126,9 +165,16 @@ export function Flights() {
   };
   const companionName = companions.find((c) => c.id === filters.companion)?.name;
 
+  // порядок карточек на экране — для ↑ ↓ на десктопе
+  const order = [...groups.upcoming, ...groups.years.flatMap((g) => g.flights)]
+    .map((f) => f.id)
+    .join(",");
+  useEffect(() => listedFlights.set(order ? order.split(",") : []), [order]);
+
   return (
     <Screen
       title={m.tabFlights()}
+      width={pane ? "pane" : "normal"}
       action={
         flights.length > 0 && (
           <>
@@ -136,10 +182,7 @@ export function Flights() {
               type="button"
               className={iconBtn}
               aria-label={m.searchFlights()}
-              onClick={() => {
-                setSearching(!searching);
-                setQuery("");
-              }}
+              onClick={() => flightSearch.set({ open: !searching, q: "" })}
             >
               {searching ? <X size={20} /> : <Search size={20} />}
             </button>
@@ -164,12 +207,14 @@ export function Flights() {
             <input
               // biome-ignore lint/a11y/noAutofocus: открыто по нажатию на поиск
               autoFocus
+              id="flight-search"
               type="search"
               className="mb-3 w-full rounded-2xl border border-line bg-surface2 px-4 py-3 text-base outline-none focus:border-accent"
               placeholder={m.searchFlights()}
               aria-label={m.searchFlights()}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={(e) => e.key === "Escape" && flightSearch.set({ open: false, q: "" })}
             />
           )}
           {next && !anyFilter && <NextFlight f={next} />}
@@ -238,7 +283,7 @@ export function Flights() {
                 type="button"
                 onClick={() => {
                   flightFilters.set({});
-                  setQuery("");
+                  flightSearch.set({ ...flightSearch.get(), q: "" });
                 }}
                 className="shrink-0 px-2 text-sm text-accent"
               >

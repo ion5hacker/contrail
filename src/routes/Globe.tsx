@@ -328,7 +328,7 @@ export function Globe() {
 
   return (
     <main
-      className="globe-screen fixed inset-0 overflow-hidden"
+      className="globe-screen fixed inset-0 overflow-hidden lg:left-(--nav-w)"
       data-style={st.style}
       data-mode={mode}
     >
@@ -486,7 +486,7 @@ export function Globe() {
       {/* низ: легенда / карточка / проигрывание — над таб-баром */}
       <div
         className="pointer-events-none absolute inset-x-0 mx-auto max-w-xl px-3"
-        style={{ bottom: "calc(max(env(safe-area-inset-bottom), 12px) + 76px)" }}
+        style={{ bottom: "calc(max(env(safe-area-inset-bottom), 12px) + var(--tabbar-h))" }}
       >
         {play ? (
           <PlayBar

@@ -83,7 +83,9 @@ export function BoardingPass({ f, unit, todo }: { f: Flight; unit: DistanceUnit;
     <Link
       to="/flights/$id"
       params={{ id: f.id }}
-      className={`cv-auto glass block overflow-hidden rounded-card shadow-card transition-transform active:scale-[0.985] ${
+      // на десктопе открытая карточка подсвечена в списке слева
+      activeProps={{ className: "ring-2 ring-accent", "aria-current": "page" }}
+      className={`cv-auto glass block overflow-hidden rounded-card shadow-card transition-transform active:scale-[0.985] lg:hover:-translate-y-0.5 ${
         cancelled ? "opacity-60" : ""
       }`}
     >
