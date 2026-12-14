@@ -157,14 +157,14 @@ function Badge({ a, isNew }: { a: Achievement; isNew: boolean }) {
       >
         {a.icon}
       </span>
-      <span className={`mt-2 font-semibold leading-tight ${leg ? "" : "text-muted"}`}>
+      <span className={`mt-2 font-semibold leading-tight hyphens-auto [overflow-wrap:anywhere] ${leg ? "" : "text-muted"}`}>
         {title(a.id)}
       </span>
       <span className="mt-0.5 text-xs text-muted">{desc(a.id)}</span>
       <span className="mt-auto pt-2 text-xs text-muted">
         {leg ? (
           m.achUnlocked({
-            date: formatLocalDate(leg.f.dep_local, { dateStyle: "medium" }, locale),
+            date: formatLocalDate(leg.f.dep_local, { dateStyle: "short" }, locale),
           })
         ) : a.kind === "once" ? null : (
           <>
