@@ -656,5 +656,17 @@
   "achDay3": "Marathon",
   "achDay3Desc": "3 flights in one day",
   "achYear12": "Monthly Flyer",
-  "achYear12Desc": "12 flights in a calendar year"
+  "achYear12Desc": "12 flights in a calendar year",
+  "selectFlightTitle": "Select a flight",
+  "selectFlightText": "Its details will open here. Use ↑ ↓ to step through flights.",
+  "shortcuts": "Keyboard shortcuts",
+  "kbdNewFlight": "New flight",
+  "kbdImport": "Import ticket",
+  "kbdSearch": "Search the log",
+  "kbdSections": "Sections",
+  "kbdPrevNext": "Previous / next flight",
+  "kbdEdit": "Edit the open flight",
+  "kbdClose": "Close window",
+  "kbdHelp": "This help",
+  "dropAnywhere": "Drop the PDF to recognize the ticket"
 }

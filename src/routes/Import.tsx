@@ -1,12 +1,13 @@
 import { useNavigate } from "@tanstack/react-router";
 import { ClipboardPaste, FileText, Loader2, Sparkles, TriangleAlert } from "lucide-react";
-import { type DragEvent, useRef, useState } from "react";
+import { type DragEvent, useEffect, useRef, useState } from "react";
 import { openFlightForm } from "../components/forms";
 import { ReviewImport } from "../components/ReviewImport";
 import { Screen } from "../components/Screen";
 import { useProfile } from "../data/useProfile";
 import { m } from "../lib/i18n";
 import { ImportError, type Recognized, recognize, type Step } from "../lib/importTicket";
+import { pendingImport } from "../lib/store";
 
 type Phase =
   | { k: "pick"; error?: string }
@@ -44,6 +45,15 @@ export function Import() {
       setPhase({ k: "pick", error: errorText(e) });
     }
   };
+
+  // PDF брошен на окно с другого экрана (десктоп) — распознаём сразу
+  // biome-ignore lint/correctness/useExhaustiveDependencies: один раз при открытии экрана
+  useEffect(() => {
+    const file = pendingImport.get();
+    if (!file) return;
+    pendingImport.set(null);
+    void run({ file });
+  }, []);
 
   const onDrop = (e: DragEvent) => {
     e.preventDefault();

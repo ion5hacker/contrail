@@ -637,5 +637,17 @@
   "achDay3": "マラソン",
   "achDay3Desc": "1日に3フライト",
   "achYear12": "月イチ",
-  "achYear12Desc": "1年に12フライト"
+  "achYear12Desc": "1年に12フライト",
+  "selectFlightTitle": "フライトを選択",
+  "selectFlightText": "詳細はここに表示されます。↑ ↓ でフライトを切り替えられます。",
+  "shortcuts": "キーボードショートカット",
+  "kbdNewFlight": "新しいフライト",
+  "kbdImport": "チケットを読み込む",
+  "kbdSearch": "記録を検索",
+  "kbdSections": "セクション",
+  "kbdPrevNext": "前 / 次のフライト",
+  "kbdEdit": "開いているフライトを編集",
+  "kbdClose": "ウィンドウを閉じる",
+  "kbdHelp": "このヘルプ",
+  "dropAnywhere": "PDFをドロップしてチケットを読み取る"
 }
