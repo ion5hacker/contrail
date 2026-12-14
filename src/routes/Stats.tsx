@@ -124,7 +124,7 @@ export function Stats() {
   const loading = fq.isPending || (!ap && !fq.isError);
 
   return (
-    <Screen title={m.tabStats()}>
+    <Screen title={m.tabStats()} width="wide">
       <div className="mb-4">
         <Segmented
           value={st.tab}
@@ -379,7 +379,7 @@ function Overview({
 
   return (
     <>
-      <div className="mb-4 grid grid-cols-2 gap-3">
+      <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-3">
         <Tile value={formatNumber(s.flights)} label={m.statsFlights({ count: s.flights })} />
         <Tile
           value={formatNumber(dist(s.km))}
@@ -401,195 +401,198 @@ function Overview({
         <Tile value={formatNumber(s.airlines)} label={m.statsAirlines({ count: s.airlines })} />
       </div>
 
-      <Card title={m.statsSpace()}>
-        <div className="flex flex-col gap-4">
-          <div>
-            <div className="mb-1.5 flex items-baseline gap-2">
-              <span className="text-2xl" aria-hidden="true">
-                🌍
-              </span>
-              <span className="flex-1 font-semibold">
-                {m.aroundEarth({ x: fmt1(s.aroundEarth, locale) })}
-              </span>
+      {/* на десктопе карточки — в две колонки */}
+      <div className="stats-columns">
+        <Card title={m.statsSpace()}>
+          <div className="flex flex-col gap-4">
+            <div>
+              <div className="mb-1.5 flex items-baseline gap-2">
+                <span className="text-2xl" aria-hidden="true">
+                  🌍
+                </span>
+                <span className="flex-1 font-semibold">
+                  {m.aroundEarth({ x: fmt1(s.aroundEarth, locale) })}
+                </span>
+              </div>
+              <Meter ratio={s.aroundEarth - laps} label={m.statsLap({ n: laps + 1 })} />
+              <p className="mt-1 text-xs text-muted">
+                {m.statsToNextLap({ dist: formatDistance(toNext, unit, locale), n: laps + 1 })}
+              </p>
             </div>
-            <Meter ratio={s.aroundEarth - laps} label={m.statsLap({ n: laps + 1 })} />
-            <p className="mt-1 text-xs text-muted">
-              {m.statsToNextLap({ dist: formatDistance(toNext, unit, locale), n: laps + 1 })}
-            </p>
-          </div>
-          <div>
-            <div className="mb-1.5 flex items-baseline gap-2">
-              <span className="text-2xl" aria-hidden="true">
-                🌙
-              </span>
-              <span className="flex-1 font-semibold">
-                {moonX >= 1
-                  ? m.statsMoonTimes({ x: fmt1(moonX, locale) })
-                  : m.statsMoonPct({ pct: fmt1(s.moonPct, locale) })}
-              </span>
+            <div>
+              <div className="mb-1.5 flex items-baseline gap-2">
+                <span className="text-2xl" aria-hidden="true">
+                  🌙
+                </span>
+                <span className="flex-1 font-semibold">
+                  {moonX >= 1
+                    ? m.statsMoonTimes({ x: fmt1(moonX, locale) })
+                    : m.statsMoonPct({ pct: fmt1(s.moonPct, locale) })}
+                </span>
+              </div>
+              <Meter ratio={moonX} label={m.statsMoonLabel()} />
             </div>
-            <Meter ratio={moonX} label={m.statsMoonLabel()} />
           </div>
-        </div>
-      </Card>
+        </Card>
 
-      <Card title={m.statsRecords()}>
-        <div className="flex flex-col divide-y divide-line">
-          {recordRow(m.statsLongest(), s.longest)}
-          {s.shortest !== s.longest && recordRow(m.statsShortest(), s.shortest)}
-          {s.topRoute && s.topRoute.count > 1 && (
-            <div className="flex items-center gap-3 py-2.5">
-              <span className="min-w-0 flex-1">
-                <span className="block text-xs text-muted">{m.statsTopRoute()}</span>
-                <span className="block truncate">
-                  <span className="font-mono font-semibold">
-                    {s.topRoute.a} ⇄ {s.topRoute.b}
-                  </span>{" "}
-                  <span className="text-muted">
-                    · {city(s.topRoute.a)} — {city(s.topRoute.b)}
+        <Card title={m.statsRecords()}>
+          <div className="flex flex-col divide-y divide-line">
+            {recordRow(m.statsLongest(), s.longest)}
+            {s.shortest !== s.longest && recordRow(m.statsShortest(), s.shortest)}
+            {s.topRoute && s.topRoute.count > 1 && (
+              <div className="flex items-center gap-3 py-2.5">
+                <span className="min-w-0 flex-1">
+                  <span className="block text-xs text-muted">{m.statsTopRoute()}</span>
+                  <span className="block truncate">
+                    <span className="font-mono font-semibold">
+                      {s.topRoute.a} ⇄ {s.topRoute.b}
+                    </span>{" "}
+                    <span className="text-muted">
+                      · {city(s.topRoute.a)} — {city(s.topRoute.b)}
+                    </span>
                   </span>
                 </span>
-              </span>
-              <span className="shrink-0 font-semibold">
-                {m.statsTimes({ count: s.topRoute.count })}
-              </span>
-            </div>
-          )}
-        </div>
-      </Card>
-
-      <Card title={monthly ? m.statsByMonth() : m.statsByYear()}>
-        <div className="mb-3">
-          <Segmented
-            value={metric}
-            options={["flights", "km", "hours"] as const}
-            label={(v) =>
-              v === "flights"
-                ? m.statsMetricFlights()
-                : v === "km"
-                  ? unitShort
-                  : m.statsMetricHours()
-            }
-            onChange={(v) => set({ metric: v })}
-          />
-        </div>
-        <div className="pt-14">
-          {/* новый ряд — новое состояние (выбранный столбец не переносится) */}
-          <ColumnChart
-            key={columns.map((c) => c.key).join()}
-            data={columns}
-            label={monthly ? m.statsByMonth() : m.statsByYear()}
-          />
-        </div>
-      </Card>
-
-      {s.topAirports.length > 0 && (
-        <Card title={m.statsTopAirports()}>
-          <BarList
-            rows={s.topAirports.map((r) => {
-              const a = ap?.get(r.key);
-              const l = a ? airportLabel(a, locale) : undefined;
-              return {
-                key: r.key,
-                label: (
-                  <>
-                    <span className="font-mono font-semibold">{r.key}</span>{" "}
-                    {l && <span className="text-muted">{l.city}</span>}
-                  </>
-                ),
-                sub: a ? countryName(a.country) : undefined,
-                value: r.count,
-                text: formatNumber(r.count),
-              };
-            })}
-          />
-        </Card>
-      )}
-
-      {s.topAirlines.length > 0 && (
-        <Card title={m.statsTopAirlines()}>
-          <BarList
-            rows={s.topAirlines.map((r) => {
-              const a = al?.get(r.key);
-              return {
-                key: r.key,
-                label: (
-                  <>
-                    <span className="font-mono font-semibold">{r.key}</span>{" "}
-                    <span className="text-muted">{a ? airlineLabel(a, locale) : ""}</span>
-                  </>
-                ),
-                value: r.count,
-                text: formatNumber(r.count),
-              };
-            })}
-          />
-        </Card>
-      )}
-
-      {s.topCompanions.some((r) => companions.some((c) => c.id === r.key)) && (
-        <Card title={m.statsTopCompanions()}>
-          <BarList
-            rows={s.topCompanions.flatMap((r) => {
-              const c = companions.find((x) => x.id === r.key);
-              return c
-                ? [
-                    {
-                      key: r.key,
-                      label: c.name,
-                      value: r.count,
-                      text: formatNumber(r.count),
-                      wrap: (body: ReactNode) => (
-                        <Link to="/companions/$id" params={{ id: c.id }} className="block">
-                          {body}
-                        </Link>
-                      ),
-                    },
-                  ]
-                : [];
-            })}
-          />
-        </Card>
-      )}
-
-      {s.cabins.length > 0 && (
-        <Card title={m.cabin()}>
-          <SegmentedBar
-            label={s.cabins.map((c) => `${cabinLabel(c.key)}: ${c.count}`).join(", ")}
-            parts={s.cabins.map((c) => ({
-              key: c.key,
-              value: c.count,
-              color: cabinColor(c.key),
-            }))}
-          />
-          <ul className="mt-3 flex flex-col gap-1.5 text-sm">
-            {s.cabins.map((c) => (
-              <li key={c.key} className="flex items-center gap-2">
-                <span
-                  className="size-2.5 shrink-0 rounded-full"
-                  style={{ background: cabinColor(c.key) }}
-                />
-                <span className="flex-1">{cabinLabel(c.key)}</span>
-                <span className="tabular-nums">{formatNumber(c.count)}</span>
-                <span className="w-12 text-right text-muted tabular-nums">
-                  {Math.round((c.count / s.flights) * 100)}%
+                <span className="shrink-0 font-semibold">
+                  {m.statsTimes({ count: s.topRoute.count })}
                 </span>
-              </li>
-            ))}
-          </ul>
+              </div>
+            )}
+          </div>
         </Card>
-      )}
 
-      <Card title={m.statsCo2()} note={m.statsCo2Note()}>
-        <p className="text-2xl font-bold">
-          ≈ {co2t >= 10 ? formatNumber(Math.round(co2t)) : fmt1(co2t, locale)} {m.statsTonnes()}
-        </p>
-        <p className="text-sm text-muted">
-          {m.statsCo2PerFlight({
-            kg: formatNumber(Math.round(s.co2Kg / Math.max(1, s.flights))),
-          })}
-        </p>
-      </Card>
+        <Card title={monthly ? m.statsByMonth() : m.statsByYear()}>
+          <div className="mb-3">
+            <Segmented
+              value={metric}
+              options={["flights", "km", "hours"] as const}
+              label={(v) =>
+                v === "flights"
+                  ? m.statsMetricFlights()
+                  : v === "km"
+                    ? unitShort
+                    : m.statsMetricHours()
+              }
+              onChange={(v) => set({ metric: v })}
+            />
+          </div>
+          <div className="pt-14">
+            {/* новый ряд — новое состояние (выбранный столбец не переносится) */}
+            <ColumnChart
+              key={columns.map((c) => c.key).join()}
+              data={columns}
+              label={monthly ? m.statsByMonth() : m.statsByYear()}
+            />
+          </div>
+        </Card>
+
+        {s.topAirports.length > 0 && (
+          <Card title={m.statsTopAirports()}>
+            <BarList
+              rows={s.topAirports.map((r) => {
+                const a = ap?.get(r.key);
+                const l = a ? airportLabel(a, locale) : undefined;
+                return {
+                  key: r.key,
+                  label: (
+                    <>
+                      <span className="font-mono font-semibold">{r.key}</span>{" "}
+                      {l && <span className="text-muted">{l.city}</span>}
+                    </>
+                  ),
+                  sub: a ? countryName(a.country) : undefined,
+                  value: r.count,
+                  text: formatNumber(r.count),
+                };
+              })}
+            />
+          </Card>
+        )}
+
+        {s.topAirlines.length > 0 && (
+          <Card title={m.statsTopAirlines()}>
+            <BarList
+              rows={s.topAirlines.map((r) => {
+                const a = al?.get(r.key);
+                return {
+                  key: r.key,
+                  label: (
+                    <>
+                      <span className="font-mono font-semibold">{r.key}</span>{" "}
+                      <span className="text-muted">{a ? airlineLabel(a, locale) : ""}</span>
+                    </>
+                  ),
+                  value: r.count,
+                  text: formatNumber(r.count),
+                };
+              })}
+            />
+          </Card>
+        )}
+
+        {s.topCompanions.some((r) => companions.some((c) => c.id === r.key)) && (
+          <Card title={m.statsTopCompanions()}>
+            <BarList
+              rows={s.topCompanions.flatMap((r) => {
+                const c = companions.find((x) => x.id === r.key);
+                return c
+                  ? [
+                      {
+                        key: r.key,
+                        label: c.name,
+                        value: r.count,
+                        text: formatNumber(r.count),
+                        wrap: (body: ReactNode) => (
+                          <Link to="/companions/$id" params={{ id: c.id }} className="block">
+                            {body}
+                          </Link>
+                        ),
+                      },
+                    ]
+                  : [];
+              })}
+            />
+          </Card>
+        )}
+
+        {s.cabins.length > 0 && (
+          <Card title={m.cabin()}>
+            <SegmentedBar
+              label={s.cabins.map((c) => `${cabinLabel(c.key)}: ${c.count}`).join(", ")}
+              parts={s.cabins.map((c) => ({
+                key: c.key,
+                value: c.count,
+                color: cabinColor(c.key),
+              }))}
+            />
+            <ul className="mt-3 flex flex-col gap-1.5 text-sm">
+              {s.cabins.map((c) => (
+                <li key={c.key} className="flex items-center gap-2">
+                  <span
+                    className="size-2.5 shrink-0 rounded-full"
+                    style={{ background: cabinColor(c.key) }}
+                  />
+                  <span className="flex-1">{cabinLabel(c.key)}</span>
+                  <span className="tabular-nums">{formatNumber(c.count)}</span>
+                  <span className="w-12 text-right text-muted tabular-nums">
+                    {Math.round((c.count / s.flights) * 100)}%
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </Card>
+        )}
+
+        <Card title={m.statsCo2()} note={m.statsCo2Note()}>
+          <p className="text-2xl font-bold">
+            ≈ {co2t >= 10 ? formatNumber(Math.round(co2t)) : fmt1(co2t, locale)} {m.statsTonnes()}
+          </p>
+          <p className="text-sm text-muted">
+            {m.statsCo2PerFlight({
+              kg: formatNumber(Math.round(s.co2Kg / Math.max(1, s.flights))),
+            })}
+          </p>
+        </Card>
+      </div>
     </>
   );
 }
